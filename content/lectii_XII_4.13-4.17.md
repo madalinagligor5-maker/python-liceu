@@ -295,8 +295,9 @@ output: [0.0, 0.5, 1.0]
 
 ```python
 from sklearn.cluster import KMeans
-km = KMeans(n_clusters=2, n_init=10)
-km.fit(X)  # X = matrice de features
+X = [[1, 1], [1, 2], [2, 1], [8, 8], [9, 9], [8, 9]]  # matrice de features
+km = KMeans(n_clusters=2, n_init=10, random_state=0)
+km.fit(X)
 print(km.labels_)  # grupul fiecarui punct
 ```
 
@@ -430,8 +431,10 @@ output: 0
 **Regresia liniară** găsește o dreaptă `y = a·x + b` care se potrivește cel mai bine pe date.
 ```python
 from sklearn.linear_model import LinearRegression
+X = [[1], [2], [3], [4]]   # features (matrice)
+y = [3, 5, 7, 9]           # target: y = 2x + 1
 model = LinearRegression()
-model.fit(X, y)        # X = features (matrice), y = target
+model.fit(X, y)
 print(model.predict([[10]]))  # prezice y pentru x=10
 ```
 
@@ -557,10 +560,13 @@ output: 11
 ```python
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.tree import DecisionTreeClassifier
+X = [[1, 1], [1, 2], [2, 1], [8, 8], [9, 9], [8, 9]]
+y = ["A", "A", "A", "B", "B", "B"]
 knn = KNeighborsClassifier(n_neighbors=3)
 knn.fit(X, y)
-arbore = DecisionTreeClassifier()
+arbore = DecisionTreeClassifier(random_state=0)
 arbore.fit(X, y)
+print(knn.predict([[2, 2]]), arbore.predict([[7, 8]]))
 ```
 
 :::tip

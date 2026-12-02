@@ -10,11 +10,75 @@
  *   pagină -> worker: { tip: "ruleaza", id, cod, intrare }
  *   worker -> pagină: { tip: "gata-incarcare" } | { tip: "eroare-incarcare", mesaj }
  *                     { tip: "start", id } | { tip: "stdout"|"stderr", id, text }
+ *                     { tip: "incarc-pachete", id, pachete } (înainte de "start", doar la prima folosire)
+ *                     { tip: "imagine", id, png } (grafice matplotlib, PNG în base64, după rulare)
  *                     { tip: "final", id, ok, eroare?, trunchiat }
  */
 
 var LIMITA_OUTPUT = 20000; // caractere; peste limită, restul ieșirii e ignorat
+var LIMITA_GRAFICE = 6;
+var LIMITA_DESCARCARE_MS = 180000; // descărcarea bibliotecilor (prima dată, ~100 MB pentru toate) // câte figuri matplotlib se trimit, cel mult, la o rulare
 var pyodidePromise = null;
+var pacheteIncarcate = {};
+var graficePregatite = false;
+
+/** Modulul importat -> pachetul Pyodide care îl conține. */
+var PACHETE = {
+  numpy: "numpy",
+  pandas: "pandas",
+  sklearn: "scikit-learn",
+  matplotlib: "matplotlib",
+  scipy: "scipy",
+  sqlite3: "sqlite3",
+};
+
+function pacheteNecesare(cod) {
+  var gasite = [];
+  var re = /^[ \t]*(?:import|from)[ \t]+([A-Za-z_][A-Za-z0-9_]*)/gm;
+  var m;
+  while ((m = re.exec(cod))) {
+    var pachet = PACHETE[m[1]];
+    if (pachet && gasite.indexOf(pachet) === -1) gasite.push(pachet);
+  }
+  // `import numpy as np, pandas as pd` pe un singur rând
+  var multiple = cod.match(/^[ \t]*import[ \t]+[^\n]*,[^\n]*$/gm) || [];
+  multiple.forEach(function (linie) {
+    linie
+      .replace(/^[ \t]*import[ \t]+/, "")
+      .split(",")
+      .forEach(function (parte) {
+        var nume = parte.trim().split(/[ .]/)[0];
+        var pachet = PACHETE[nume];
+        if (pachet && gasite.indexOf(pachet) === -1) gasite.push(pachet);
+      });
+  });
+  return gasite;
+}
+
+/** Trimite figurile matplotlib deschise ca PNG (base64) și le închide. */
+function trimiteGrafice(py, id) {
+  if (!graficePregatite) return;
+  try {
+    var imagini = py.runPython(
+      [
+        "import io as _io, base64 as _b64",
+        "import matplotlib.pyplot as _plt",
+        "_rez = []",
+        "for _n in _plt.get_fignums()[:" + LIMITA_GRAFICE + "]:",
+        "    _buf = _io.BytesIO()",
+        "    _plt.figure(_n).savefig(_buf, format='png', dpi=100, bbox_inches='tight')",
+        "    _rez.append(_b64.b64encode(_buf.getvalue()).decode())",
+        "_plt.close('all')",
+        "_rez",
+      ].join("\n")
+    );
+    var lista = imagini.toJs();
+    imagini.destroy();
+    lista.forEach(function (png) {
+      self.postMessage({ tip: "imagine", id: id, png: png });
+    });
+  } catch (_) {}
+}
 
 function incarca() {
   if (!pyodidePromise) {
@@ -123,18 +187,69 @@ self.onmessage = async function (e) {
     },
   });
 
-  // Spațiu de nume nou la fiecare rulare: variabilele unui exercițiu anterior
-  // nu mai pot face „să treacă" un cod greșit.
-  // sqlite3 nu face parte din nucleul Pyodide: pachetul (public/pyodide/
-  // sqlite3-1.0.0.zip) se încarcă doar când codul îl importă.
-  if (/^\s*(import|from)\s+sqlite3\b/m.test(String(msg.cod || ""))) {
+  // Pachetele din afara nucleului Pyodide se încarcă doar când codul le
+  // importă, o singură dată pe worker. sqlite3 e găzduit pe site
+  // (public/pyodide/); bibliotecile mari (numpy, pandas, scikit-learn,
+  // matplotlib, scipy) vin de pe CDN-ul oficial Pyodide: în
+  // public/pyodide/pyodide-lock.json, file_name-ul lor e adresa completă de
+  // pe cdn.jsdelivr.net, iar Pyodide verifică sha256 la descărcare.
+  var deIncarcat = pacheteNecesare(String(msg.cod || "")).filter(function (p) {
+    return !pacheteIncarcate[p];
+  });
+  if (deIncarcat.length) {
+    self.postMessage({ tip: "incarc-pachete", id: id, pachete: deIncarcat });
     try {
-      await py.loadPackage("sqlite3", { messageCallback: function () {} });
+      // loadPackage nu aruncă mereu la un eșec de descărcare (doar raportează
+      // prin errorCallback), iar o conexiune blocată l-ar lăsa agățat: limităm
+      // timpul și verificăm explicit ce s-a încărcat.
+      var mesajEsec = "";
+      var cronometruDescarcare;
+      await Promise.race([
+        py.loadPackage(deIncarcat, {
+          messageCallback: function () {},
+          errorCallback: function (m) {
+            mesajEsec = mesajEsec || String(m);
+          },
+        }),
+        new Promise(function (_, respinge) {
+          cronometruDescarcare = setTimeout(function () {
+            respinge(new Error("descărcarea a durat prea mult"));
+          }, LIMITA_DESCARCARE_MS);
+        }),
+      ]).finally(function () {
+        clearTimeout(cronometruDescarcare);
+      });
+      var lipsa = deIncarcat.filter(function (p) {
+        return !(p in py.loadedPackages);
+      });
+      if (lipsa.length) throw new Error(mesajEsec || "nu s-au încărcat: " + lipsa.join(", "));
+      deIncarcat.forEach(function (p) {
+        pacheteIncarcate[p] = true;
+      });
+      if (deIncarcat.indexOf("pandas") !== -1) {
+        // pandas 2.2 anunță la import că va cere pyarrow; pentru elevi e doar zgomot.
+        py.runPython("import warnings\nwarnings.filterwarnings('ignore', message='(?s).*Pyarrow will become a required dependency')");
+      }
     } catch (err) {
-      self.postMessage({ tip: "eroare-incarcare", mesaj: "Nu am putut încărca modulul sqlite3: " + String((err && err.message) || err) });
+      self.postMessage({
+        tip: "eroare-incarcare",
+        mesaj: "Nu am putut încărca bibliotecile " + deIncarcat.join(", ") + ": " + String((err && err.message) || err),
+      });
       return;
     }
   }
+  var cuGrafice = deIncarcat.indexOf("matplotlib") !== -1 || pacheteIncarcate.matplotlib;
+  if (cuGrafice && !graficePregatite) {
+    // Worker-ul nu are DOM: desenăm cu backend-ul Agg și trimitem imaginile.
+    // plt.show() devine o operație fără efect (altfel ar afișa un avertisment).
+    py.runPython(
+      "import os\nos.environ['MPLBACKEND'] = 'AGG'\nimport matplotlib\nmatplotlib.use('AGG')\nimport matplotlib.pyplot as _plt\n_plt.show = lambda *a, **k: None"
+    );
+    graficePregatite = true;
+  }
+
+  // Spațiu de nume nou la fiecare rulare: variabilele unui exercițiu anterior
+  // nu mai pot face „să treacă" un cod greșit.
 
   var spatiu = py.globals.get("dict")();
   // Ca la `python fisier.py`: altfel `if __name__ == "__main__":` nu rulează.
@@ -142,8 +257,10 @@ self.onmessage = async function (e) {
   self.postMessage({ tip: "start", id: id });
   try {
     await py.runPythonAsync(String(msg.cod || ""), { globals: spatiu });
+    trimiteGrafice(py, id);
     self.postMessage({ tip: "final", id: id, ok: true, trunchiat: trunchiat });
   } catch (err) {
+    trimiteGrafice(py, id);
     var brut = String((err && err.message) || err);
     var tb = curataTraceback(brut);
     var tip = extrageTip(tb);

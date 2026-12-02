@@ -31,6 +31,10 @@ export type OptiuniRulare = {
   onStderr?: (text: string) => void;
   /** Apelat când interpretorul e încărcat și codul începe să ruleze. */
   onStart?: () => void;
+  /** Apelat înainte de descărcarea bibliotecilor importate (numpy, pandas…), doar la prima folosire. */
+  onIncarcarePachete?: (pachete: string[]) => void;
+  /** Un grafic matplotlib, ca PNG în base64. */
+  onImagine?: (pngBase64: string) => void;
   /** Limita de timp pentru execuție (fără timpul de încărcare). Implicit 8 s. */
   limitaMs?: number;
 };
@@ -114,6 +118,8 @@ export function ruleazaPython(
       trunchiat?: boolean;
       mesaj?: string;
       eroare?: EroarePython;
+      pachete?: string[];
+      png?: string;
     };
     if (m.tip === "gata-incarcare") {
       interpretorIncarcat = true;
@@ -130,6 +136,10 @@ export function ruleazaPython(
         () => finalizeaza({ status: "timeout" }, true),
         optiuni.limitaMs ?? LIMITA_IMPLICITA_MS
       );
+    } else if (m.tip === "incarc-pachete") {
+      optiuni.onIncarcarePachete?.(m.pachete ?? []);
+    } else if (m.tip === "imagine") {
+      if (m.png) optiuni.onImagine?.(m.png);
     } else if (m.tip === "stdout") {
       optiuni.onStdout?.(m.text ?? "");
     } else if (m.tip === "stderr") {

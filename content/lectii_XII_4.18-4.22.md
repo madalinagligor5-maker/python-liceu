@@ -489,7 +489,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+X = [[i, i % 3] for i in range(20)]        # 20 de exemple, 2 features
+y = [0 if i < 10 else 1 for i in range(20)]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 model = KNeighborsClassifier(n_neighbors=3)
 model.fit(X_train, y_train)             # antrenare
 predictii = model.predict(X_test)       # predicție

@@ -284,7 +284,7 @@ Fiecare proiect își are propriul `.venv`. Așa, dacă un proiect are nevoie de
 
 :::atentie
 ## `pip install` se scrie în terminal, nu în cod
-`pip install requests` este o comandă pentru terminal. Scrisă într-un fișier `.py`, dă `SyntaxError`. În editorul din browser al acestui curs nu poți instala pachete: acolo ai doar biblioteca standard.
+`pip install requests` este o comandă pentru terminal. Scrisă într-un fișier `.py`, dă `SyntaxError`. În editorul din browser al acestui curs nu poți instala pachete cu `pip`: ai biblioteca standard și câteva biblioteci pregătite dinainte (numpy, pandas, matplotlib, scikit-learn), care se descarcă singure la primul `import`.
 :::
 
 ### 🔮 CP7.3.3 Citește și prezice

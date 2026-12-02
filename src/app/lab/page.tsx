@@ -24,7 +24,7 @@ const INTREBARI = [
   {
     intrebare: "Ce biblioteci pot importa?",
     raspuns:
-      "Toată biblioteca standard Python: math, random, datetime, collections, itertools, string și celelalte. Pachetele externe, precum numpy sau pandas, nu sunt disponibile în laborator.",
+      "Toată biblioteca standard Python (math, random, datetime, collections, itertools, sqlite3 și celelalte), plus numpy, pandas, matplotlib, scikit-learn și scipy. Bibliotecile mari se descarcă automat la primul import, care durează mai mult; graficele matplotlib apar sub rezultat. Alte pachete nu se pot instala.",
   },
   {
     intrebare: "Ce se întâmplă dacă programul meu intră într-o buclă infinită?",
@@ -59,6 +59,11 @@ export default function LabPage() {
           <li>Citești date cu <code className="cod-inline">input()</code>, din câmpul „Date de intrare”.</li>
           <li>Când apare o eroare, primești și o explicație în română: ce înseamnă și unde să te uiți.</li>
           <li>Oprești oricând un program care rulează prea mult.</li>
+          <li>
+            Lucrezi cu date: <code className="cod-inline">numpy</code>, <code className="cod-inline">pandas</code>,{" "}
+            <code className="cod-inline">scikit-learn</code>, iar graficele din <code className="cod-inline">matplotlib</code> apar
+            direct sub rezultat.
+          </li>
         </ul>
 
         <h2 className="pt-4 text-xl font-black text-foreground">Ce să încerci primul</h2>

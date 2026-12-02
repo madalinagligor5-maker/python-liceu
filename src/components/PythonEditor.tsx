@@ -51,6 +51,8 @@ export default function PythonEditor({
   const [stare, setStare] = useState<Stare>("inactiv");
   const [verdict, setVerdict] = useState<"ok" | "gresit" | null>(null);
   const [aRulat, setARulat] = useState(false);
+  const [pachete, setPachete] = useState<string[] | null>(null);
+  const [imagini, setImagini] = useState<string[]>([]);
   const opresteRef = useRef<(() => void) | null>(null);
 
   const folosesteInput = /\binput\s*\(/.test(cod);
@@ -60,6 +62,7 @@ export default function PythonEditor({
     setMesajSistem(null);
     setVerdict(null);
     setOutput("");
+    setImagini([]);
     setARulat(true);
     setStare(esteInterpretorIncarcat() ? "rulare" : "incarcare");
 
@@ -69,7 +72,12 @@ export default function PythonEditor({
     let afisat = "";
     const { rezultat, opreste } = ruleazaPython(cod, {
       intrare,
-      onStart: () => setStare("rulare"),
+      onStart: () => {
+        setPachete(null);
+        setStare("rulare");
+      },
+      onIncarcarePachete: (p) => setPachete(p),
+      onImagine: (png) => setImagini((v) => [...v, png]),
       onStdout: (s) => {
         capturat += s;
         afisat += s;
@@ -83,6 +91,7 @@ export default function PythonEditor({
     opresteRef.current = opreste;
     const r = await rezultat;
     opresteRef.current = null;
+    setPachete(null);
     setStare("inactiv");
 
     if (r.status === "ok") {
@@ -104,7 +113,9 @@ export default function PythonEditor({
       setMesajSistem("Execuția a fost oprită.");
     } else {
       setMesajSistem(
-        "Interpretorul Python (~15 MB) nu a putut fi încărcat. Verifică conexiunea la internet și apasă din nou „Rulează codul”."
+        r.mesaj.startsWith("Nu am putut încărca bibliotecile")
+          ? "Bibliotecile importate (numpy, pandas…) nu au putut fi descărcate. Verifică conexiunea la internet și apasă din nou „Rulează codul”."
+          : "Interpretorul Python (~15 MB) nu a putut fi încărcat. Verifică conexiunea la internet și apasă din nou „Rulează codul”."
       );
     }
   };
@@ -198,7 +209,9 @@ export default function PythonEditor({
           disabled={ruleaza}
           className="rounded-lg bg-amber-400 hover:bg-amber-500 px-4 py-2 text-sm font-black text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-60 shadow-xs cursor-pointer"
         >
-          {stare === "incarcare"
+          {pachete
+            ? "Se descarcă bibliotecile…"
+            : stare === "incarcare"
             ? "Se încarcă Python…"
             : stare === "rulare"
               ? "Se rulează…"
@@ -248,6 +261,23 @@ export default function PythonEditor({
         </pre>
       )}
 
+      {pachete && (
+        <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">
+          Se descarcă {pachete.join(", ")}. Doar la prima rulare durează mai mult (până la un minut, după conexiune);
+          apoi bibliotecile rămân încărcate.
+        </p>
+      )}
+
+      {imagini.map((png, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={i}
+          src={`data:image/png;base64,${png}`}
+          alt={`Graficul ${i + 1} desenat de program`}
+          className="mt-3 max-w-full rounded-lg border border-black/10 bg-white"
+        />
+      ))}
+
       {eroare && (
         <p className="mt-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-900" role="status">
           <strong>{eroare.tip}</strong> — {explicaEroarea(eroare)}
@@ -260,7 +290,7 @@ export default function PythonEditor({
         </p>
       )}
 
-      {aRulat && !ruleaza && !output && !eroare && !mesajSistem && expectedOutput === undefined && (
+      {aRulat && !ruleaza && !output && !eroare && !mesajSistem && !imagini.length && expectedOutput === undefined && (
         <p className="mt-2 text-xs text-foreground/65">Programul a rulat fără să afișeze nimic. Folosește print() ca să vezi un rezultat.</p>
       )}
     </div>

@@ -17,23 +17,38 @@ export default function CodeBlock({
   const lines = code.split("\n");
   const [rezultat, setRezultat] = useState<{ text: string; eroare: boolean } | null>(null);
   const [inRulare, setInRulare] = useState(false);
+  const [pachete, setPachete] = useState<string[] | null>(null);
+  const [imagini, setImagini] = useState<string[]>([]);
 
   const ruleazaExemplul = async () => {
     setInRulare(true);
     setRezultat(null);
+    setImagini([]);
     let text = "";
+    const grafice: string[] = [];
     const { rezultat: r } = ruleazaPython(code, {
       onStdout: (s) => (text += s),
       onStderr: (s) => (text += s),
+      onIncarcarePachete: (p) => setPachete(p),
+      onStart: () => setPachete(null),
+      onImagine: (png) => grafice.push(png),
     });
     const final = await r;
     setInRulare(false);
-    if (final.status === "ok") setRezultat({ text: text || "(programul nu a afișat nimic)", eroare: false });
+    setPachete(null);
+    setImagini(grafice);
+    if (final.status === "ok")
+      setRezultat({ text: text || (grafice.length ? "" : "(programul nu a afișat nimic)"), eroare: false });
     else if (final.status === "eroare-python")
       setRezultat({ text: `${text}${final.eroare.traceback}\n\n${explicaEroarea(final.eroare)}`, eroare: true });
     else if (final.status === "timeout") setRezultat({ text: "Execuția a durat prea mult și a fost oprită.", eroare: true });
     else if (final.status === "eroare-incarcare")
-      setRezultat({ text: "Interpretorul Python nu a putut fi încărcat. Verifică conexiunea.", eroare: true });
+      setRezultat({
+        text: final.mesaj.startsWith("Nu am putut încărca bibliotecile")
+          ? "Bibliotecile importate nu au putut fi descărcate. Verifică conexiunea și încearcă din nou."
+          : "Interpretorul Python nu a putut fi încărcat. Verifică conexiunea.",
+        eroare: true,
+      });
   };
   const [explanations, setExplanations] = useState<Record<number, string | undefined>>({});
   const [loading, setLoading] = useState<Record<number, boolean>>({});
@@ -79,7 +94,7 @@ export default function CodeBlock({
               disabled={inRulare}
               className="ml-auto rounded-md bg-amber-400 px-2.5 py-1 text-xs font-black text-slate-950 hover:bg-amber-300 disabled:opacity-60 font-sans"
             >
-              {inRulare ? "Se rulează…" : "▶ Rulează exemplul"}
+              {pachete ? "Se descarcă bibliotecile…" : inRulare ? "Se rulează…" : "▶ Rulează exemplul"}
             </button>
           )}
         </div>
@@ -114,12 +129,29 @@ export default function CodeBlock({
         })}
         </div>
       </div>
+      {pachete && (
+        <p aria-live="polite" className="border-t border-white/10 bg-black/40 px-4 py-3 font-sans text-xs text-amber-200">
+          Se descarcă {pachete.join(", ")}. Doar la prima rulare durează mai mult (până la un minut, după
+          conexiune); apoi bibliotecile rămân încărcate.
+        </p>
+      )}
       {rezultat && (
         <div aria-live="polite" className="border-t border-white/10 bg-black/40 p-4">
           <p className="mb-1 text-[10px] font-sans font-bold uppercase tracking-widest text-white/60">Rezultat</p>
-          <pre className={`overflow-x-auto whitespace-pre font-mono text-xs ${rezultat.eroare ? "text-red-300" : "text-emerald-300"}`}>
-            {rezultat.text}
-          </pre>
+          {rezultat.text && (
+            <pre className={`overflow-x-auto whitespace-pre font-mono text-xs ${rezultat.eroare ? "text-red-300" : "text-emerald-300"}`}>
+              {rezultat.text}
+            </pre>
+          )}
+          {imagini.map((png, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={i}
+              src={`data:image/png;base64,${png}`}
+              alt={`Graficul ${i + 1} desenat de program`}
+              className="mt-3 max-w-full rounded-lg bg-white"
+            />
+          ))}
         </div>
       )}
     </div>
