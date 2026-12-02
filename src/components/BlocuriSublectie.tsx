@@ -54,7 +54,8 @@ export default function BlocuriSublectie({
               !b.code.includes("___") &&
               !/\binput\s*\(/.test(b.code) &&
               !/^\s*(import|from)\s+(turtle|tkinter|pygame|numpy|pandas|matplotlib|sklearn|requests)\b/m.test(b.code);
-            const eticheta = b.lang === "text" ? "rezultat" : b.lang === "cpp" ? "C++" : `${b.lang}.py`;
+            const ETICHETE_LIMBAJ: Record<string, string> = { text: "rezultat", cpp: "C++", sql: "SQL" };
+            const eticheta = ETICHETE_LIMBAJ[b.lang] ?? `${b.lang}.py`;
             return <CodeBlock key={i} code={b.code} label={eticheta} ruleaza={rulabil} />;
           }
           if (b.tip === "card") {

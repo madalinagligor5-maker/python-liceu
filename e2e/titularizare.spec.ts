@@ -25,3 +25,15 @@ test.describe("Titularizare Informatică", () => {
     expect(await page.getByRole("button", { name: /Rulează/ }).count()).toBeGreaterThan(5);
   });
 });
+
+test.describe("Titularizare — lecții cu abonament", () => {
+  test("Fără cont: rezumat și ofertă, fără conținutul lecției", async ({ page }) => {
+    await page.goto("/titularizare-informatica/algoritmi-pe-grafuri");
+    await expect(page.getByText("Lecția face parte din abonament.")).toBeVisible();
+    await expect(page.getByRole("link", { name: "Vezi abonamentul" })).toHaveAttribute("href", "/preturi");
+    await expect(page.locator("pre")).toHaveCount(0);
+    await expect(page.locator("body")).not.toContainText("def dijkstra");
+    const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+    expect(robots).toContain("noindex");
+  });
+});

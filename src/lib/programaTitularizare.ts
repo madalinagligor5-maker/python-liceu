@@ -58,6 +58,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XI/reprezentarea-grafurilor-matrice-liste-de-adiacenta",
           "XI/tipuri-de-grafuri-complet-conex-ponderat-hamiltonian-eulerian",
         ],
+        lectii: ["algoritmi-pe-grafuri"],
       },
       {
         text: "Modelul ierarhic — arborele: cu rădăcină, ordonat, binar, binar de căutare, binar complet, ansamblu (heap)",
@@ -66,8 +67,9 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XI/arbori-binari-si-arbori-binari-de-cautare",
           "XI/heap-ansamblu",
         ],
+        lectii: ["arbori-si-heap"],
       },
-      { text: "Modelul obiectual — clase și obiecte", module: ["XI/modelul-conceptual-obiectual-clase-obiecte-mostenire"] },
+      { text: "Modelul obiectual — clase și obiecte", module: ["XI/modelul-conceptual-obiectual-clase-obiecte-mostenire"], lectii: ["programare-orientata-pe-obiecte-in-python"] },
     ],
   },
   {
@@ -98,6 +100,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
         text: "Algoritmi de bază pentru prelucrarea seriilor de valori",
         practica: true,
         module: ["IX/functii-predefinite-pentru-calcule-si-pentru-colectii", "IX/clasa-list-operatori-de-baza"],
+        lectii: ["probleme-de-tip-subiect-cu-barem"],
       },
       {
         text: "Date numerice: cifrele unui număr, divizibilitate, algoritmul lui Euclid, ciurul lui Eratostene, baze de numerație, exponențiere rapidă",
@@ -123,6 +126,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
         text: "Liste sortate: căutarea binară, interclasarea",
         practica: true,
         module: ["X/cautarea-binara", "X/interclasarea-a-doua-liste-ordonate"],
+        lectii: ["proiectul-de-lectie-la-informatica"],
       },
       {
         text: "Criptare și verificarea integrității datelor: substituție monoalfabetică, cifrul lui Cezar, cifrul Vigenère, algoritmul lui Fletcher",
@@ -131,8 +135,9 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "X/cifrul-vigenere",
           "X/suma-de-control-algoritmul-lui-fletcher",
         ],
+        lectii: ["probleme-de-tip-subiect-cu-barem"],
       },
-      { text: "Algoritmi de umplere (Flood Fill)", module: ["X/algoritmi-de-umplere-flood-fill"] },
+      { text: "Algoritmi de umplere (Flood Fill)", module: ["X/algoritmi-de-umplere-flood-fill"], lectii: ["probleme-de-tip-subiect-cu-barem"] },
       {
         text: "Grafuri: parcurgere în lățime (BFS) și în adâncime (DFS), Roy-Warshall, Dijkstra, Roy-Floyd, Prim, Kruskal",
         module: [
@@ -144,6 +149,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XI/arbore-de-acoperire-minim-algoritmul-lui-prim",
           "XI/arbore-de-acoperire-minim-algoritmul-lui-kruskal",
         ],
+        lectii: ["algoritmi-pe-grafuri"],
       },
       {
         text: "Arbori binari: parcurgere în preordine, inordine și postordine; arbori binari de căutare; ansamblu (heap)",
@@ -152,6 +158,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XI/cautare-si-inserare-intr-un-arbore-binar-de-cautare",
           "XI/heap-ansamblu",
         ],
+        lectii: ["arbori-si-heap"],
       },
     ],
   },
@@ -159,8 +166,8 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
     cod: "C.4",
     titlu: "Metode de programare",
     teme: [
-      { text: "Divide et impera", module: ["X/metoda-divide-et-impera"] },
-      { text: "Greedy", module: ["X/metoda-greedy"] },
+      { text: "Divide et impera", module: ["X/metoda-divide-et-impera"], lectii: ["cum-recunosti-metoda-de-programare"] },
+      { text: "Greedy", module: ["X/metoda-greedy"], lectii: ["cum-recunosti-metoda-de-programare"] },
       {
         text: "Backtracking",
         module: [
@@ -168,8 +175,9 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XI/backtracking-probleme-clasice-permutari-regine",
           "XI/backtracking-generalizat",
         ],
+        lectii: ["cum-recunosti-metoda-de-programare"],
       },
-      { text: "Programare dinamică", module: ["XI/programare-dinamica"] },
+      { text: "Programare dinamică", module: ["XI/programare-dinamica"], lectii: ["cum-recunosti-metoda-de-programare", "probleme-de-tip-subiect-cu-barem"] },
     ],
   },
   {
@@ -213,6 +221,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
         text: "Fișiere text: deschidere, citire, scriere, închidere (clasa TextIOWrapper)",
         practica: true,
         module: ["IX/fisiere-text-deschidere-citire-scriere-inchidere"],
+        lectii: ["fisiere-text-si-tkinter"],
       },
       {
         text: "Biblioteca tkinter: ferestre, butoane, etichete, casete text (Tk, Label, Button, Entry, Text, Frame, Canvas), plasare cu pack, grid, place",
@@ -221,6 +230,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "IX/tkinter-fereastra-principala-si-widget-uri-de-baza",
           "IX/tkinter-gestionarea-plasarii-si-a-evenimentelor",
         ],
+        lectii: ["fisiere-text-si-tkinter"],
       },
       {
         text: "Programare orientată pe obiecte: clasă, membri, obiecte, niveluri de acces, constructor, destructor, clasă derivată",
@@ -229,6 +239,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XI/poo-in-python-sintaxa-class-si-constructorul",
           "XI/poo-in-python-niveluri-de-acces-si-clase-derivate",
         ],
+        lectii: ["programare-orientata-pe-obiecte-in-python"],
       },
     ],
   },
@@ -261,6 +272,7 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XII/sql-functii-agregate-si-grupare",
           "XII/sql-join-si-subinterogari",
         ],
+        lectii: ["baze-de-date-din-python-sqlite3"],
       },
       {
         text: "SQL: comenzi DML, DDL (inclusiv secvențe, indecși, vederi), DCL și TCL",
@@ -269,8 +281,9 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
           "XII/sql-ddl-creare-si-modificare-a-structurii",
           "XII/sql-dcl-si-tcl-drepturi-si-tranzactii",
         ],
+        lectii: ["baze-de-date-din-python-sqlite3"],
       },
-      { text: "Clasele Python Connection și Cursor: conectare, executarea comenzilor, închiderea conexiunii", module: ["XII/clasele-connection-si-cursor-din-python"] },
+      { text: "Clasele Python Connection și Cursor: conectare, executarea comenzilor, închiderea conexiunii", module: ["XII/clasele-connection-si-cursor-din-python"], lectii: ["baze-de-date-din-python-sqlite3"] },
     ],
   },
   {
@@ -315,8 +328,8 @@ export const CAPITOLE_PROGRAMA: CapitolProgramei[] = [
     cod: "E",
     titlu: "Metodica predării disciplinelor informatice",
     teme: [
-      { text: "Proiectarea activității didactice: curriculum național, competențe, standarde de evaluare, planificare, proiect de lecție" },
-      { text: "Strategii didactice: tipuri de lecții, metode, forme de organizare, mijloace de învățământ" },
+      { text: "Proiectarea activității didactice: curriculum național, competențe, standarde de evaluare, planificare, proiect de lecție", lectii: ["proiectul-de-lectie-la-informatica"] },
+      { text: "Strategii didactice: tipuri de lecții, metode, forme de organizare, mijloace de învățământ", lectii: ["proiectul-de-lectie-la-informatica"] },
       {
         text: "Evaluarea: metode și instrumente, itemi (proiectare, avantaje, limite), notare și erori de evaluare",
         lectii: ["itemi-de-evaluare-la-informatica"],
