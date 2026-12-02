@@ -68,7 +68,7 @@ function inline(text: string): string {
 }
 
 /** Împarte un bloc de text dintr-o sublecție în blocuri (paragrafe/liste/code). */
-function parseazaBlocuri(lines: string[]): Bloc[] {
+export function parseazaBlocuri(lines: string[]): Bloc[] {
   const blocuri: Bloc[] = [];
   let i = 0;
 

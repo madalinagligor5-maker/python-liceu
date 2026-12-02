@@ -50,7 +50,10 @@ test.describe("Date structurate (JSON-LD) — parsează valid și au câmpurile 
 
   test("Pagina de modul (/curriculum/IX/...): BreadcrumbList cu 3 niveluri", async ({ page }) => {
     await page.goto("/curriculum/IX");
-    const primulModul = await page.locator('a[href^="/curriculum/IX/"]').first().getAttribute("href");
+    // Primul link spre o pagină de modul (/curriculum/IX/<slug>), nu spre un pas de lecție.
+    const primulModul = await page
+      .locator('a[href^="/curriculum/IX/"]')
+      .evaluateAll((a) => a.map((x) => x.getAttribute("href")!).find((h) => h.split("/").length === 4));
     expect(primulModul).toBeTruthy();
 
     await page.goto(primulModul!);

@@ -23,6 +23,7 @@ const linkuriMaiMult: LinkNav[] = [
   { href: "/exercitii", label: "Exerciții practice", sub: "Probleme suplimentare, cu verificare automată" },
   { href: "/resurse", label: "Fișe PDF", sub: "Materiale de printat pentru fiecare modul" },
   { href: "/profesori", label: "Pentru profesori", sub: "Planificări, fișe și teste" },
+  { href: "/titularizare-informatica", label: "Titularizare Informatică", sub: "Programa pe teme, cu Python" },
   { href: "/blog", label: "Blog", sub: "Ghiduri și noutăți" },
   { href: "/despre", label: "Despre", sub: "Cum sunt construite lecțiile" },
 ];

@@ -13,6 +13,7 @@ const radacina = process.cwd();
 const PACHETE = {
   lectii: /^content\/(lectii_|curs-practic-)[^/]*\.md$/,
   blog: /^content\/blog\/[^/]*\.md$/,
+  titularizare: /^content\/titularizare\/[^/]*\.md$/,
   profesori: /^content\/(materiale-profesori\/[^/]*\.md|planificari\/[^/]*\.json)$/,
   exercitii: /^content\/exercitii\.json$/,
   predictii: /^content\/predicții\.json$/,

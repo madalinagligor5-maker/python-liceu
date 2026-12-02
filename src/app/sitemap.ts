@@ -3,6 +3,7 @@ import { capitole, esteCapitolCopii, hrefModul } from "@/lib/curriculum";
 import { toateModuleleCurs, hrefModulCurs } from "@/lib/curs";
 import { exercitiiPracticeLiberAccesibile } from "@/lib/acces";
 import { getToateArticolele } from "@/lib/blog";
+import { getLectiiTitularizare } from "@/lib/titularizare";
 import { SITE_URL } from "@/lib/seo";
 import { ceaMaiRecenta, dataModificareFisier, fisierContinutModul } from "@/lib/dateModificare";
 
@@ -88,6 +89,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
   const ultimulArticol = ceaMaiRecenta(...blog.map((b) => (b.lastModified ? new Date(b.lastModified) : undefined)));
 
+  // Doar lecțiile gratuite: cele cu abonament arată un rezumat și au noindex.
+  const titularizare: Intrare[] = (await getLectiiTitularizare())
+    .filter((l) => l.gratuit)
+    .map((l) => pagina(`/titularizare-informatica/${l.slug}`, 0.6, [`content/titularizare/${String(l.ordine).padStart(2, "0")}-${l.slug}.md`]));
+
   return [
     statica("/", 1),
     statica("/curriculum", 0.9),
@@ -105,6 +111,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...[1, 2, 3].map((n) => pagina(`/kids/aventura/${n}`, 0.5, ["src/app/kids/aventura/[nivelId]/page.tsx"])),
     statica("/kids/fise-print", 0.5),
     statica("/profesori", 0.6),
+    statica("/titularizare-informatica", 0.7),
+    ...titularizare,
     statica("/despre", 0.5),
     statica("/exercitii", 0.5),
     ...exercitii,
