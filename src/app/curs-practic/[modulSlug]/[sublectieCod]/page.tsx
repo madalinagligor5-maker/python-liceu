@@ -15,6 +15,7 @@ import {
 } from "@/lib/cursSublectii";
 import BlocuriSublectie from "@/components/BlocuriSublectie";
 import LectieContainer from "@/components/LectieContainer";
+import BaraPasi from "@/components/BaraPasi";
 import SublectieGate from "@/components/SublectieGate";
 import MarcheazaPasDeschis from "@/components/MarcheazaPasDeschis";
 import PythonEditor from "@/components/PythonEditor";
@@ -130,6 +131,24 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
     </nav>
   );
 
+  const indexPas = modul.sublectii.findIndex((x) => x.cod === sublectieCod);
+  const baraPasi = (
+    <BaraPasi
+      pasi={modul.sublectii.map((x) => ({
+        href: `${hrefModulCurs(modul)}/${x.cod}`,
+        titlu: x.titlu,
+        icon: ICOANE_SUBLECTIE[x.tip],
+      }))}
+      indexCurent={indexPas}
+      modul={{ titlu: modul.titlu, href: hrefModulCurs(modul), eticheta: `Modulul ${modul.cod}` }}
+    />
+  );
+  const pasCompact = (
+    <p className="mt-3 text-sm font-bold text-foreground lg:hidden">
+      Pasul {indexPas + 1} din {modul.sublectii.length}
+    </p>
+  );
+
   const { user, meta } = await getUtilizatorCurent();
   const areAcces = modul.gratuit || (await areAccesPlatit(user, meta));
 
@@ -137,60 +156,64 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
     // Variantă „teaser", randată server-side — la fel ca la liceu, conținutul
     // plătit nu e citit deloc pe această ramură.
     return (
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:max-w-5xl lg:px-8">
-        {breadcrumbJsonLd}
-        {breadcrumb}
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10 lg:px-8">
+        {baraPasi}
+        <div className="min-w-0">
+          {breadcrumbJsonLd}
+          {breadcrumb}
+          {pasCompact}
 
-        <div className="mt-4 flex items-center gap-3 mb-6">
-          <span aria-hidden="true" className="text-3xl">
-            {icon}
-          </span>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-              {modul.cod} {modul.titlu}
+          <div className="mt-4 flex items-center gap-3 mb-6">
+            <span aria-hidden="true" className="text-3xl">
+              {icon}
+            </span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-brand">
+                {modul.cod} {modul.titlu}
+              </p>
+              <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
+                {sublectieInfo.titlu}
+              </h1>
+            </div>
+          </div>
+
+          <p className="text-sm leading-relaxed text-foreground/70">{sublectieInfo.descriere}</p>
+
+          <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
+            <p className="font-semibold text-amber-900">
+              🔒 Acest modul face parte din abonament (același pentru liceu și Cursul practic).
             </p>
-            <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
-              {sublectieInfo.titlu}
-            </h1>
-          </div>
-        </div>
-
-        <p className="text-sm leading-relaxed text-foreground/70">{sublectieInfo.descriere}</p>
-
-        <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
-          <p className="font-semibold text-amber-900">
-            🔒 Acest modul face parte din abonament (același pentru liceu și Cursul practic).
-          </p>
-          <p className="mt-1 text-sm text-amber-700">
-            Modulul 1 e complet gratuit, ca să poți încerca stilul cursului
-            înainte de a te abona.
-          </p>
-          <div className="mt-4 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/curs-practic/preturi"
-              className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
-            >
-              Vezi planurile cursului
-            </Link>
-            {!user ? (
+            <p className="mt-1 text-sm text-amber-700">
+              Modulul 1 e complet gratuit, ca să poți încerca stilul cursului
+              înainte de a te abona.
+            </p>
+            <div className="mt-4 flex flex-wrap justify-center gap-3">
               <Link
-                href={`/login?redirect=${encodeURIComponent(`/curs-practic/${modulSlug}/${sublectieCod}`)}`}
-                className="rounded-xl border border-black/10 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-brand hover:text-brand"
+                href="/curs-practic/preturi"
+                className="rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
               >
-                Ai deja cont? Intră în cont
+                Vezi planurile cursului
               </Link>
-            ) : (
-              <Link
-                href="/cont"
-                className="rounded-xl border border-black/10 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-brand hover:text-brand"
-              >
-                Contul meu
-              </Link>
-            )}
+              {!user ? (
+                <Link
+                  href={`/login?redirect=${encodeURIComponent(`/curs-practic/${modulSlug}/${sublectieCod}`)}`}
+                  className="rounded-xl border border-black/10 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-brand hover:text-brand"
+                >
+                  Ai deja cont? Intră în cont
+                </Link>
+              ) : (
+                <Link
+                  href="/cont"
+                  className="rounded-xl border border-black/10 px-5 py-2.5 text-sm font-semibold text-foreground transition hover:border-brand hover:text-brand"
+                >
+                  Contul meu
+                </Link>
+              )}
+            </div>
           </div>
-        </div>
 
-        {navigarePrevUrm}
+          {navigarePrevUrm}
+        </div>
       </div>
     );
   }
@@ -220,82 +243,86 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
   if (!continut) notFound();
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:max-w-5xl lg:px-8">
-      {breadcrumbJsonLd}
-      {breadcrumb}
-      <MarcheazaPasDeschis cod={sublectieCod} sursa="curs_practic" />
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:grid lg:max-w-7xl lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10 lg:px-8">
+      {baraPasi}
+      <div className="min-w-0">
+        {breadcrumbJsonLd}
+        {breadcrumb}
+        {pasCompact}
+        <MarcheazaPasDeschis cod={sublectieCod} sursa="curs_practic" />
 
-      <div className="mt-4 flex items-center gap-3 mb-6">
-        <span aria-hidden="true" className="text-3xl">
-          {icon}
-        </span>
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand">
-            {modul.cod} {modul.titlu}
-          </p>
-          <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
-            {continut.titlu}
-          </h1>
+        <div className="mt-4 flex items-center gap-3 mb-6">
+          <span aria-hidden="true" className="text-3xl">
+            {icon}
+          </span>
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wide text-brand">
+              {modul.cod} {modul.titlu}
+            </p>
+            <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
+              {continut.titlu}
+            </h1>
+          </div>
         </div>
-      </div>
 
-      <LectieContainer>
-        <BlocuriSublectie
-          blocuri={continut.blocuri}
-          esteVerificare={continut.esteVerificare}
-          esteExercitii={continut.esteExercitii}
-          permiteRulare={!sublectieCod.endsWith(".3")}
-        />
-      </LectieContainer>
+        <LectieContainer>
+          <BlocuriSublectie
+            blocuri={continut.blocuri}
+            esteVerificare={continut.esteVerificare}
+            esteExercitii={continut.esteExercitii}
+            permiteRulare={!sublectieCod.endsWith(".3")}
+          />
+        </LectieContainer>
 
-      {itemsCod.length > 0 && (
-        <div className="mt-10 space-y-6">
-          <h3 className="flex items-center gap-2 text-lg font-bold text-foreground [font-family:var(--font-fraunces)]">
-            <span className="text-2xl" aria-hidden="true">
-              ✍️
-            </span>
-            Scrie tu codul — verificare prin execuție
-          </h3>
-          {itemsCod.map((b, idx) => {
-            const item = b as Extract<
-              import("@/lib/markdownMini").Bloc,
-              { tip: "verifica-cod" }
-            >;
-            return (
-              <ScrollReveal key={idx} index={idx} delayMs={100}>
-                <div className="rounded-2xl border border-brand-border bg-white p-5 shadow-depth-sm">
-                  <p className="text-sm font-medium text-foreground">{item.enunt}</p>
-                  <div className="mt-3">
-                    <PythonEditor
-                      initialCode={item.template || "# Scrie aici codul tău Python\n"}
-                      expectedOutput={item.expectedOutput}
-                      titlu="Editor Python (rulează în browser)"
-                      height={item.template ? 180 : 140}
-                    />
+        {itemsCod.length > 0 && (
+          <div className="mt-10 space-y-6">
+            <h3 className="flex items-center gap-2 text-lg font-bold text-foreground [font-family:var(--font-fraunces)]">
+              <span className="text-2xl" aria-hidden="true">
+                ✍️
+              </span>
+              Scrie tu codul — verificare prin execuție
+            </h3>
+            {itemsCod.map((b, idx) => {
+              const item = b as Extract<
+                import("@/lib/markdownMini").Bloc,
+                { tip: "verifica-cod" }
+              >;
+              return (
+                <ScrollReveal key={idx} index={idx} delayMs={100}>
+                  <div className="rounded-2xl border border-brand-border bg-white p-5 shadow-depth-sm">
+                    <p className="text-sm font-medium text-foreground">{item.enunt}</p>
+                    <div className="mt-3">
+                      <PythonEditor
+                        initialCode={item.template || "# Scrie aici codul tău Python\n"}
+                        expectedOutput={item.expectedOutput}
+                        titlu="Editor Python (rulează în browser)"
+                        height={item.template ? 180 : 140}
+                      />
+                    </div>
+                    <p className="mt-2 text-xs text-foreground/65">
+                      Rulează codul — dacă rezultatul corespunde, ai demonstrat că
+                      stăpânești conceptul, nu doar l-ai recunoscut în grilă.
+                    </p>
                   </div>
-                  <p className="mt-2 text-xs text-foreground/65">
-                    Rulează codul — dacă rezultatul corespunde, ai demonstrat că
-                    stăpânești conceptul, nu doar l-ai recunoscut în grilă.
-                  </p>
-                </div>
-              </ScrollReveal>
-            );
-          })}
-        </div>
-      )}
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        )}
 
-      <ScrollReveal className="mt-10">
-        <SublectieGate
-          exercitii={exercitii}
-          intrebari={intrebari}
-          clasa="CP"
-          sublectieCod={sublectieCod}
-          autentificat={Boolean(user)}
-          exercitiiNecesare={exercitiiNecesare}
-        />
-      </ScrollReveal>
+        <ScrollReveal className="mt-10">
+          <SublectieGate
+            exercitii={exercitii}
+            intrebari={intrebari}
+            clasa="CP"
+            sublectieCod={sublectieCod}
+            autentificat={Boolean(user)}
+            exercitiiNecesare={exercitiiNecesare}
+          />
+        </ScrollReveal>
 
-      {navigarePrevUrm}
+        {navigarePrevUrm}
+      </div>
     </div>
   );
 }

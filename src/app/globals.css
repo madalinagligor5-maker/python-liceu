@@ -332,27 +332,28 @@ main { isolation: isolate; }
 }
 
 /* Carduri de teorie (:::tip / :::exemplu / :::atentie) din lecții */
+/* Casete discrete: fundal abia colorat și o linie în stânga, fără chenar
+   și fără umbră, ca textul lecției să curgă fără să pară spart în cutii. */
 .bloc-card {
-  border-radius: 1rem;
-  border-width: 1px;
+  border-radius: 0.75rem;
+  border-width: 0 0 0 3px;
   border-style: solid;
-  padding: 1rem 1.25rem;
-  box-shadow: var(--shadow-depth-sm);
+  padding: 0.875rem 1.125rem;
 }
 
 .bloc-card--tip {
-  background: var(--brand-light);
-  border-color: var(--brand-border);
+  background: #fffbeb;
+  border-color: #f59e0b;
 }
 
 .bloc-card--exemplu {
-  background: var(--accent-light);
-  border-color: #bfdbfe;
+  background: #f5f8ff;
+  border-color: #60a5fa;
 }
 
 .bloc-card--atentie {
-  background: #fef2f2;
-  border-color: #fecaca;
+  background: #fff6f6;
+  border-color: #f87171;
 }
 
 .bloc-card--icon {
@@ -412,7 +413,7 @@ main { isolation: isolate; }
    discretă, ca și chenarele de tip să aibă aceeași senzație de profunzime
    ca în modul luminos, nu doar în el. */
 #lectie-articol.tema-dark .bloc-card {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
 }
 
 #lectie-articol.tema-dark .cod-inline {

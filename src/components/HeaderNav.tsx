@@ -12,20 +12,19 @@ import { TRASEE } from "@/lib/trasee";
 
 type LinkNav = { href: string; label: string; sub: string };
 
-/** Traseele, grupate sub „Cursuri". */
+/** Traseele, grupate sub „Cursuri", plus pregătirea pentru titularizare. */
 const linkuriCursuri: LinkNav[] = [
   ...TRASEE.map((t) => ({ href: t.ansamblu.href, label: `${t.icon} ${t.nume}`, sub: t.subtitlu })),
+  { href: "/titularizare-informatica", label: "🧑‍🏫 Titularizare", sub: "Programa pe teme, pentru profesori" },
 ];
 
-/** Opțiuni secundare, grupate sub „Mai mult". */
-const linkuriMaiMult: LinkNav[] = [
-  { href: "/curriculum", label: "Curriculum complet", sub: "Toate modulele de liceu, pe clase" },
-  { href: "/exercitii", label: "Exerciții practice", sub: "Probleme suplimentare, cu verificare automată" },
-  { href: "/resurse", label: "Fișe PDF", sub: "Materiale de printat pentru fiecare modul" },
+/** Materialele de lucru, grupate sub „Resurse". */
+const linkuriResurse: LinkNav[] = [
+  { href: "/exercitii", label: "Exerciții practice", sub: "Probleme cu verificare automată, pe module" },
+  { href: "/resurse", label: "Fișe PDF", sub: "Rezumate de printat pentru fiecare modul" },
+  { href: "/blog", label: "Ghiduri", sub: "Articole: de la primul program la probleme rezolvate" },
   { href: "/profesori", label: "Pentru profesori", sub: "Planificări, fișe și teste" },
-  { href: "/titularizare-informatica", label: "Titularizare Informatică", sub: "Programa pe teme, cu Python" },
-  { href: "/blog", label: "Blog", sub: "Ghiduri și noutăți" },
-  { href: "/despre", label: "Despre", sub: "Cum sunt construite lecțiile" },
+  { href: "/curriculum", label: "Curriculum complet", sub: "Toate modulele, pe clase" },
 ];
 
 const linkuriKids: LinkNav[] = [
@@ -39,14 +38,6 @@ const linkuriProfesor: LinkNav[] = [
   { href: "/profesor/materiale", label: "📚 Materiale", sub: "Resurse suplimentare" },
   { href: "/profesor/fise", label: "📄 Fișe de lucru", sub: "Printabile, cu/fără barem" },
   { href: "/profesor/teste/generator", label: "📝 Generator de teste", sub: "Din bancă de quiz-uri" },
-];
-
-/** Glosar scurt: ce înseamnă fiecare zonă a site-ului. */
-const GLOSAR = [
-  ["Curriculum", "harta materiei, pe clase și module"],
-  ["Lecție", "un modul parcurs în 6 pași, de la explicație la verificare"],
-  ["Exerciții", "practică suplimentară pe fiecare modul"],
-  ["Laborator", "editor liber, fără cerință, pentru experimente"],
 ];
 
 function Dropdown({
@@ -108,7 +99,7 @@ function Dropdown({
       {deschis && (
         <div
           id={idPanou}
-          className={`absolute left-0 top-full z-50 mt-3 ${latime} rounded-2xl border border-black/10 bg-white/95 p-3 shadow-depth-lg backdrop-blur-xl`}
+          className={`absolute left-0 top-full z-50 mt-3 ${latime} rounded-2xl border border-black/10 bg-white p-3 shadow-depth-lg`}
         >
           {children(() => setDeschis(false))}
         </div>
@@ -167,7 +158,11 @@ export default function HeaderNav({
 
   const inchideMobil = () => setMobileMeniuDeschis(false);
   const cursuriActiv =
-    pathname.startsWith("/curriculum") || pathname.startsWith("/kids") || pathname.startsWith("/curs-practic");
+    pathname.startsWith("/curriculum") ||
+    pathname.startsWith("/kids") ||
+    pathname.startsWith("/curs-practic") ||
+    pathname.startsWith("/titularizare");
+  const resurseActiv = ["/exercitii", "/resurse", "/blog", "/profesori"].some((p) => pathname.startsWith(p));
 
   return (
     <>
@@ -199,6 +194,9 @@ export default function HeaderNav({
               </>
             )}
           </Dropdown>
+          <Dropdown eticheta="Resurse" activ={resurseActiv} latime="w-[22rem]">
+            {(inchide) => <ListaLinkuri linkuri={linkuriResurse} onAles={inchide} />}
+          </Dropdown>
           <Link
             href="/lab"
             aria-current={pathname === "/lab" ? "page" : undefined}
@@ -213,20 +211,6 @@ export default function HeaderNav({
           >
             Prețuri
           </Link>
-          <Dropdown eticheta="Mai mult" activ={false} latime="w-[22rem]">
-            {(inchide) => (
-              <>
-                <ListaLinkuri linkuri={linkuriMaiMult} onAles={inchide} />
-                <dl className="mt-2 space-y-1 border-t border-[#EBE7DF] px-3 pt-2 text-[11px] text-[#525B6C]">
-                  {GLOSAR.map(([t, d]) => (
-                    <div key={t}>
-                      <dt className="inline font-bold text-[#1E2430]">{t}:</dt> <dd className="inline">{d}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </>
-            )}
-          </Dropdown>
           {isKids && <KidsHeaderRight />}
         </nav>
       )}
@@ -330,23 +314,29 @@ export default function HeaderNav({
                     <ListaLinkuri linkuri={isKids ? linkuriKids : linkuriCursuri} onAles={inchideMobil} />
                   </div>
                 </section>
+                <Link
+                  href="/start"
+                  onClick={inchideMobil}
+                  className="-mt-2 px-1 text-sm font-bold text-amber-800 underline underline-offset-4"
+                >
+                  Nu știi de unde să începi? Te ajutăm în 1 pas →
+                </Link>
                 <section>
-                  <h2 className="text-xs font-black uppercase tracking-widest text-[#525B6C]">Instrumente</h2>
+                  <h2 className="text-xs font-black uppercase tracking-widest text-[#525B6C]">Resurse</h2>
                   <div className="mt-2 rounded-2xl border border-[#EBE7DF] bg-white p-2">
+                    <ListaLinkuri linkuri={linkuriResurse} onAles={inchideMobil} />
+                  </div>
+                </section>
+                <section>
+                  <div className="rounded-2xl border border-[#EBE7DF] bg-white p-2">
                     <ListaLinkuri
                       linkuri={[
                         { href: "/lab", label: "Laborator", sub: "Editor Python liber, rulează în browser" },
                         { href: "/preturi", label: "Prețuri", sub: "Ce e gratuit și ce include abonamentul" },
-                        { href: "/start", label: "Nu știi de unde să începi?", sub: "Te ajutăm să alegi în 1 pas" },
+                        { href: "/despre", label: "Despre", sub: "Cine face lecțiile și cum sunt construite" },
                       ]}
                       onAles={inchideMobil}
                     />
-                  </div>
-                </section>
-                <section>
-                  <h2 className="text-xs font-black uppercase tracking-widest text-[#525B6C]">Mai mult</h2>
-                  <div className="mt-2 rounded-2xl border border-[#EBE7DF] bg-white p-2">
-                    <ListaLinkuri linkuri={linkuriMaiMult} onAles={inchideMobil} />
                   </div>
                 </section>
               </>
