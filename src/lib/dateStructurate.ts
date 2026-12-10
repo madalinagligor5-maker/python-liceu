@@ -191,3 +191,22 @@ export function cursKids(descriere: string) {
     hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
   };
 }
+
+/** LearningResource pentru o lecție gratuită de pregătire pentru titularizare. */
+export function lectieTitularizare(l: { titlu: string; descriere: string; slug: string; capitol: string }) {
+  const url = `${SITE_URL}/titularizare-informatica/${l.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: l.titlu,
+    description: l.descriere,
+    url,
+    inLanguage: "ro",
+    learningResourceType: "lecție",
+    teaches: l.capitol,
+    isAccessibleForFree: true,
+    educationalAudience: { "@type": "EducationalAudience", educationalRole: "teacher" },
+    provider: referintaOrganizatie,
+    isPartOf: { "@type": "WebPage", url: `${SITE_URL}/titularizare-informatica`, name: "Titularizare Informatică și TIC" },
+  };
+}

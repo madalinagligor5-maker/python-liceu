@@ -1,0 +1,40 @@
+# După fiecare push în main, anunță prin IndexNow (Bing, Yandex…) paginile
+# publice modificate. Scriptul așteaptă ca deploy-ul (Cloudflare) să ajungă
+# live înainte să trimită. Pornit manual cu „toate”, trimite tot sitemap-ul.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "src/app/**/page.tsx"
+      - "src/lib/programaTitularizare.ts"
+  workflow_dispatch:
+    inputs:
+      toate:
+        description: "Trimite toate paginile din sitemap"
+        type: boolean
+        default: false
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  anunta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Trimite paginile modificate
+        if: ${{ github.event_name == 'push' }}
+        run: node scripts/indexnow.mjs "${{ github.event.before }}" "${{ github.sha }}"
+      - name: Trimite tot sitemap-ul
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.toate }}
+        run: node scripts/indexnow.mjs --toate

@@ -57,6 +57,11 @@ export default function Footer() {
                 Pentru profesori
               </Link>
             </li>
+            <li>
+              <Link href="/titularizare-informatica" className="hover:text-white">
+                Titularizare Informatică
+              </Link>
+            </li>
           </ul>
         </div>
 

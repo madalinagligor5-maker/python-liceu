@@ -5,6 +5,8 @@ import BlocuriSublectie from "@/components/BlocuriSublectie";
 import LectieContainer from "@/components/LectieContainer";
 import MarcheazaPasDeschis from "@/components/MarcheazaPasDeschis";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import JsonLd from "@/components/seo/JsonLd";
+import { lectieTitularizare } from "@/lib/dateStructurate";
 import { getLectieTitularizare, getLectiiTitularizare } from "@/lib/titularizare";
 import { getUtilizatorCurent } from "@/lib/subscription";
 import { areAccesPlatit } from "@/lib/accesPlatit";
@@ -112,6 +114,7 @@ export default async function LectieTitularizarePage({ params }: { params: Promi
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:max-w-5xl lg:px-8">
       <MarcheazaPasDeschis cod={`T.${lectie.slug}`} sursa="titularizare" />
+      {lectie.gratuit && <JsonLd date={lectieTitularizare(lectie)} />}
       {antet}
       <div className="mt-8">
         <LectieContainer>

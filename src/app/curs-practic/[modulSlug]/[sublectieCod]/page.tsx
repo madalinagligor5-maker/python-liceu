@@ -159,7 +159,7 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
 
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
           <p className="font-semibold text-amber-900">
-            🔒 Acest modul necesită abonamentul Cursului practic de Python.
+            🔒 Acest modul face parte din abonament (același pentru liceu și Cursul practic).
           </p>
           <p className="mt-1 text-sm text-amber-700">
             Modulul 1 e complet gratuit, ca să poți încerca stilul cursului

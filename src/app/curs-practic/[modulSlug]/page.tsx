@@ -82,7 +82,7 @@ export default async function ModulCursPage({ params }: { params: Promise<Params
           </span>
         ) : (
           <span className="rounded-full bg-brand-light px-2 py-0.5 text-[11px] font-bold text-brand-dark">
-            necesită abonamentul cursului
+            necesită abonament
           </span>
         )}
       </div>
@@ -97,7 +97,7 @@ export default async function ModulCursPage({ params }: { params: Promise<Params
       {!areAcces && (
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
           <p className="font-semibold text-amber-900">
-            🔒 Acest modul necesită abonamentul Cursului practic de Python.
+            🔒 Acest modul face parte din abonament (același pentru liceu și Cursul practic).
           </p>
           <p className="mt-1 text-sm text-amber-700">
             Modulul 1 e complet gratuit, ca să poți încerca stilul cursului înainte

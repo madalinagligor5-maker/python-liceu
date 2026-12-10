@@ -82,7 +82,7 @@ export const TRASEE: Traseu[] = [
     public: "Adolescenți și adulți care vor Python practic, fără legătură cu programa școlară.",
     necesar: "Nimic. Cursul pornește de la zero.",
     rezultat: "Scrie programe utile: calcule, automatizări simple, primii pași în analiza de date.",
-    gratuit: "Gratuit: modulul 1. Restul cursului necesită abonamentul separat al cursului practic.",
+    gratuit: "Gratuit: modulul 1. Restul cursului face parte din abonament, același care deschide și lecțiile de liceu.",
     primaActivitate: {
       href: "/curs-practic/ce-e-programarea-si-de-ce-python/CP1.1.1",
       eticheta: "Începe modulul 1",

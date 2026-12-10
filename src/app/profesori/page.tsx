@@ -64,6 +64,20 @@ export default function ProfesoriPage() {
         multe module.
       </p>
 
+      <div className="mx-auto mt-14 max-w-2xl rounded-2xl border border-amber-200 bg-amber-50 p-6 text-center">
+        <p className="font-semibold text-foreground">Te pregătești pentru titularizare la Informatică și TIC?</p>
+        <p className="mt-1 text-sm text-foreground/70">
+          Programa de concurs, temă cu temă, cu lecțiile în care o recapitulezi și lecții de pregătire scrise pentru
+          nivelul de profesor. Primele trei sunt gratuite.
+        </p>
+        <Link
+          href="/titularizare-informatica"
+          className="mt-4 inline-block font-bold text-brand underline underline-offset-4"
+        >
+          Vezi programa de titularizare pe teme →
+        </Link>
+      </div>
+
       <div className="mx-auto mt-14 max-w-2xl border-y border-black/10 py-8 text-center">
         <p className="font-semibold text-foreground">
           Accesul e gratuit, dar aprobat manual — nu automat.
