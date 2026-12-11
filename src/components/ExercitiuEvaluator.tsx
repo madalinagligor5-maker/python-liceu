@@ -348,11 +348,8 @@ json.dumps(steps)
           <h4 className="text-sm font-bold text-foreground">Scrie rezolvarea ta în editor</h4>
         </div>
 
-        <div className="relative rounded-xl border border-black/10 bg-[#1e1b3a] overflow-hidden">
+        <div className="relative rounded-xl border border-black/10 bg-[#172033] overflow-hidden">
           <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
             <span className="ml-2 text-xs text-white/50">sandbox.py</span>
           </div>
           <textarea

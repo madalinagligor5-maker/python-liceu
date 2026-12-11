@@ -154,7 +154,7 @@ export function randeazaMarkdown(md: string): string {
       }
       i++; // sări ``` de închidere
       out.push(
-        `<pre class="rounded-xl bg-[#1e1b3a] p-4 overflow-x-auto shadow-depth-md"><code class="font-mono text-sm text-white leading-relaxed">${escapeHtml(
+        `<pre class="rounded-xl bg-[#172033] p-4 overflow-x-auto shadow-depth-md"><code class="font-mono text-sm text-white leading-relaxed">${escapeHtml(
           cod.join("\n")
         )}</code></pre>`
       );

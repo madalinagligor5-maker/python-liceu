@@ -130,7 +130,7 @@ export function CardProvocareZilei({
   const [selectat, setSelectat] = useState<number | null>(null);
   const [rezolvata, setRezolvata] = useState(dejaRezolvata);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
-    dejaRezolvata ? { ok: true, text: "Ai răspuns corect deja astăzi! +50 XP în cont 💎" } : null
+    dejaRezolvata ? { ok: true, text: "Ai răspuns corect deja astăzi! +50 XP în cont." } : null
   );
   const [loading, setLoading] = useState(false);
 
@@ -164,7 +164,7 @@ export function CardProvocareZilei({
     <div className="rounded-2xl border border-border bg-white p-5 shadow-depth-md hover-glow-brand transition">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-foreground">
-          <span aria-hidden="true">🎯</span> Provocarea Zilei
+          Provocarea zilei
         </h3>
         <span className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-dark">
           {xp} XP <IconXp className="h-3 w-3 text-brand-dark" />
@@ -217,7 +217,7 @@ export function CardProvocareZilei({
               : "bg-red-50 border-red-100 text-red-700"
           }`}
         >
-          {feedback.ok ? "🎉 " : "⚠️ "} {feedback.text}
+          {feedback.text}
         </div>
       )}
     </div>
@@ -264,7 +264,7 @@ export function CardRecapitulareSpatiata({
     <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/50 to-white p-5 shadow-depth-md hover-glow-accent transition">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-indigo-950 flex items-center gap-1.5">
-          <span>📌</span> Recapitulare de azi
+          Recapitulare de azi
         </h3>
         <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-black text-indigo-900">
           +{xp} XP (Revizuire)

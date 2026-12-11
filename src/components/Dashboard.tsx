@@ -1,31 +1,30 @@
-import { numeClasaScurt } from "@/lib/curriculum";
 import Link from "next/link";
-import Mascota from "@/components/Mascota";
-import SidebarDashboard from "@/components/SidebarDashboard";
-import PasiDrum from "@/components/PasiDrum";
-import DrumInvatare from "@/components/DrumInvatare";
-import IconStreak from "@/components/icons/IconStreak";
-import IconXp from "@/components/icons/IconXp";
-import IconNivel from "@/components/icons/IconNivel";
-import AnimatedNumber from "@/components/AnimatedNumber";
-import {
-  CardCitat,
-  CardClasament,
-  CardProvocareZilei,
-  CardRecapitulareSpatiata,
-  CardStreakSaptamana,
-  type RandClasament,
-} from "@/components/PanouDreapta";
-import {
-  construiesteDrum,
-  nivelDinXp,
-  provocareaZilei,
-  urmatoareaLectie,
-  type ProgresUtilizator,
-} from "@/lib/progres";
-import { TOATE_CLASELE } from "@/lib/curriculum";
+import { ArrowRight, Check, Flame, Lock, Sparkles, Star } from "lucide-react";
+import IconitaPas from "@/components/IconitaPas";
+import { CardProvocareZilei, CardRecapitulareSpatiata } from "@/components/PanouDreapta";
+import { getCapitol, hrefModul, numeClasa, numeClasaScurt, TOATE_CLASELE, type Modul } from "@/lib/curriculum";
+import { nivelAccesLectii } from "@/lib/acces";
+import { progresNivel, provocareaZilei, type ProgresUtilizator } from "@/lib/progres";
 
-const CLASE = TOATE_CLASELE;
+/** Pașii care se salvează în cont (recapitularea și conceptul doar se citesc). */
+const TIPURI_VERIFICATE = new Set(["prezice", "ghidat", "independent", "verificare"]);
+
+type StareModul = {
+  modul: Modul;
+  facuti: number;
+  total: number;
+  /** Primul pas cu verificare nefăcut (sau primul pas, dacă modulul n-a fost început). */
+  urmatorulPas: Modul["sublectii"][number];
+};
+
+function stareModul(m: Modul, reusite: Set<string>): StareModul {
+  const verificati = m.sublectii.filter((s) => TIPURI_VERIFICATE.has(s.tip));
+  const facuti = verificati.filter((s) => reusite.has(s.cod)).length;
+  const urmator = facuti === 0 ? m.sublectii[0] : verificati.find((s) => !reusite.has(s.cod)) ?? m.sublectii[0];
+  return { modul: m, facuti, total: verificati.length, urmatorulPas: urmator };
+}
+
+const hrefPas = (m: Modul, cod: string) => `/curriculum/${m.clasa}/${m.slug}/${cod}`;
 
 export default function Dashboard({
   prenume,
@@ -44,121 +43,110 @@ export default function Dashboard({
     xp: number;
   } | null;
 }) {
-  const unitati = construiesteDrum(clasaSelectata, progres.lectiiFinalizate);
-  const urmatoarea = urmatoareaLectie(clasaSelectata, progres.lectiiFinalizate);
+  // Progresul din modulele de curriculum se salvează ca „sub-<cod pas>”.
+  const reusite = new Set(
+    progres.lectiiFinalizate.filter((s) => s.startsWith("sub-")).map((s) => s.slice(4))
+  );
+  const capitol = getCapitol(clasaSelectata) ?? getCapitol("IX")!;
+  const moduleClasa = capitol.module.map((m) => stareModul(m, reusite));
+  const deContinuat = moduleClasa.find((s) => s.facuti > 0 && s.facuti < s.total) ?? moduleClasa.find((s) => s.facuti < s.total);
+  const terminate = moduleClasa.filter((s) => s.total > 0 && s.facuti === s.total).length;
+  const { nivel, xpNivelUrmator, procent } = progresNivel(progres.xpTotal);
   const provocare = provocareaZilei(progres.lectiiFinalizate);
-  const nivel = nivelDinXp(progres.xpTotal);
 
-  // Clasamentul public nu e activat (ar expune date ale altor elevi, minori).
-  // Afișăm doar poziția utilizatorului, fără concurenți inventați.
-  const clasament: RandClasament[] = [
-    { nume: prenume, xp: progres.xpTotal, esteUtilizatorul: true },
+  const statistici = [
+    { eticheta: "zile la rând", valoare: progres.streakZile, Iconita: Flame },
+    { eticheta: "XP", valoare: progres.xpTotal, Iconita: Star },
+    { eticheta: `module terminate (${numeClasaScurt(capitol.clasa)})`, valoare: terminate, Iconita: Check },
   ];
 
   return (
-    <div className="mx-auto flex max-w-[1400px] flex-col gap-5 px-4 py-5 sm:px-6 lg:flex-row lg:gap-6 lg:px-0 lg:py-0">
-      <SidebarDashboard prenume={prenume} xpTotal={progres.xpTotal} />
-
-      <div className="min-w-0 flex-1 lg:py-6 lg:pr-6">
-        {/* Bara de sus: salut și statistici */}
-        <header className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h1 className="text-2xl font-extrabold text-foreground sm:text-3xl">
-              Bună, {prenume}! <span aria-hidden="true">👋</span>
-            </h1>
-            <p className="text-sm text-muted">Ce vei învăța azi?</p>
+    <div className="mx-auto max-w-6xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <h1 className="text-3xl font-black text-[#172033] sm:text-4xl [font-family:var(--font-bricolage)]">
+            Bună, {prenume}
+          </h1>
+          <p className="mt-1 text-[#5F6673]">
+            Nivelul {nivel} · {progres.xpTotal} / {xpNivelUrmator} XP până la nivelul următor
+          </p>
+          <div className="mt-2 h-1.5 w-56 overflow-hidden rounded-full bg-black/[0.07]" aria-hidden="true">
+            <div className="h-full rounded-full bg-[#306998]" style={{ width: `${procent}%` }} />
           </div>
-
-          <div className="flex items-center gap-4">
-            <div className="text-center">
-              <p className="text-[11px] font-semibold uppercase text-muted">Streak</p>
-              <p className="flex items-center justify-center gap-1 text-lg font-bold text-foreground">
-                <IconStreak
-                  className={`h-4 w-4 ${progres.streakZile > 0 ? "text-amber-500 animate-streakPulse" : "text-slate-300"}`}
-                />
-                <AnimatedNumber valoare={progres.streakZile} />
-              </p>
+        </div>
+        <dl className="flex gap-6">
+          {statistici.map(({ eticheta, valoare, Iconita }) => (
+            <div key={eticheta}>
+              <dt className="flex items-center gap-1.5 text-xs text-[#5F6673]">
+                <Iconita aria-hidden="true" className="h-3.5 w-3.5 text-[#306998]" />
+                {eticheta}
+              </dt>
+              <dd className="mt-0.5 text-2xl font-black text-[#172033] [font-family:var(--font-bricolage)]">{valoare}</dd>
             </div>
-            <div className="text-center">
-              <p className="text-[11px] font-semibold uppercase text-muted">XP</p>
-              <p className="flex items-center justify-center gap-1 text-lg font-bold text-foreground">
-                <IconXp className="h-4 w-4 text-indigo-500" />
-                <AnimatedNumber valoare={progres.xpTotal} />
+          ))}
+        </dl>
+      </header>
+
+      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0">
+          {/* Acțiunea principală: de unde continui */}
+          {deContinuat ? (
+            <section className="rounded-2xl bg-[#172033] p-6 text-white sm:p-7" aria-labelledby="continua-titlu">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#FFD43B]">
+                {deContinuat.facuti > 0 ? "Continuă de unde ai rămas" : "Următorul modul"}
               </p>
-            </div>
-            <div className="text-center">
-              <p className="text-[11px] font-semibold uppercase text-muted">Nivel</p>
-              <p className="flex items-center justify-center gap-1 text-lg font-bold text-foreground">
-                <IconNivel className="h-4 w-4 text-brand" />
-                <AnimatedNumber valoare={nivel} />
+              <h2 id="continua-titlu" className="mt-2 text-2xl font-black leading-tight [font-family:var(--font-bricolage)]">
+                {deContinuat.modul.cod} · {deContinuat.modul.titlu}
+              </h2>
+              <p className="mt-2 flex items-center gap-2 text-sm text-white/75">
+                <IconitaPas tip={deContinuat.urmatorulPas.tip} className="h-4 w-4 text-[#FFD43B]" />
+                Pasul: {deContinuat.urmatorulPas.titlu}
               </p>
-            </div>
-          </div>
-        </header>
-
-        <hr className="my-5 border-border" />
-
-        <div className="grid gap-6 xl:grid-cols-[1fr_18rem]">
-          {/* Coloana principală */}
-          <div className="min-w-0">
-            {/* Hero */}
-            <section className="relative overflow-hidden rounded-[20px] border border-brand-border bg-gradient-to-br from-[#fdf6e3] to-[#f6efdc] p-6 shadow-depth-lg sm:p-8">
-              {/* Decoruri din referința vizuală: cod, cafea, plantă. */}
-              <span aria-hidden="true" className="pointer-events-none absolute left-4 top-3 text-2xl opacity-30">{"{}"}</span>
-              <span aria-hidden="true" className="pointer-events-none absolute right-40 top-2 text-2xl opacity-20">&lt;/&gt;</span>
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-44 text-xl opacity-40">☕</span>
-              <span aria-hidden="true" className="pointer-events-none absolute bottom-4 left-1/3 text-xl opacity-40">🪴</span>
-
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <h2 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-bricolage)]">
-                    Învață <span className="text-brand">Python</span>.
-                    <br />
-                    Construiește viitorul tău.
-                  </h2>
-                  <p className="mt-3 max-w-xl text-sm text-brand-dark">
-                    De la bazele programării până la proiecte reale, pas cu pas, prin exerciții
-                    interactive.
-                  </p>
-
-                  {urmatoarea ? (
-                    <Link
-                      href={`/lectii/${urmatoarea.clasa}/${urmatoarea.unitate_slug}/${urmatoarea.lectie_slug}`}
-                      className="mt-5 inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-black text-slate-950 shadow-sm transition hover:bg-brand-dark"
-                    >
-                      Continuă lecția <span aria-hidden="true">▶</span>
-                    </Link>
-                  ) : (
-                    <p className="mt-5 text-sm font-semibold text-brand-dark">
-                      Ai terminat tot conținutul publicat la clasa {clasaSelectata}. 🎉
-                    </p>
-                  )}
+              <div className="mt-4 flex items-center gap-3">
+                <div className="h-1.5 w-40 overflow-hidden rounded-full bg-white/15" aria-hidden="true">
+                  <div
+                    className="h-full rounded-full bg-[#FFD43B]"
+                    style={{ width: `${Math.round((deContinuat.facuti / Math.max(1, deContinuat.total)) * 100)}%` }}
+                  />
                 </div>
-
-                {/* Mascota lângă laptop + balon cu cod. */}
-                <div className="relative hidden shrink-0 sm:block">
-                  <Mascota size={104} />
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-6 top-0 rounded-lg bg-white px-2 py-1 text-[10px] font-semibold text-brand-dark shadow-sm"
-                  >
-                    print(&quot;Hello, Python!&quot;)
-                  </span>
-                </div>
+                <span className="text-xs text-white/70">
+                  {deContinuat.facuti} din {deContinuat.total} pași cu verificare
+                </span>
               </div>
+              <Link
+                href={hrefPas(deContinuat.modul, deContinuat.urmatorulPas.cod)}
+                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#FFD43B] px-5 py-3 text-sm font-black text-[#172033] transition hover:bg-[#F5C518]"
+              >
+                {deContinuat.facuti > 0 ? "Continuă" : "Începe modulul"}
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
             </section>
+          ) : (
+            <section className="rounded-2xl bg-[#172033] p-6 text-white sm:p-7">
+              <h2 className="text-2xl font-black [font-family:var(--font-bricolage)]">
+                Ai terminat toate modulele din {numeClasa(capitol.clasa)}.
+              </h2>
+              <p className="mt-2 text-sm text-white/75">Alege altă clasă de mai jos sau exersează în laborator.</p>
+            </section>
+          )}
 
-            {/* Selector de clasă */}
-            <nav aria-label="Alege clasa" className="mt-6 flex flex-wrap gap-2">
-              {CLASE.map((c) => (
+          {/* Modulele clasei */}
+          <section className="mt-10" aria-labelledby="module-titlu">
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 id="module-titlu" className="text-xl font-black text-[#172033] [font-family:var(--font-bricolage)]">
+                Modulele tale · {capitol.titlu}
+              </h2>
+            </div>
+            <nav aria-label="Alege clasa" className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+              {TOATE_CLASELE.map((c) => (
                 <Link
                   key={c}
                   href={`/?clasa=${c}`}
-                  aria-current={c === clasaSelectata ? "page" : undefined}
-                  className={`rounded-xl px-4 py-2 text-sm font-black transition ${
-                    c === clasaSelectata
-                      ? "bg-brand text-slate-950 shadow-sm"
-                      : "border border-border bg-white text-foreground/80 hover:text-brand"
+                  aria-current={c === capitol.clasa ? "page" : undefined}
+                  className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
+                    c === capitol.clasa
+                      ? "bg-[#172033] text-white"
+                      : "border border-black/10 bg-white text-[#172033]/75 hover:border-[#306998]/50 hover:text-[#306998]"
                   }`}
                 >
                   {numeClasaScurt(c)}
@@ -166,79 +154,97 @@ export default function Dashboard({
               ))}
             </nav>
 
-            {/* Drumul de învățare — pași pe unități */}
-            <h2 className="mt-6 text-xl font-bold text-foreground">Drumul tău de învățare</h2>
-            <div className="mt-4">
-              <PasiDrum unitati={unitati} />
-            </div>
+            <ol className="mt-4 divide-y divide-black/[0.07] rounded-2xl border border-black/10 bg-white">
+              {moduleClasa.map((s) => {
+                const gata = s.total > 0 && s.facuti === s.total;
+                const curent = s === deContinuat;
+                const cuAbonament = nivelAccesLectii(s.modul) === "abonament";
+                return (
+                  <li key={s.modul.cod}>
+                    <Link
+                      href={curent ? hrefPas(s.modul, s.urmatorulPas.cod) : hrefModul(s.modul)}
+                      className={`group flex items-center gap-4 px-4 py-3.5 transition hover:bg-[#FAF7F0] ${curent ? "bg-[#FFF8DB]" : ""}`}
+                    >
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                          gata ? "bg-emerald-100 text-emerald-700" : curent ? "bg-[#172033] text-white" : "bg-black/[0.05] text-[#172033]/70"
+                        }`}
+                      >
+                        {gata ? <Check aria-label="terminat" className="h-4 w-4" /> : s.modul.numar}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold text-[#172033]">{s.modul.titlu}</span>
+                        <span className="mt-0.5 flex items-center gap-2 text-xs text-[#5F6673]">
+                          {s.facuti > 0 && !gata ? `${s.facuti} din ${s.total} pași` : gata ? "terminat" : "neînceput"}
+                          {cuAbonament && (
+                            <span className="inline-flex items-center gap-1">
+                              · <Lock aria-hidden="true" className="h-3 w-3" /> abonament
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                      <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0 text-[#172033]/30 transition group-hover:translate-x-0.5 group-hover:text-[#306998]" />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+        </div>
 
-            {/* Traseul detaliat, lecție cu lecție */}
-            <h2 className="mt-8 text-xl font-bold text-foreground">Lecțiile pas cu pas</h2>
-            <p className="mt-1 text-sm text-muted">
-              Verde = finalizată, evidențiat = pasul următor, lacăt = urmează.
-            </p>
-            <div className="mt-4 rounded-2xl border border-border bg-white p-5 shadow-depth-md sm:p-6">
-              <DrumInvatare unitati={unitati} clasa={clasaSelectata} />
-            </div>
-          </div>
-
-          {/* Coloana dreapta */}
-          <aside className="space-y-4">
-            <CardStreakSaptamana zile={progres.streakZile} />
-            <CardClasament randuri={clasament} />
-
-            {/* Card Recapitulare Spațiată (Apare doar dacă sunt lecții scadențe de revizuit azi) */}
-            {recapitulare && (
-              <CardRecapitulareSpatiata
-                sublectieSlug={recapitulare.sublectieSlug}
-                intrebare={recapitulare.intrebare.intrebare}
-                variante={recapitulare.intrebare.variante}
-                corect={recapitulare.intrebare.corect}
-                xp={recapitulare.xp}
-              />
-            )}
-
+        {/* Coloana secundară: doar ce se poate face azi */}
+        <aside className="space-y-4">
+          {recapitulare && (
+            <CardRecapitulareSpatiata
+              sublectieSlug={recapitulare.sublectieSlug}
+              intrebare={recapitulare.intrebare.intrebare}
+              variante={recapitulare.intrebare.variante}
+              corect={recapitulare.intrebare.corect}
+              xp={recapitulare.xp}
+            />
+          )}
+          {provocare && (
             <CardProvocareZilei
-              intrebare={
-                provocare
-                  ? provocare.intrebare.intrebare
-                  : "Termină prima lecție ca să deblochezi provocările zilnice."
-              }
-              variante={provocare?.intrebare?.variante ?? []}
-              corect={provocare?.intrebare?.corect ?? 0}
-              xp={provocare?.xp ?? 50}
-              deblocata={Boolean(provocare)}
+              intrebare={provocare.intrebare.intrebare}
+              variante={provocare.intrebare.variante}
+              corect={provocare.intrebare.corect}
+              xp={provocare.xp}
+              deblocata
               dejaRezolvata={provocareRezolvata}
             />
-
-            {progres.insigne.length > 0 && (
-              <div className="rounded-2xl border border-border bg-white p-5 shadow-sm">
-                <h3 className="text-sm font-bold text-foreground">
-                  <span aria-hidden="true">🎖️</span> Insigne
-                </h3>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {progres.insigne.includes("predictie-reusita") && (
-                    <li className="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold text-violet-700">
-                      <span aria-hidden="true">🔮</span> Predicție
-                    </li>
-                  )}
-                  {progres.insigne
-                    .filter((s) => s !== "predictie-reusita")
-                    .map((slug) => (
-                      <li
-                        key={slug}
-                        className="rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand-dark"
-                      >
-                        {slug.replaceAll("-", " ")}
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            )}
-            
-            <CardCitat />
-          </aside>
-        </div>
+          )}
+          <div className="rounded-2xl border border-black/10 bg-white p-5">
+            <h3 className="text-sm font-bold text-[#172033]">Exersează liber</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li>
+                <Link href="/lab" className="font-semibold text-[#306998] hover:underline">Laboratorul Python</Link>
+                <span className="text-[#5F6673]"> — scrii și rulezi orice cod</span>
+              </li>
+              <li>
+                <Link href="/exercitii" className="font-semibold text-[#306998] hover:underline">Exerciții</Link>
+                <span className="text-[#5F6673]"> — pe teme, cu verificare</span>
+              </li>
+              <li>
+                <Link href="/cont" className="font-semibold text-[#306998] hover:underline">Contul meu</Link>
+                <span className="text-[#5F6673]"> — progres, abonament, setări</span>
+              </li>
+            </ul>
+          </div>
+          {progres.insigne.length > 0 && (
+            <div className="rounded-2xl border border-black/10 bg-white p-5">
+              <h3 className="flex items-center gap-1.5 text-sm font-bold text-[#172033]">
+                <Sparkles aria-hidden="true" className="h-4 w-4 text-[#306998]" /> Insigne
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {progres.insigne.map((slug) => (
+                  <li key={slug} className="rounded-full bg-[#EEF4FA] px-3 py-1 text-xs font-semibold text-[#306998]">
+                    {slug === "predictie-reusita" ? "Predicție" : slug.replaceAll("-", " ")}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </aside>
       </div>
     </div>
   );

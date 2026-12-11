@@ -80,7 +80,7 @@ export default function CodeBlock({
   };
 
   return (
-    <div className="overflow-hidden rounded-xl border border-black/10 bg-[#1e1b3a] shadow-depth-md">
+    <div className="overflow-hidden rounded-xl border border-black/10 bg-[#172033] shadow-depth-md">
       {(label || ruleaza) && (
         <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2">
           {label && <span className="text-xs font-medium text-white/60">{label}</span>}

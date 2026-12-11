@@ -1,7 +1,6 @@
 import Dashboard from "@/components/Dashboard";
 import type { ProgresUtilizator } from "@/lib/progres";
-import { toateLectiile } from "@/lib/content";
-import { TOATE_CLASELE } from "@/lib/curriculum";
+import { getCapitol, TOATE_CLASELE } from "@/lib/curriculum";
 
 export const metadata = {
   title: "Previzualizare dashboard",
@@ -22,12 +21,13 @@ export default async function PreviewDashboard({
   const cerut = Array.isArray(params?.clasa) ? params.clasa[0] : params?.clasa;
   const clasa = cerut && (TOATE_CLASELE as readonly string[]).includes(cerut) ? cerut : "IX";
 
-  // Marcăm primele 2 lecții ale clasei ca finalizate, ca să se vadă toate
-  // stările din drumul de învățare: finalizat, curent, blocat.
-  const finalizate = toateLectiile
-    .filter((l) => l.clasa === clasa)
-    .slice(0, 2)
-    .map((l) => l.lectie_slug);
+  // Pașii cu verificare din primul modul al clasei, plus doi din al doilea.
+  const moduleClasa = getCapitol(clasa)?.module ?? [];
+  const verificati = (i: number) =>
+    (moduleClasa[i]?.sublectii ?? [])
+      .filter((s) => ["prezice", "ghidat", "independent", "verificare"].includes(s.tip))
+      .map((s) => `sub-${s.cod}`);
+  const finalizate = [...verificati(0), ...verificati(1).slice(0, 2)];
 
   const progresDemo: ProgresUtilizator = {
     lectiiFinalizate: finalizate,

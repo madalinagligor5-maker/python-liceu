@@ -261,6 +261,10 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
           </div>
         </div>
 
+        {/* La pașii doar cu exerciții sau test nu există text: fără casetă goală. */}
+
+        {!continut.esteVerificare && !continut.esteExercitii && continut.blocuri.length > 0 && (
+
         <LectieContainer>
           <BlocuriSublectie
             blocuri={continut.blocuri}
@@ -268,7 +272,10 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
             esteExercitii={continut.esteExercitii}
             permiteRulare={!sublectieCod.endsWith(".3")}
           />
+
         </LectieContainer>
+
+        )}
 
         {itemsCod.length > 0 && (
           <div className="mt-10 space-y-6">

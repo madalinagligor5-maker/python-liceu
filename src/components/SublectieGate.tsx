@@ -51,7 +51,12 @@ export default function SublectieGate({
 
   useEffect(() => {
     const el = document.getElementById("lectie-articol");
-    if (!el) return;
+    // Pas fără text de citit (doar exerciții): nimic de parcurs înainte.
+    if (!el) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setACitit(true);
+      return;
+    }
     const onScroll = () => {
       const rect = el.getBoundingClientRect();
       const vizibil = rect.bottom <= window.innerHeight + 4;

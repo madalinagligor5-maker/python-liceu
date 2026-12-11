@@ -323,6 +323,10 @@ export default async function SublectiePage({ params }: { params: Promise<Params
           </div>
         </div>
 
+        {/* La pașii doar cu exerciții sau test nu există text: fără casetă goală. */}
+
+        {!continut.esteVerificare && !continut.esteExercitii && continut.blocuri.length > 0 && (
+
         <LectieContainer>
           <BlocuriSublectie
             blocuri={continut.blocuri}
@@ -330,7 +334,10 @@ export default async function SublectiePage({ params }: { params: Promise<Params
             esteExercitii={continut.esteExercitii}
             permiteRulare={sublectieInfo.tip !== "prezice"}
           />
+
         </LectieContainer>
+
+        )}
 
         {predic && (
           <ScrollReveal className="mt-8">

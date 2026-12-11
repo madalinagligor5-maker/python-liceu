@@ -432,7 +432,7 @@ main { isolation: isolate; }
   padding: 0.75rem;
   overflow-x: auto;
   border-radius: 0.5rem;
-  background: #1e1b3a;
+  background: #172033;
   color: #fff;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.85rem;
