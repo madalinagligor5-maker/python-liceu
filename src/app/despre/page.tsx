@@ -14,7 +14,7 @@ export default function DesprePage() {
       <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
         <div>
           <span className="eyebrow mb-4">De ce există academia</span>
-          <h1 className="text-4xl font-black leading-[1.04] text-foreground sm:text-6xl [font-family:var(--font-fraunces)]">
+          <h1 className="text-4xl font-black leading-[1.04] text-foreground sm:text-6xl [font-family:var(--font-bricolage)]">
             Programarea se învață cu explicații bune și cu răbdare.
           </h1>
         </div>
@@ -26,7 +26,7 @@ export default function DesprePage() {
       </div>
 
       <div className="mx-auto mt-16 max-w-3xl space-y-7 text-[16px] leading-[1.8] text-foreground/72">
-        <p className="text-xl font-semibold leading-relaxed text-foreground [font-family:var(--font-fraunces)]">
+        <p className="text-xl font-semibold leading-relaxed text-foreground [font-family:var(--font-bricolage)]">
           Nimeni nu se naște știind Python. Dar oricine poate învăța, dacă
           cineva îi explică pas cu pas — nu doar îi aruncă un manual în față.
           Asta facem aici.
@@ -75,7 +75,7 @@ export default function DesprePage() {
       </div>
 
       <div className="mx-auto mt-14 max-w-3xl border-y border-black/10 py-9 text-center">
-        <p className="text-xl font-bold text-foreground [font-family:var(--font-fraunces)]">
+        <p className="text-xl font-bold text-foreground [font-family:var(--font-bricolage)]">
           Vrei să vezi dacă e pentru tine?
         </p>
         <p className="mt-1 text-sm text-foreground/70">

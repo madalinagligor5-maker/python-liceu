@@ -3,6 +3,7 @@ import Logo from "@/components/Logo";
 import { getUtilizatorCurent } from "@/lib/subscription";
 import { getProgresUtilizator, nivelDinXp } from "@/lib/progres";
 import HeaderNav from "@/components/HeaderNav";
+import HeaderShell from "@/components/HeaderShell";
 
 function extrageAliasNume(email: string): string {
   const localPart = email.split("@")[0];
@@ -18,16 +19,16 @@ export default async function Header() {
   const progres = user && !esteProfesor ? await getProgresUtilizator(user.id) : null;
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.07] bg-[#F8F5EE]/92 backdrop-blur-xl text-[#172033]">
+    <HeaderShell>
       <div className="mx-auto flex max-w-[86rem] items-center justify-between gap-3 px-4 py-3 sm:px-6">
         {/* Logo Compact pe Mobil */}
         <Link href="/" className="flex items-center gap-2 group shrink-0">
           <Logo prioritar className="h-9 w-9 sm:h-10 sm:w-10 rounded-lg transition duration-300 group-hover:-rotate-2 group-hover:scale-105" />
           <span className="hidden min-[420px]:inline leading-none">
-            <span className="text-sm sm:text-base font-black tracking-tight text-[#1E2430] font-sans">
-              Academia<span className="text-[#B96D08]">Python</span>
+            <span className="text-base sm:text-lg font-extrabold tracking-tight text-[#172033] [font-family:var(--font-bricolage)]">
+              Academia<span className="text-[#306998]">Python</span>
             </span>
-            <span className="mt-1 hidden text-[8px] font-bold uppercase tracking-[0.18em] text-[#6D6B67] md:block">
+            <span className="mt-0.5 hidden text-[11px] font-semibold text-[#5F6673] md:block">
               Python explicat cu răbdare
             </span>
           </span>
@@ -93,6 +94,6 @@ export default async function Header() {
           )}
         </div>
       </div>
-    </header>
+    </HeaderShell>
   );
 }

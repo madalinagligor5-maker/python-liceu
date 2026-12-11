@@ -25,7 +25,7 @@ export default async function BlogPage() {
   return (
     <div className="page-shell max-w-6xl">
       <span className="eyebrow">Jurnalul Academiei</span>
-      <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.03] text-foreground sm:text-6xl [font-family:var(--font-fraunces)]">
+      <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.03] text-foreground sm:text-6xl [font-family:var(--font-bricolage)]">
         Idei care fac programarea mai ușor de înțeles
       </h1>
       <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
@@ -50,7 +50,7 @@ export default async function BlogPage() {
               <div><p className="text-xs font-medium text-foreground/70">
                 {formateazaData(articol.data)} · {articol.minuteCitire} min
               </p>
-              <h2 className="mt-2 text-xl font-bold leading-tight text-foreground transition group-hover:text-[#2F6191] sm:text-2xl [font-family:var(--font-fraunces)]">
+              <h2 className="mt-2 text-xl font-bold leading-tight text-foreground transition group-hover:text-[#306998] sm:text-2xl [font-family:var(--font-bricolage)]">
                 {articol.titlu}
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-foreground/70">

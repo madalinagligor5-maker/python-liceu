@@ -42,7 +42,7 @@ export default async function PreturiCursPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 bg-hero-glow rounded-3xl">
       <div className="text-center">
-        <h1 className="text-3xl font-extrabold text-foreground sm:text-4xl [font-family:var(--font-fraunces)]">
+        <h1 className="text-3xl font-extrabold text-foreground sm:text-4xl [font-family:var(--font-bricolage)]">
           Curs practic de Python — planuri
         </h1>
         <p className="mt-3 text-foreground/70">

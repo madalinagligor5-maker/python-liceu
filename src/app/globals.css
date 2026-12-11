@@ -2,7 +2,7 @@
 
 :root {
   /* Paletă Oficială: Galben (#F59E0B / #FFD43B), Negru (#0F172A / #1E2430), Albastru (#2563EB / #306998) */
-  --background: #F8F5EE;
+  --background: #FAF7F0;
   --surface: #ffffff;
   --foreground: #172033;
   --muted: #5F6673;
@@ -15,12 +15,20 @@
   --brand-dark: #92400E;   /* Hover */
   --brand-light: #FEF3C7;  /* Galben crem deschis */
   --brand-border: #FDE68A;
-  --accent: #2F6191;
-  --accent-light: #EDF4FA;
+  --accent: #306998;        /* Albastru Python */
+  --accent-light: #EEF4FA;
   --success: #047857;      /* Verde închis — contrast 5,5:1 pe alb (era #10B981, 2,5:1) */
   --warning: #F59E0B;
   --python-yellow: #FFD43B;
   --python-blue: #306998;
+}
+
+@theme {
+  /* Galben Python (#FFD43B) pentru butoanele și evidențierile principale:
+     nuanțele amber 300–500 folosite în tot site-ul trec pe paleta Python. */
+  --color-amber-300: #ffe27a;
+  --color-amber-400: #ffd43b;
+  --color-amber-500: #f2c200;
 }
 
 @theme inline {
@@ -36,8 +44,8 @@
   --color-accent: var(--accent);
   --color-success: var(--success);
   --color-warning: var(--warning);
-  --font-display: var(--font-fraunces);
-  --font-sans: var(--font-hanken);
+  --font-display: var(--font-bricolage);
+  --font-sans: var(--font-atkinson);
   --font-mono: var(--font-jetbrains-mono);
 }
 
@@ -45,11 +53,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
-  letter-spacing: -0.01em;
-  background-image:
-    radial-gradient(circle at 8% 4%, rgba(231, 154, 24, 0.08), transparent 27rem),
-    radial-gradient(circle at 94% 26%, rgba(47, 97, 145, 0.07), transparent 30rem);
-  background-attachment: fixed;
 }
 
 main { isolation: isolate; }
@@ -449,4 +452,29 @@ textarea,
 .card-cod {
   font-variant-ligatures: none;
   font-feature-settings: "liga" 0, "calt" 0;
+}
+
+/* Butonul „Rulează” din primul ecran: pulsează discret până la primul clic. */
+@keyframes pulsRulare {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 212, 59, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 212, 59, 0); }
+}
+.puls-rulare {
+  animation: pulsRulare 2.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .puls-rulare { animation: none; }
+}
+
+/* Derularea lină de pe pagina principală (ScrollSmoother): învelișul devine
+   fix pe tot ecranul, deci antetul trece și el pe fix, iar conținutul coboară
+   cu înălțimea antetului. Pe celelalte pagini, aceste reguli nu se aplică. */
+.cu-smoother header.sticky {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+}
+.cu-smoother #smooth-content {
+  padding-top: var(--inaltime-antet, 0px);
 }

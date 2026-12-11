@@ -232,7 +232,7 @@ export default function HeaderNav({
           role="dialog"
           aria-modal="true"
           aria-label="Meniu"
-          className="fixed inset-0 h-dvh w-full z-[99999] bg-[#F8F5EE] p-4 sm:p-6 overflow-y-auto lg:hidden animate-fadeIn"
+          className="fixed inset-0 h-dvh w-full z-[99999] bg-[#FAF7F0] p-4 sm:p-6 overflow-y-auto lg:hidden animate-fadeIn"
         >
           <div className="flex flex-col gap-4 max-w-lg mx-auto w-full pb-8">
             <div className="flex items-center justify-between pb-4 border-b border-[#EBE7DF]">

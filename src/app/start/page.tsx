@@ -10,9 +10,9 @@ export const metadata = metadatePagina({
 
 export default function StartPage() {
   return (
-    <div className="bg-[#FDFBF7] text-[#1E2430]">
+    <div className="bg-[#FAF7F0] text-[#1E2430]">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <h1 className="text-3xl font-black sm:text-4xl [font-family:var(--font-fraunces)]">
+        <h1 className="text-3xl font-black sm:text-4xl [font-family:var(--font-bricolage)]">
           Cu ce traseu începi?
         </h1>
         <p className="mt-3 max-w-2xl text-base text-[#525B6C]">

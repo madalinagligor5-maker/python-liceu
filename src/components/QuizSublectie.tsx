@@ -99,7 +99,7 @@ export default function QuizSublectie({
           return (
             <fieldset key={i} className="rounded-xl border border-black/5 bg-brand-light/30 p-4">
               <legend className="px-1 text-sm font-semibold text-foreground">
-                {i + 1}. {intrebare.intrebare}
+                {i + 1}. <TextCuCod text={intrebare.intrebare} />
               </legend>
 
               <div className="mt-3 space-y-2">
@@ -143,7 +143,7 @@ export default function QuizSublectie({
                       >
                         {LITERE[j] ?? j + 1}
                       </span>
-                      <span>{varianta}</span>
+                      <span><TextCuCod text={varianta} /></span>
                       {arataBine && <span className="ml-auto text-success font-bold">✓</span>}
                       {arataRau && <span className="ml-auto text-red-600 font-bold">✗</span>}
                     </button>
@@ -160,7 +160,7 @@ export default function QuizSublectie({
               {dezvaltat && intrebare.explicatie && (
                 <p className="mt-3 rounded-lg border border-brand-border bg-brand-light/50 px-3 py-2 text-xs leading-relaxed text-foreground/80">
                   <span className="font-semibold text-brand-dark">De ce: </span>
-                  {intrebare.explicatie}
+                  <TextCuCod text={intrebare.explicatie} />
                 </p>
               )}
             </fieldset>
@@ -244,5 +244,22 @@ export default function QuizSublectie({
       </>
       )}
     </div>
+  );
+}
+
+/** Textul întrebărilor poate conține cod între backticks: îl afișăm formatat, nu cu ` la vedere. */
+function TextCuCod({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(`[^`]+`)/g).map((bucata, i) =>
+        bucata.startsWith("`") && bucata.endsWith("`") && bucata.length > 2 ? (
+          <code key={i} className="cod-inline">
+            {bucata.slice(1, -1)}
+          </code>
+        ) : (
+          bucata
+        )
+      )}
+    </>
   );
 }

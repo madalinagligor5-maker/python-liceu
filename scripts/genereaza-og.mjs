@@ -7,7 +7,7 @@
 // ~600 KB comprimat) ar intra altfel în Worker-ul de pe Cloudflare, care are
 // limită de mărime. Imaginile oricum nu se schimbă între două build-uri.
 //
-// Fonturile site-ului (Fraunces, Hanken Grotesk), în format woff, cu subsetul
+// Fonturile site-ului (Bricolage Grotesque, Atkinson Hyperlegible Next), în format woff, cu subsetul
 // latin-ext separat — fără el, ș și ț nu s-ar desena.
 import { ImageResponse } from "next/dist/compiled/@vercel/og/index.node.js";
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -16,10 +16,10 @@ import { join } from "node:path";
 const radacina = process.cwd();
 const font = (fisier) => readFileSync(join(radacina, "assets/og-fonturi", fisier));
 const FONTURI = [
-  { name: "Fraunces", data: font("fraunces-latin-900-normal.woff"), weight: 900, style: "normal" },
-  { name: "Fraunces Ext", data: font("fraunces-latin-ext-900-normal.woff"), weight: 900, style: "normal" },
-  { name: "Hanken Grotesk", data: font("hanken-grotesk-latin-600-normal.woff"), weight: 600, style: "normal" },
-  { name: "Hanken Grotesk Ext", data: font("hanken-grotesk-latin-ext-600-normal.woff"), weight: 600, style: "normal" },
+  { name: "Bricolage", data: font("bricolage-grotesque-latin-800-normal.woff"), weight: 800, style: "normal" },
+  { name: "Bricolage Ext", data: font("bricolage-grotesque-latin-ext-800-normal.woff"), weight: 800, style: "normal" },
+  { name: "Atkinson", data: font("atkinson-hyperlegible-next-latin-600-normal.woff"), weight: 600, style: "normal" },
+  { name: "Atkinson Ext", data: font("atkinson-hyperlegible-next-latin-ext-600-normal.woff"), weight: 600, style: "normal" },
 ];
 
 const el = (style, ...children) => ({ type: "div", props: { style: { display: "flex", ...style }, children } });
@@ -34,20 +34,20 @@ async function imagine({ titlu, eticheta }, destinatie) {
       justifyContent: "space-between",
       background: "#172033",
       padding: "72px 80px",
-      fontFamily: "Hanken Grotesk, Hanken Grotesk Ext",
+      fontFamily: "Atkinson, Atkinson Ext",
     },
     el(
       { alignItems: "center", gap: 16 },
-      el({ width: 18, height: 18, borderRadius: 9, background: "#FBBF24" }),
-      el({ fontSize: 30, color: "#FDE68A", letterSpacing: 1 }, eticheta)
+      el({ width: 18, height: 18, borderRadius: 9, background: "#FFD43B" }),
+      el({ fontSize: 30, color: "#FFE27A", letterSpacing: 1 }, eticheta)
     ),
     el(
-      { fontFamily: "Fraunces, Fraunces Ext", fontWeight: 900, fontSize: marimeTitlu, lineHeight: 1.1, color: "#FFFFFF", maxWidth: 1040 },
+      { fontFamily: "Bricolage, Bricolage Ext", fontWeight: 800, fontSize: marimeTitlu, lineHeight: 1.1, color: "#FFFFFF", maxWidth: 1040 },
       titlu
     ),
     el(
       { justifyContent: "space-between", alignItems: "flex-end" },
-      el({ fontFamily: "Fraunces, Fraunces Ext", fontWeight: 900, fontSize: 40, color: "#FBBF24" }, "Academia Python"),
+      el({ fontFamily: "Bricolage, Bricolage Ext", fontWeight: 800, fontSize: 40, color: "#FFD43B" }, "Academia Python"),
       el({ fontSize: 28, color: "#CBD5E1" }, "academiapython.ro")
     )
   );

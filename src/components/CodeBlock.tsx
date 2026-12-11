@@ -83,10 +83,7 @@ export default function CodeBlock({
     <div className="overflow-hidden rounded-xl border border-black/10 bg-[#1e1b3a] shadow-depth-md">
       {(label || ruleaza) && (
         <div className="flex items-center gap-1.5 border-b border-white/10 px-4 py-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" aria-hidden="true" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" aria-hidden="true" />
-          {label && <span className="ml-2 text-xs font-medium text-white/60">{label}</span>}
+          {label && <span className="text-xs font-medium text-white/60">{label}</span>}
           {ruleaza && (
             <button
               type="button"

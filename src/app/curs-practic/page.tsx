@@ -19,13 +19,13 @@ export default function CursPracticPage() {
   const nrModule = unitati.reduce((s, u) => s + u.module.length, 0);
 
   return (
-    <div className="bg-[#FDFBF7] text-[#1E2430] min-h-screen">
+    <div className="bg-[#FAF7F0] text-[#1E2430] min-h-screen">
       <JsonLd date={cursPractic(unitati.flatMap((u) => u.module), DESCRIERE)} />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 bg-hero-glow rounded-3xl">
         <span className="inline-flex rounded-full bg-violet-50 border border-violet-200 px-3.5 py-1 text-xs font-bold text-violet-900 uppercase tracking-widest mb-3">
           Curs de sine stătător — pentru orice vârstă
         </span>
-        <h1 className="text-3xl font-black text-[#1E2430] sm:text-4xl [font-family:var(--font-fraunces)]">
+        <h1 className="text-3xl font-black text-[#1E2430] sm:text-4xl [font-family:var(--font-bricolage)]">
           Curs practic de Python
         </h1>
         <p className="mt-3 max-w-2xl text-[#525B6C] font-medium text-sm sm:text-base">

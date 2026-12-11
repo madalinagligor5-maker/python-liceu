@@ -215,7 +215,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
         <div className="relative hidden min-h-[42rem] bg-[#172033] lg:block">
           <Image src="/images/people/elev-python-acasa.png" alt="Elev care învață Python într-un spațiu luminos" fill sizes="45vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#172033]/85 via-[#172033]/10 to-transparent" />
-          <p className="absolute bottom-0 max-w-md p-9 text-2xl font-bold leading-snug text-white [font-family:var(--font-fraunces)]">Un loc calm în care poți încerca, greși și înțelege.</p>
+          <p className="absolute bottom-0 max-w-md p-9 text-2xl font-bold leading-snug text-white [font-family:var(--font-bricolage)]">Un loc calm în care poți încerca, greși și înțelege.</p>
         </div>
         <div className="p-6 sm:p-10 lg:p-12">
           {/* Comutator clar între cele două acțiuni */}
@@ -236,7 +236,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
             </Link>
           </nav>
 
-          <h1 className="mt-6 text-3xl font-black text-foreground [font-family:var(--font-fraunces)]">
+          <h1 className="mt-6 text-3xl font-black text-foreground [font-family:var(--font-bricolage)]">
             {eInregistrare ? "Creează cont gratuit" : "Bine ai revenit!"}
           </h1>
           {eInregistrare ? (
@@ -265,7 +265,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
           <button
             type="button"
             onClick={handleGoogle}
-            className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl border border-black/15 bg-white px-4 py-3 text-sm font-bold text-foreground shadow-sm transition hover:border-[#2F6191] hover:text-[#2F6191]"
+            className="mt-6 flex w-full items-center justify-center gap-2.5 rounded-xl border border-black/15 bg-white px-4 py-3 text-sm font-bold text-foreground shadow-sm transition hover:border-[#306998] hover:text-[#306998]"
           >
             <IconGoogle />
             Continuă cu Google
@@ -289,7 +289,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-black/10 bg-[#FAF8F3] px-4 py-3 text-sm outline-none transition focus:border-[#2F6191] focus:bg-white"
+                className="mt-2 w-full rounded-xl border border-black/10 bg-[#FAF8F3] px-4 py-3 text-sm outline-none transition focus:border-[#306998] focus:bg-white"
               />
             </div>
             <div>
@@ -304,7 +304,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
                 autoComplete={eInregistrare ? "new-password" : "current-password"}
                 value={parola}
                 onChange={(e) => setParola(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-black/10 bg-[#FAF8F3] px-4 py-3 text-sm outline-none transition focus:border-[#2F6191] focus:bg-white"
+                className="mt-2 w-full rounded-xl border border-black/10 bg-[#FAF8F3] px-4 py-3 text-sm outline-none transition focus:border-[#306998] focus:bg-white"
               />
               {eInregistrare && <p className="mt-1.5 text-xs text-foreground/65">Minimum 6 caractere.</p>}
               {!eInregistrare && (

@@ -32,7 +32,7 @@ export default function CurriculumPage() {
         <div className="grid items-end gap-10 lg:grid-cols-[1fr_0.7fr]">
           <div className="page-intro">
         <span className="eyebrow mb-4">Liceu · clasele IX–XII</span>
-        <h1 className="text-4xl font-black leading-[1.03] text-[#172033] sm:text-6xl [font-family:var(--font-fraunces)]">
+        <h1 className="text-4xl font-black leading-[1.03] text-[#172033] sm:text-6xl [font-family:var(--font-bricolage)]">
           Curriculum complet de Informatică
         </h1>
         <p className="mt-5 max-w-2xl text-[#5F6673] font-medium leading-relaxed sm:text-lg">
@@ -42,7 +42,7 @@ export default function CurriculumPage() {
           </div>
 
         <div className="border-l border-black/15 pl-6 text-xs sm:text-sm text-[#172033]">
-          <p className="font-extrabold text-[#2F6191] text-sm mb-2">
+          <p className="font-extrabold text-[#306998] text-sm mb-2">
             Reperele folosite pentru structură
           </p>
           <p className="leading-relaxed text-[#5F6673]">
@@ -63,7 +63,7 @@ export default function CurriculumPage() {
               className="border-r border-black/10 px-3 py-6 text-left last:border-r-0 sm:px-6"
             >
               <dt className="text-[10px] font-extrabold uppercase tracking-widest text-[#5F6673]">{eticheta}</dt>
-              <dd className="mt-1 text-3xl font-black text-[#C6780B] sm:text-4xl [font-family:var(--font-fraunces)]">{valoare}</dd>
+              <dd className="mt-1 text-3xl font-black text-[#C6780B] sm:text-4xl [font-family:var(--font-bricolage)]">{valoare}</dd>
             </div>
           ))}
         </dl>
@@ -72,7 +72,7 @@ export default function CurriculumPage() {
         <section className="mt-20 grid gap-8 lg:grid-cols-[0.65fr_1.35fr]">
           <div>
             <span className="eyebrow">Cum înveți</span>
-            <h2 className="mt-4 text-3xl font-black leading-tight text-[#172033] [font-family:var(--font-fraunces)]">Cei 6 pași ai unei lecții</h2>
+            <h2 className="mt-4 text-3xl font-black leading-tight text-[#172033] [font-family:var(--font-bricolage)]">Cei 6 pași ai unei lecții</h2>
             <p className="mt-3 text-sm leading-relaxed text-[#5F6673]">Aceeași structură clară în fiecare modul, ca să știi mereu unde ești și ce urmează.</p>
           </div>
           <ol className="border-t border-black/10">
@@ -93,7 +93,7 @@ export default function CurriculumPage() {
         <section className="mt-24" aria-labelledby="gimnaziu-titlu">
           <div className="mb-8 max-w-xl">
             <span className="eyebrow">Gimnaziu · clasele VII–VIII</span>
-            <h2 id="gimnaziu-titlu" className="mt-4 text-3xl font-black [font-family:var(--font-fraunces)]">
+            <h2 id="gimnaziu-titlu" className="mt-4 text-3xl font-black [font-family:var(--font-bricolage)]">
               Începi de la zero? Gimnaziul e gratuit
             </h2>
             {traseuGimnaziu && (
@@ -113,7 +113,7 @@ export default function CurriculumPage() {
                 <ul className="mt-3 space-y-1 text-sm">
                   {c.module.map((m) => (
                     <li key={m.slug}>
-                      <Link href={`/curriculum/${c.clasa}/${m.slug}`} className="text-[#2F6191] underline-offset-2 hover:underline">
+                      <Link href={`/curriculum/${c.clasa}/${m.slug}`} className="text-[#306998] underline-offset-2 hover:underline">
                         {m.titlu}
                       </Link>
                     </li>
@@ -131,7 +131,7 @@ export default function CurriculumPage() {
         <section className="mt-24 space-y-5">
           <div className="mb-8 max-w-xl">
             <span className="eyebrow">Clasele IX–XII</span>
-            <h2 className="mt-4 text-3xl font-black [font-family:var(--font-fraunces)]">Alege clasa și continuă de unde ai rămas</h2>
+            <h2 className="mt-4 text-3xl font-black [font-family:var(--font-bricolage)]">Alege clasa și continuă de unde ai rămas</h2>
           </div>
           {capitoleLiceu.map((c) => (
             <article

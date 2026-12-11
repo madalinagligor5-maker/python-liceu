@@ -57,7 +57,7 @@ export default async function LectieTitularizarePage({ params }: { params: Promi
         Programa: {lectie.capitol}
         {lectie.gratuit && <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 normal-case tracking-normal text-success">gratuit</span>}
       </p>
-      <h1 className="mt-1 text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
+      <h1 className="mt-1 text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-bricolage)]">
         {lectie.titlu}
       </h1>
       <p className="mt-3 text-sm leading-relaxed text-foreground/70">{lectie.descriere}</p>

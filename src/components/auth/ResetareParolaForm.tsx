@@ -46,12 +46,12 @@ export default function ResetareParolaForm() {
   }
 
   const clasaInput =
-    "mt-2 w-full rounded-xl border border-black/10 bg-[#FAF8F3] px-4 py-3 text-sm outline-none transition focus:border-[#2F6191] focus:bg-white";
+    "mt-2 w-full rounded-xl border border-black/10 bg-[#FAF8F3] px-4 py-3 text-sm outline-none transition focus:border-[#306998] focus:bg-white";
 
   return (
     <div className="mx-auto max-w-sm px-4 py-16 sm:px-6">
       <span className="eyebrow">Contul tău</span>
-      <h1 className="mt-4 text-3xl font-black text-foreground [font-family:var(--font-fraunces)]">
+      <h1 className="mt-4 text-3xl font-black text-foreground [font-family:var(--font-bricolage)]">
         Alege o parolă nouă
       </h1>
       <form onSubmit={handleSubmit} className="mt-8 space-y-5">

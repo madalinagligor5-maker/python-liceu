@@ -36,15 +36,15 @@ export default function NewsletterForm() {
   }
 
   return (
-    <div id="newsletter" className="mx-auto max-w-2xl scroll-mt-24 rounded-3xl border border-[#EBE7DF] bg-white p-6 text-center shadow-sm sm:p-8">
-      <h2 className="text-lg font-bold text-foreground sm:text-xl">
+    <div id="newsletter" className="scroll-mt-24 border-t border-[#E6E0D4] pt-6">
+      <h2 className="text-lg font-extrabold text-foreground [font-family:var(--font-bricolage)]">
         Newsletter: module noi și noutăți
       </h2>
       <p className="mt-2 text-sm text-foreground/75 leading-relaxed">
         Lasă-ți emailul dacă vrei să afli când apar module noi. Ocazional, anunțăm și ofertele în curs. Te poți dezabona oricând.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-stretch justify-center">
+      <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
         <label htmlFor="newsletter-email" className="sr-only">
           Adresa de email
         </label>
@@ -61,7 +61,7 @@ export default function NewsletterForm() {
         <button
           type="submit"
           disabled={inLucru || (succes && !dejaAbonat)}
-          className="shrink-0 rounded-xl bg-amber-400 hover:bg-amber-500 px-6 py-3 text-sm font-black text-slate-950 shadow-sm transition disabled:cursor-not-allowed disabled:opacity-50"
+          className="shrink-0 rounded-xl bg-[#172033] px-6 py-3 text-sm font-bold text-white transition-colors duration-150 hover:bg-[#2A3852] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {inLucru ? "Se abonează..." : "Abonează-mă"}
         </button>

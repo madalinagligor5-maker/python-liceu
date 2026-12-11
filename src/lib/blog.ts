@@ -183,9 +183,9 @@ export function randeazaMarkdown(md: string): string {
       const nivel = hMatch[1].length;
       const clasa =
         nivel === 1
-          ? "mt-10 text-2xl font-extrabold text-foreground [font-family:var(--font-fraunces)]"
+          ? "mt-10 text-2xl font-extrabold text-foreground [font-family:var(--font-bricolage)]"
           : nivel === 2
-            ? "mt-8 text-xl font-bold text-foreground [font-family:var(--font-fraunces)]"
+            ? "mt-8 text-xl font-bold text-foreground [font-family:var(--font-bricolage)]"
             : "mt-6 text-lg font-bold text-foreground";
       // În corpul articolului, „#" devine h2: pagina are deja un singur h1 (titlul).
       const nivelHtml = Math.max(2, nivel);

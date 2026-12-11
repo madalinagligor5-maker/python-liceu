@@ -36,3 +36,19 @@ for (const [nume, tipar] of Object.entries(PACHETE)) {
   rezumat.push(`${nume}: ${Object.keys(continut).length}`);
 }
 console.log(`pachete de conținut — ${rezumat.join(", ")}`);
+
+// Cifre reale pentru pagina principală, calculate din conținut la fiecare build.
+const citesteJson = (cale) => JSON.parse(readFileSync(join(radacina, cale), "utf8"));
+const numaraListe = (v) =>
+  Array.isArray(v) ? v.length : v && typeof v === "object" ? Object.values(v).reduce((s, x) => s + numaraListe(x), 0) : 0;
+const curriculum = citesteJson("content/structura_curriculum.json");
+const curs = citesteJson("content/structura_curs.json");
+const statistici = {
+  moduleScoala: curriculum.capitole.reduce((s, c) => s + c.module.length, 0),
+  moduleCurs: curs.unitati.reduce((s, u) => s + u.module.length, 0),
+  exercitii: numaraListe(citesteJson("content/exercitii.json")) + numaraListe(citesteJson("content/exercitii-practice.json")),
+  articole: fisiere.filter((f) => /^content\/blog\/[^/]*\.md$/.test(f)).length,
+  lectiiTitularizare: fisiere.filter((f) => /^content\/titularizare\/[^/]*\.md$/.test(f)).length,
+};
+writeFileSync(join(radacina, "src/generated/statistici.json"), JSON.stringify(statistici));
+console.log("statistici:", JSON.stringify(statistici));

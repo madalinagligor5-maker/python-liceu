@@ -43,7 +43,7 @@ export default async function PreturiPage() {
     <div className="page-shell max-w-5xl">
       <header className="mx-auto max-w-3xl text-center">
         <span className="eyebrow mb-4">Acces simplu, fără surprize</span>
-        <h1 className="text-4xl font-black leading-tight text-foreground sm:text-6xl [font-family:var(--font-fraunces)]">
+        <h1 className="text-4xl font-black leading-tight text-foreground sm:text-6xl [font-family:var(--font-bricolage)]">
           Alege planul potrivit pentru tine
         </h1>
         <p className="mt-5 text-base leading-relaxed text-foreground/70 sm:text-lg">
@@ -66,7 +66,7 @@ export default async function PreturiPage() {
       {/* 1. GRATUIT */}
       <section aria-labelledby="gratuit" className="mt-16">
         <span className="eyebrow">01 · Ce primești fără abonament</span>
-        <h2 id="gratuit" className="mt-3 text-2xl font-black text-foreground [font-family:var(--font-fraunces)]">Acces gratuit</h2>
+        <h2 id="gratuit" className="mt-3 text-2xl font-black text-foreground [font-family:var(--font-bricolage)]">Acces gratuit</h2>
         <div className="mt-5 grid gap-5 md:grid-cols-2">
           <div className="surface-card p-6">
             <p className="text-sm font-black text-success">Gratuit — fără cont, fără card</p>
@@ -108,7 +108,7 @@ export default async function PreturiPage() {
 
       {/* 2. PROBĂ */}
       <section aria-labelledby="proba" className="mt-16 grid gap-6 lg:grid-cols-[0.65fr_1.35fr]">
-        <div><span className="eyebrow">02 · Încearcă înainte</span><h2 id="proba" className="mt-3 text-2xl font-black text-foreground [font-family:var(--font-fraunces)]">Perioada de probă de {PROBA.zile} zile</h2></div>
+        <div><span className="eyebrow">02 · Încearcă înainte</span><h2 id="proba" className="mt-3 text-2xl font-black text-foreground [font-family:var(--font-bricolage)]">Perioada de probă de {PROBA.zile} zile</h2></div>
         <div className="border-y border-black/10 py-6 text-sm leading-relaxed text-foreground/80">
           <ul className="list-disc space-y-1.5 pl-5">
             <li>Orice abonament (lunar sau anual) începe cu {PROBA.zile} zile de acces complet, fără plată în acest interval.</li>
@@ -128,7 +128,7 @@ export default async function PreturiPage() {
       {/* 3–4. ABONAMENTE */}
       <section aria-labelledby="abonamente" className="mt-20">
         <span className="eyebrow">03 · Alege durata</span>
-        <h2 id="abonamente" className="mt-3 text-3xl font-black text-foreground [font-family:var(--font-fraunces)]">Abonamentul lunar și abonamentul anual</h2>
+        <h2 id="abonamente" className="mt-3 text-3xl font-black text-foreground [font-family:var(--font-bricolage)]">Abonamentul lunar și abonamentul anual</h2>
         <p className="mt-2 text-sm text-foreground/80">
           Un singur abonament, pentru tot: liceu și{" "}
           <Link href="/curs-practic" className="font-semibold text-brand-dark underline underline-offset-2">
@@ -148,7 +148,7 @@ export default async function PreturiPage() {
                   c.evidentiat ? "border-[#172033] bg-white shadow-[0_24px_70px_rgba(23,32,51,0.14)] md:-translate-y-3" : "border-black/10 bg-white/85 shadow-[0_18px_54px_rgba(42,37,29,0.07)]"
                 }`}
               >
-                <h3 className="text-2xl font-black text-foreground [font-family:var(--font-fraunces)]">{c.nume}</h3>
+                <h3 className="text-2xl font-black text-foreground [font-family:var(--font-bricolage)]">{c.nume}</h3>
                 <p className="mt-1 text-sm text-foreground/70">{c.descriere}</p>
 
                 <p className="mt-4 flex flex-wrap items-baseline gap-2">

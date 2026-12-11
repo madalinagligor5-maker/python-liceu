@@ -53,13 +53,13 @@ export default async function TitularizarePage() {
   const primaLectie = lectii[0];
 
   return (
-    <div className="bg-[#FDFBF7] text-[#1E2430]">
+    <div className="bg-[#FAF7F0] text-[#1E2430]">
       <FaqJsonLd intrebari={INTREBARI} />
       <BreadcrumbJsonLd firimituri={[{ nume: "Titularizare Informatică" }]} />
 
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         <p className="text-xs font-black uppercase tracking-widest text-amber-800">Pentru candidații la titularizare</p>
-        <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl [font-family:var(--font-fraunces)]">
+        <h1 className="mt-2 text-3xl font-black leading-tight sm:text-4xl [font-family:var(--font-bricolage)]">
           Titularizare Informatică și TIC: programa, temă cu temă, cu Python
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#3B4252]">
@@ -101,7 +101,7 @@ export default async function TitularizarePage() {
         </dl>
 
         <section className="mt-12" aria-labelledby="lectii">
-          <h2 id="lectii" className="text-2xl font-black [font-family:var(--font-fraunces)]">
+          <h2 id="lectii" className="text-2xl font-black [font-family:var(--font-bricolage)]">
             Lecții de pregătire
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-[#525B6C]">
@@ -137,7 +137,7 @@ export default async function TitularizarePage() {
         </section>
 
         <section id="programa" className="mt-14 scroll-mt-24" aria-labelledby="titlu-programa">
-          <h2 id="titlu-programa" className="text-2xl font-black [font-family:var(--font-fraunces)]">
+          <h2 id="titlu-programa" className="text-2xl font-black [font-family:var(--font-bricolage)]">
             Programa pe capitole
           </h2>
           <p className="mt-2 max-w-3xl text-sm text-[#525B6C]">

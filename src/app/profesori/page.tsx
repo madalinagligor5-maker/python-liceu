@@ -14,7 +14,7 @@ export default function ProfesoriPage() {
       <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
         <div>
       <span className="eyebrow">Pentru profesori</span>
-      <h1 className="mt-5 text-4xl font-black leading-[1.04] text-foreground sm:text-6xl [font-family:var(--font-fraunces)]">
+      <h1 className="mt-5 text-4xl font-black leading-[1.04] text-foreground sm:text-6xl [font-family:var(--font-bricolage)]">
         Mai puțin timp cu pregătirea. Mai mult timp pentru explicații.
       </h1>
       <p className="mt-5 text-base leading-relaxed text-foreground/70 sm:text-lg">
@@ -53,7 +53,7 @@ export default function ProfesoriPage() {
         ].map((f, index) => (
           <div key={f.titlu} className="border-b border-black/10 p-6 sm:border-r sm:p-8 sm:even:border-r-0">
             <div className="font-mono text-xs text-[#C6780B]">0{index + 1}</div>
-            <h2 className="mt-4 text-xl font-bold text-foreground [font-family:var(--font-fraunces)]">{f.titlu}</h2>
+            <h2 className="mt-4 text-xl font-bold text-foreground [font-family:var(--font-bricolage)]">{f.titlu}</h2>
             <p className="mt-2 text-sm leading-relaxed text-foreground/65">{f.text}</p>
           </div>
         ))}

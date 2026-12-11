@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Fraunces, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Next, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -11,14 +11,17 @@ import { IMAGINE_OG_IMPLICITA, NUME_SITE, SITE_URL } from "@/lib/seo";
 
 const GA_ID = "G-F0158XN3VT";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Titluri: Bricolage Grotesque (prietenos, cu personalitate la dimensiuni
+// mari). Text: Atkinson Hyperlegible Next, proiectat pentru lizibilitate
+// (deosebește clar I/l/1 și O/0 — util pentru elevi și pentru text despre cod).
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin", "latin-ext"],
   axes: ["opsz"],
 });
 
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken",
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -63,7 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ro"
-      className={`${fraunces.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${atkinson.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         {/* Fără JavaScript, IntersectionObserver (ScrollReveal.tsx) nu rulează
@@ -85,10 +88,16 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
         </HeaderConditional>
         <UrmarireEvenimente />
-        <main id="continut" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
-        <HeaderConditional esteAutentificat={esteAutentificat}>
-          <Footer />
-        </HeaderConditional>
+        {/* Învelișul pentru derularea lină (ScrollSmoother): activ doar pe pagina
+            principală, pe desktop; în rest, două div-uri obișnuite. */}
+        <div id="smooth-wrapper" className="flex flex-1 flex-col">
+          <div id="smooth-content" className="flex flex-1 flex-col">
+            <main id="continut" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
+            <HeaderConditional esteAutentificat={esteAutentificat}>
+              <Footer />
+            </HeaderConditional>
+          </div>
+        </div>
         <ConsimtamantCookie gaId={GA_ID} activ={process.env.NODE_ENV === "production"} />
       </body>
     </html>

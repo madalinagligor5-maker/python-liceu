@@ -171,7 +171,7 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
               <p className="text-xs font-semibold uppercase tracking-wide text-brand">
                 {modul.cod} {modul.titlu}
               </p>
-              <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
+              <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-bricolage)]">
                 {sublectieInfo.titlu}
               </h1>
             </div>
@@ -259,7 +259,7 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
             <p className="text-xs font-semibold uppercase tracking-wide text-brand">
               {modul.cod} {modul.titlu}
             </p>
-            <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-fraunces)]">
+            <h1 className="text-2xl font-extrabold leading-tight text-foreground sm:text-3xl [font-family:var(--font-bricolage)]">
               {continut.titlu}
             </h1>
           </div>
@@ -276,7 +276,7 @@ export default async function SublectieCursPage({ params }: { params: Promise<Pa
 
         {itemsCod.length > 0 && (
           <div className="mt-10 space-y-6">
-            <h3 className="flex items-center gap-2 text-lg font-bold text-foreground [font-family:var(--font-fraunces)]">
+            <h3 className="flex items-center gap-2 text-lg font-bold text-foreground [font-family:var(--font-bricolage)]">
               <span className="text-2xl" aria-hidden="true">
                 ✍️
               </span>

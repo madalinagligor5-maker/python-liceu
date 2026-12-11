@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Play, Square, RotateCcw, Check } from "lucide-react";
 import { esteInterpretorIncarcat, explicaEroarea, ruleazaPython, type EroarePython } from "@/lib/pythonRunner";
 
 // Exemple scurte, pentru cineva care n-a scris niciodată cod: fiecare arată
@@ -29,11 +30,31 @@ export default function HeroCodeRunner() {
   const [eroare, setEroare] = useState<EroarePython | null>(null);
   const [mesaj, setMesaj] = useState<string | null>(null);
   const opresteRef = useRef<(() => void) | null>(null);
+  const [aRulatOdata, setARulatOdata] = useState(false);
+  const [reusit, setReusit] = useState(false);
+
+  /** Afișează rezultatul treptat (ca într-un terminal); instant cu „reduce motion”. */
+  const scrieTreptat = (text: string) => {
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOutput(text);
+      return;
+    }
+    const pas = Math.max(1, Math.ceil(text.length / 30));
+    let i = 0;
+    const tic = () => {
+      i = Math.min(text.length, i + pas);
+      setOutput(text.slice(0, i));
+      if (i < text.length) window.setTimeout(tic, 16);
+    };
+    tic();
+  };
 
   const executaCod = async () => {
     setEroare(null);
     setMesaj(null);
     setOutput(null);
+    setReusit(false);
+    setARulatOdata(true);
     setStare(esteInterpretorIncarcat() ? "rulare" : "incarcare");
 
     let text = "";
@@ -41,11 +62,9 @@ export default function HeroCodeRunner() {
       onStart: () => setStare("rulare"),
       onStdout: (s) => {
         text += s;
-        setOutput(text);
       },
       onStderr: (s) => {
         text += s;
-        setOutput(text);
       },
     });
     opresteRef.current = opreste;
@@ -55,6 +74,10 @@ export default function HeroCodeRunner() {
 
     if (r.status === "ok") {
       if (!text) setOutput("Programul a rulat, dar nu a afișat nimic. Adaugă un print().");
+      else {
+        scrieTreptat(text.replace(/\n$/, ""));
+        setReusit(true);
+      }
     } else if (r.status === "eroare-python") {
       setEroare(r.eroare);
     } else if (r.status === "timeout") {
@@ -68,6 +91,7 @@ export default function HeroCodeRunner() {
 
   const alegeExemplu = (c: string) => {
     setCod(c);
+    setReusit(false);
     setOutput(null);
     setEroare(null);
     setMesaj(null);
@@ -76,47 +100,35 @@ export default function HeroCodeRunner() {
   const ruleaza = stare !== "inactiv";
 
   return (
-    <div className="rounded-2xl border border-[#313244] bg-[#1E1E2E] shadow-2xl overflow-hidden font-mono">
-      <div className="flex flex-wrap items-center gap-2 bg-[#11111b] px-4 py-2 border-b border-[#313244] text-xs">
-        <span className="text-slate-300 font-sans text-[11px] font-bold">Încearcă:</span>
+    <div className="overflow-hidden rounded-2xl bg-[#172033] font-mono text-white ring-1 ring-black/10">
+      <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-3 text-xs">
+        <span className="mr-1 font-sans text-[12px] font-bold text-white/70">Încearcă:</span>
         {EXEMPLE.map((ex) => (
           <button
             key={ex.titlu}
             type="button"
             onClick={() => alegeExemplu(ex.cod)}
             aria-pressed={cod === ex.cod}
-            className={`rounded-lg border px-2.5 py-1 text-[11px] font-sans font-semibold transition ${
-              cod === ex.cod
-                ? "border-amber-400 bg-amber-400/20 text-amber-200"
-                : "border-slate-700/60 bg-[#313244]/70 text-amber-300 hover:bg-amber-400/20"
+            className={`min-h-10 rounded-full px-3.5 py-1.5 font-sans text-[13px] font-semibold transition-colors duration-150 sm:min-h-0 sm:py-1 ${
+              cod === ex.cod ? "bg-white text-[#172033]" : "bg-white/10 text-white/80 hover:bg-white/20"
             }`}
           >
             {ex.titlu}
           </button>
         ))}
-      </div>
-
-      <div className="flex items-center justify-between border-b border-[#313244] bg-[#181825] px-4 py-2.5">
-        <div className="flex items-center gap-2" aria-hidden="true">
-          <span className="h-3 w-3 rounded-full bg-red-500/80" />
-          <span className="h-3 w-3 rounded-full bg-yellow-500/80" />
-          <span className="h-3 w-3 rounded-full bg-green-500/80" />
-          <span className="ml-3 rounded-lg bg-[#313244]/80 px-3 py-1 text-xs text-blue-300 border border-slate-700/50">
-            main.py
-          </span>
-        </div>
         <button
           type="button"
           onClick={() => alegeExemplu(EXEMPLE[0].cod)}
-          className="text-[11px] text-slate-300 hover:text-white transition px-2 py-1"
+          className="ml-auto inline-flex min-h-10 items-center gap-1 rounded-full px-2 py-1 font-sans text-[13px] text-white/60 transition-colors hover:text-white sm:min-h-0"
         >
+          <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
           Resetează
         </button>
       </div>
 
-      <div className="p-4">
-        <label htmlFor="hero-cod" className="sr-only">
-          Cod Python de încercat
+      <div className="px-4 pb-2 pt-4">
+        <label htmlFor="hero-cod" className="mb-2 block font-sans text-[12px] font-semibold text-white/50">
+          main.py — poți modifica orice
         </label>
         <textarea
           id="hero-cod"
@@ -125,44 +137,43 @@ export default function HeroCodeRunner() {
           spellCheck={false}
           autoCapitalize="off"
           autoCorrect="off"
-          wrap="off"
+          wrap="soft"
           rows={5}
-          className="w-full overflow-x-auto bg-transparent text-amber-200 font-mono text-sm resize-none leading-relaxed rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+          className="w-full resize-none rounded bg-transparent font-mono text-[15px] leading-relaxed text-[#FFE27A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFD43B]"
         />
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#313244] bg-[#181825] px-4 py-3">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-3 px-4 pb-4">
+        <button
+          type="button"
+          onClick={executaCod}
+          disabled={ruleaza}
+          className={`inline-flex items-center gap-2 rounded-xl bg-[#FFD43B] px-5 py-3 font-sans text-sm font-extrabold text-[#172033] transition-[background-color,transform] duration-150 hover:bg-[#FFE27A] active:scale-[0.97] disabled:opacity-70 ${
+            aRulatOdata ? "" : "puls-rulare"
+          }`}
+        >
+          <Play aria-hidden="true" className="h-4 w-4 fill-current" />
+          {stare === "incarcare" ? "Se încarcă Python…" : stare === "rulare" ? "Se execută…" : "Rulează codul"}
+        </button>
+        {ruleaza && (
           <button
             type="button"
-            onClick={executaCod}
-            disabled={ruleaza}
-            className="flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs px-4 py-2 shadow-md transition active:scale-95 disabled:opacity-60 font-sans"
+            onClick={() => opresteRef.current?.()}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-white/25 px-3 py-2.5 font-sans text-xs font-bold text-white/85 hover:bg-white/10"
           >
-            <span aria-hidden="true">{ruleaza ? "⏳" : "▶"}</span>
-            <span>
-              {stare === "incarcare" ? "Se încarcă Python…" : stare === "rulare" ? "Se execută…" : "Rulează codul"}
-            </span>
+            <Square aria-hidden="true" className="h-3.5 w-3.5" />
+            Oprește
           </button>
-          {ruleaza && (
-            <button
-              type="button"
-              onClick={() => opresteRef.current?.()}
-              className="rounded-xl border border-red-400/60 px-3 py-2 text-xs font-bold text-red-300 hover:bg-red-950/50 font-sans"
-            >
-              Oprește
-            </button>
-          )}
-        </div>
-        <span className="text-[11px] text-slate-400 font-sans">Rulează în browser, fără instalare</span>
+        )}
+        {!aRulatOdata && <span className="font-sans text-[13px] text-white/60">Rulează în browser, fără instalare</span>}
       </div>
 
       <div aria-live="polite">
         {(eroare || mesaj) && (
-          <div className="border-t border-red-500/30 bg-red-950/40 p-4 font-sans text-xs text-red-200">
+          <div className="border-t border-white/10 bg-[#2a1720] p-4 font-sans text-sm text-red-100">
             {eroare ? (
               <>
-                <pre className="mb-2 overflow-x-auto font-mono text-red-300">{eroare.traceback}</pre>
+                <pre className="mb-2 overflow-x-auto font-mono text-xs text-red-300">{eroare.traceback}</pre>
                 <p>{explicaEroarea(eroare)}</p>
               </>
             ) : (
@@ -171,12 +182,18 @@ export default function HeroCodeRunner() {
           </div>
         )}
 
-        {output && (
-          <div className="border-t border-[#313244] bg-[#11111b] p-4 font-mono text-xs text-emerald-300 whitespace-pre-wrap break-words leading-relaxed">
-            <div className="text-[10px] text-slate-400 uppercase tracking-widest mb-1 select-none font-sans">
+        {output !== null && (
+          <div className="border-t border-white/10 bg-black/25 p-4">
+            <div className="mb-1 select-none font-sans text-[11px] font-bold uppercase tracking-widest text-white/45">
               Rezultat
             </div>
-            {output}
+            <pre className="whitespace-pre-wrap break-words font-mono text-sm leading-relaxed text-[#9BE5C3]">{output}</pre>
+            {reusit && (
+              <p className="mt-3 inline-flex items-center gap-1.5 font-sans text-sm font-bold text-[#FFD43B]">
+                <Check aria-hidden="true" className="h-4 w-4" />
+                Ai rulat primul tău program Python.
+              </p>
+            )}
           </div>
         )}
       </div>

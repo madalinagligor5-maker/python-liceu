@@ -107,7 +107,7 @@ export default async function ArticolBlogPage({ params }: { params: Promise<Para
           </time>
           {" "}· {articol.minuteCitire} min de citit
         </p>
-        <h1 className="mt-1 text-3xl font-extrabold leading-tight text-foreground sm:text-4xl [font-family:var(--font-fraunces)]">
+        <h1 className="mt-1 text-3xl font-extrabold leading-tight text-foreground sm:text-4xl [font-family:var(--font-bricolage)]">
           {articol.titlu}
         </h1>
 

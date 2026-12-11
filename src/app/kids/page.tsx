@@ -77,7 +77,7 @@ export default async function KidsPage() {
   const capitoleKids = capitole.filter((c) => c.clasa.startsWith("P"));
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#1E2430]">
+    <div className="min-h-screen bg-[#FAF7F0] text-[#1E2430]">
       <JsonLd date={cursKids(DESCRIERE)} />
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8 lg:pt-10">
         <div className="relative min-h-[38rem] overflow-hidden rounded-[2rem] bg-[#DCEAF0] shadow-depth-lg sm:min-h-[42rem]">
@@ -94,7 +94,7 @@ export default async function KidsPage() {
             <span className="w-fit rounded-full border border-amber-300 bg-amber-100/90 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-amber-900">
               Academia Python Kids · Clasele I–IV
             </span>
-            <h1 className="mt-5 max-w-xl text-4xl font-black leading-[0.98] tracking-tight sm:text-6xl [font-family:var(--font-fraunces)] text-balance">
+            <h1 className="mt-5 max-w-xl text-4xl font-black leading-[0.98] tracking-tight sm:text-6xl [font-family:var(--font-bricolage)] text-balance">
               Salut! Eu sunt <span className="text-amber-600">Pippy</span>!
             </h1>
             <p className="mt-5 max-w-lg text-base font-semibold leading-relaxed text-[#4D5666] sm:text-lg">
@@ -122,7 +122,7 @@ export default async function KidsPage() {
       <section id="trasee" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-3xl">
           <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-800">Crește odată cu ei</span>
-          <h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl [font-family:var(--font-fraunces)] text-balance">
+          <h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl [font-family:var(--font-bricolage)] text-balance">
             Un traseu vizual pentru fiecare vârstă
           </h2>
           <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-[#596170]">
@@ -154,7 +154,7 @@ export default async function KidsPage() {
                   <p className="text-sm font-extrabold text-amber-700">
                     {cap.clasa} · {(cap as { virsta?: string }).virsta ?? "7–11 ani"}
                   </p>
-                  <h3 className="mt-2 text-3xl font-black leading-tight [font-family:var(--font-fraunces)]">{cap.titlu}</h3>
+                  <h3 className="mt-2 text-3xl font-black leading-tight [font-family:var(--font-bricolage)]">{cap.titlu}</h3>
                   <p className="mt-3 text-sm font-semibold text-[#687080]">
                     {cap.module.length} module · {cap.module.length * 6} lecții practice
                   </p>
@@ -184,7 +184,7 @@ export default async function KidsPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 max-w-2xl">
             <span className="text-xs font-extrabold uppercase tracking-[0.2em] text-amber-800">Jocuri interactive</span>
-            <h2 className="mt-3 text-3xl font-black sm:text-5xl [font-family:var(--font-fraunces)] text-balance">
+            <h2 className="mt-3 text-3xl font-black sm:text-5xl [font-family:var(--font-bricolage)] text-balance">
               Învață făcând, nu memorând
             </h2>
           </div>
@@ -214,7 +214,7 @@ export default async function KidsPage() {
                         ))}
                       </span>
                     </div>
-                    <h3 className="mt-3 text-2xl font-black leading-tight [font-family:var(--font-fraunces)]">{nivel.titlu}</h3>
+                    <h3 className="mt-3 text-2xl font-black leading-tight [font-family:var(--font-bricolage)]">{nivel.titlu}</h3>
                     <p className="mt-3 min-h-16 text-sm font-medium leading-relaxed text-[#626A78]">{nivel.descriere}</p>
                     <Link
                       href={`/kids/aventura/${nivel.id}`}
@@ -232,7 +232,7 @@ export default async function KidsPage() {
 
       <section className="mx-auto max-w-5xl px-4 py-20 text-center sm:px-6">
         <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-700">Și departe de ecran</p>
-        <h2 className="mt-3 text-3xl font-black [font-family:var(--font-fraunces)]">Labirinturi și jocuri pe hârtie, gata de printat</h2>
+        <h2 className="mt-3 text-3xl font-black [font-family:var(--font-bricolage)]">Labirinturi și jocuri pe hârtie, gata de printat</h2>
         <p className="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-[#626A78]">
           Fișe A4 gratuite pentru exersarea pașilor, secvențelor și logicii cu creionul în mână.
         </p>

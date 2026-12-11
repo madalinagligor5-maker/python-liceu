@@ -10,7 +10,7 @@ export default function Eroare({ retry }: { error: Error & { digest?: string }; 
       <title>A apărut o eroare | Academia Python</title>
       <meta name="robots" content="noindex" />
       <p className="text-sm font-bold text-brand">Eroare</p>
-      <h1 className="mt-2 text-3xl font-black text-foreground [font-family:var(--font-fraunces)]">
+      <h1 className="mt-2 text-3xl font-black text-foreground [font-family:var(--font-bricolage)]">
         Ceva nu a mers bine
       </h1>
       <p className="mt-3 text-foreground/70">

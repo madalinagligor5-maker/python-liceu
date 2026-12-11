@@ -13,7 +13,7 @@ export default function Footer() {
               Academia<span className="text-[#F4B942]">Python</span>
             </span>
           </div>
-          <p className="mt-5 text-lg leading-relaxed text-white/72 [font-family:var(--font-fraunces)]">
+          <p className="mt-5 text-lg leading-relaxed text-white/72 [font-family:var(--font-bricolage)]">
             Programarea devine mai simplă când fiecare idee este explicată la momentul potrivit.
           </p>
           <a
