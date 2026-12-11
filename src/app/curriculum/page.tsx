@@ -17,9 +17,13 @@ export default function CurriculumPage() {
   const clase = capitole.filter((c) => !c.clasa.startsWith("P"));
   const descriereAcces = (c: (typeof clase)[number]) => {
     const gratuite = c.module.filter((m) => nivelAccesLectii(m) === "gratuit").length;
+    const deschise = c.module.filter((m) => nivelAccesLectii(m) === "deschis").length;
     if (gratuite === c.module.length) return "toate gratuite";
-    if (gratuite === 0) return "cu abonament";
-    return `${gratuite} gratuite`;
+    const parti = [
+      gratuite > 0 && `${gratuite} gratuite`,
+      deschise > 0 && `${deschise} cu acces deschis`,
+    ].filter(Boolean);
+    return parti.length > 0 ? `${parti.join(", ")}, restul cu abonament` : "cu abonament";
   };
 
   return (
