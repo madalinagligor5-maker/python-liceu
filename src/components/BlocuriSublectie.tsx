@@ -24,13 +24,17 @@ export default function BlocuriSublectie({
   esteVerificare = false,
   esteExercitii = false,
   permiteRulare = true,
+  codAscuns,
 }: {
   blocuri: Bloc[];
   esteVerificare?: boolean;
   esteExercitii?: boolean;
   /** False la pasul „Citește și prezice". */
   permiteRulare?: boolean;
+  /** Cod afișat deja în altă parte a paginii (ex. caseta de predicție): nu-l repetăm. */
+  codAscuns?: string;
 }) {
+  const normal = (c: string) => c.replace(/\s+/g, " ").trim();
   if (esteVerificare || esteExercitii) return null;
 
   return (
@@ -41,7 +45,7 @@ export default function BlocuriSublectie({
             !(
               b.tip === "text" &&
               /a\)\s.*b\)\s.*c\)/.test(b.html)
-            )
+            ) && !(codAscuns && b.tip === "code" && normal(b.code) === normal(codAscuns))
         )
         .map((b, i) => {
           if (b.tip === "code") {

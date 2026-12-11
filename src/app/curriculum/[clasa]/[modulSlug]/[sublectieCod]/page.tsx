@@ -333,6 +333,7 @@ export default async function SublectiePage({ params }: { params: Promise<Params
             esteVerificare={continut.esteVerificare}
             esteExercitii={continut.esteExercitii}
             permiteRulare={sublectieInfo.tip !== "prezice"}
+            codAscuns={predic?.cod}
           />
 
         </LectieContainer>
