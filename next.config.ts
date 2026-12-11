@@ -24,6 +24,14 @@ const HEADERE_SECURITATE = [
 ];
 
 const nextConfig: NextConfig = {
+  // pdfkit importă `fontkit` doar pentru fonturi personalizate; noi folosim
+  // numai fonturile standard. Înlocuirea scade Worker-ul Cloudflare sub
+  // limita de 3 MB comprimat (vezi src/lib/fontkit-gol.mjs).
+  turbopack: {
+    resolveAlias: {
+      fontkit: "./src/lib/fontkit-gol.mjs",
+    },
+  },
   // Pyodide (Python în browser, via WebAssembly) are nevoie de
   // cross-origin isolation ca să poată folosi SharedArrayBuffer.
   // Fără asta, interpretorul nu pornește pe Vercel / producție.

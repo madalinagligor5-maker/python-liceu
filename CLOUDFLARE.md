@@ -27,7 +27,7 @@ Am testat local în runtime-ul Cloudflare (`npm run cf:preview`):
 
 ## Costuri
 - **Workers Paid: 5 $/lună — recomandat.**
-  - Worker-ul are acum ~2,7 MB comprimat, deci încape și în limita de 3 MB a planului gratuit.
+  - Worker-ul are acum ~2,8 MB comprimat (decembrie 2026), aproape de limita de 3 MB a planului gratuit. `fontkit` e înlocuit în build (next.config.ts) ca să încapă; verifică mărimea cu `npx wrangler deploy --dry-run` după schimbări mari.
   - Pe planul gratuit însă fiecare cerere are voie la doar 10 ms de procesor. Randarea unei pagini Next.js (lecții, cont, dashboard) poate depăși limita, iar atunci vizitatorul vede eroarea Cloudflare 1102. Pe Workers Paid limita e de 30 s.
 - **Cloudflare Images** (pentru `next/image`): are un nivel gratuit lunar. Verifică limitele actuale în dashboard → Images.
 - **Vercel:** după mutare îl poți închide. Planul gratuit (Hobby) nu permite oricum utilizare comercială.
