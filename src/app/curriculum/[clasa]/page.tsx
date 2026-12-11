@@ -1,13 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { type Capitol, capitole, esteCapitolCopii, getCapitol, hrefModul, ICOANE_SUBLECTIE, numeClasa, numeClasaScurt, radacinaClasa, numeClasaInText } from "@/lib/curriculum";
+import { type Capitol, capitole, esteCapitolCopii, getCapitol, hrefModul, numeClasa, numeClasaScurt, radacinaClasa, numeClasaInText } from "@/lib/curriculum";
 import { ETICHETE_ACCES, nivelAccesLectii } from "@/lib/acces";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { metadatePagina } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { cursClasa } from "@/lib/dateStructurate";
-import IconitaPas from "@/components/IconitaPas";
 
 type Params = { clasa: string };
 
@@ -60,7 +59,25 @@ export default async function CapitolPage({ params }: { params: Promise<Params> 
         <span>{numeClasa(capitol.clasa)}</span>
       </nav>
 
-      <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-brand">
+      <nav aria-label={esteCapitolCopii(capitol.clasa) ? "Alte vârste" : "Alte clase"} className="-mx-4 mt-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+        {capitole
+          .filter((c) => esteCapitolCopii(c.clasa) === esteCapitolCopii(capitol.clasa))
+          .map((c) => (
+          <Link
+            key={c.clasa}
+            href={`/curriculum/${c.clasa}`}
+            aria-current={c.clasa === capitol.clasa ? "page" : undefined}
+            className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition ${
+              c.clasa === capitol.clasa
+                ? "bg-brand text-white"
+                : "border border-border bg-white text-foreground/70 hover:text-brand"
+            }`}
+          >
+            {numeClasaScurt(c.clasa)}
+          </Link>
+        ))}
+      </nav>
+      <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-brand">
         Capitolul {capitol.numar}
       </p>
       <h1 className="mt-1 text-3xl font-extrabold text-foreground sm:text-4xl">
@@ -83,31 +100,13 @@ export default async function CapitolPage({ params }: { params: Promise<Params> 
 
       <IncepeClasa capitol={capitol} />
 
-      <nav aria-label={esteCapitolCopii(capitol.clasa) ? "Alte vârste" : "Alte clase"} className="mt-6 flex flex-wrap gap-2">
-        {capitole
-          .filter((c) => esteCapitolCopii(c.clasa) === esteCapitolCopii(capitol.clasa))
-          .map((c) => (
-          <Link
-            key={c.clasa}
-            href={`/curriculum/${c.clasa}`}
-            aria-current={c.clasa === capitol.clasa ? "page" : undefined}
-            className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-              c.clasa === capitol.clasa
-                ? "bg-brand text-white"
-                : "border border-border bg-white text-foreground/70 hover:text-brand"
-            }`}
-          >
-            {numeClasaScurt(c.clasa)}
-          </Link>
-        ))}
-      </nav>
 
-      <ol className="mt-8 space-y-3">
+      <ol className="mt-8 space-y-2.5">
         {capitol.module.map((m) => (
           <li key={m.cod}>
             <Link
               href={hrefModul(m)}
-              className="group flex items-start gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm transition hover:border-brand/40 hover:shadow-md"
+              className="group flex items-center gap-4 rounded-2xl border border-border bg-white p-4 transition hover:border-brand/40"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-light text-sm font-bold text-brand-dark">
                 {m.numar}
@@ -123,22 +122,10 @@ export default async function CapitolPage({ params }: { params: Promise<Params> 
                     {ETICHETE_ACCES[nivelAccesLectii(m)].text}
                   </span>
                 </span>
-                <span className="mt-1 flex flex-wrap gap-1.5">
-                  {m.sublectii.map((s) => (
-                    <span
-                      key={s.cod}
-                      className="rounded-full bg-surface px-2 py-0.5 text-[11px] text-muted"
-                      title={s.titlu}
-                    >
-                      <IconitaPas tip={s.tip} className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-[#306998]" />
-                      {s.titlu}
-                    </span>
-                  ))}
-                </span>
               </span>
 
               <span
-                className="self-center text-brand opacity-0 transition group-hover:opacity-100"
+                className="self-center text-foreground/35 transition group-hover:translate-x-0.5 group-hover:text-brand"
                 aria-hidden="true"
               >
                 →

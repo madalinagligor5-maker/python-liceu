@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { unitati, hrefModulCurs } from "@/lib/curs";
-import { ICOANE_SUBLECTIE } from "@/lib/curriculum";
 import { metadatePagina } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { cursPractic } from "@/lib/dateStructurate";

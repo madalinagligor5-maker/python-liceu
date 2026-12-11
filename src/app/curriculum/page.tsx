@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { capitole, numeClasa, numeClasaInText, structura } from "@/lib/curriculum";
-import ModuleListCollapsible from "@/components/ModuleListCollapsible";
+import { ArrowRight } from "lucide-react";
+import { capitole, numeClasa, structura } from "@/lib/curriculum";
+import { nivelAccesLectii } from "@/lib/acces";
 import { metadatePagina } from "@/lib/seo";
-import { TRASEE } from "@/lib/trasee";
 
 export const metadata = metadatePagina({
   titlu: "Curriculum de Informatică în Python, clasele VII–XII",
@@ -12,68 +12,65 @@ export const metadata = metadatePagina({
 });
 
 export default function CurriculumPage() {
-  // Pagina asta e legată explicit de Ordinul 4.370/2026 (profil
-  // Matematică-Informatică) — gimnaziul (VII/VIII) are propria programă
-  // (OMEN 3393/2017) și propriile pagini /curriculum/VII, /curriculum/VIII,
-  // dar nu aparține acestui rezumat de liceu.
-  const capitoleLiceu = capitole.filter(
-    (c) => !c.clasa.startsWith("P") && c.clasa !== "VII" && c.clasa !== "VIII"
-  );
-  const nrCapitole = capitoleLiceu.length;
-  const nrModule = capitoleLiceu.reduce((acc, c) => acc + c.module.length, 0);
-  const nrSublectii = nrModule * 6;
-  // Gimnaziul are propriul bloc, separat de rezumatul de liceu de mai sus.
-  const capitoleGimnaziu = capitole.filter((c) => c.clasa === "VII" || c.clasa === "VIII");
-  const traseuGimnaziu = TRASEE.find((t) => t.id === "gimnaziu");
+  // Gimnaziul (VII–VIII) și liceul (IX–XII) apar împreună: pagina servește
+  // un singur scop — să alegi clasa și să intri în module.
+  const clase = capitole.filter((c) => !c.clasa.startsWith("P"));
+  const descriereAcces = (c: (typeof clase)[number]) => {
+    const gratuite = c.module.filter((m) => nivelAccesLectii(m) === "gratuit").length;
+    if (gratuite === c.module.length) return "toate gratuite";
+    if (gratuite === 0) return "cu abonament";
+    return `${gratuite} gratuite`;
+  };
 
   return (
     <div className="min-h-screen text-[#172033]">
       <div className="page-shell max-w-6xl">
-        <div className="grid items-end gap-10 lg:grid-cols-[1fr_0.7fr]">
-          <div className="page-intro">
-        <span className="eyebrow mb-4">Liceu · clasele IX–XII</span>
-        <h1 className="text-4xl font-black leading-[1.03] text-[#172033] sm:text-6xl [font-family:var(--font-bricolage)]">
-          Curriculum complet de Informatică
-        </h1>
-        <p className="mt-5 max-w-2xl text-[#5F6673] font-medium leading-relaxed sm:text-lg">
-          Structura cursului pentru clasele IX-XII, organizată ca{" "}
-          <strong className="text-[#172033] font-bold">capitol → modul → sublecții</strong>. Fiecare modul urmează același șablon de 6 sublecții interactive.
-        </p>
-          </div>
-
-        <div className="border-l border-black/15 pl-6 text-xs sm:text-sm text-[#172033]">
-          <p className="font-extrabold text-[#306998] text-sm mb-2">
-            Reperele folosite pentru structură
+        <div className="max-w-2xl">
+          <span className="eyebrow mb-4">Curriculum · clasele VII–XII</span>
+          <h1 className="text-4xl font-black leading-[1.05] text-[#172033] sm:text-5xl [font-family:var(--font-bricolage)]">
+            Alege clasa ta
+          </h1>
+          <p className="mt-4 text-[#5F6673] leading-relaxed sm:text-lg">
+            Fiecare clasă are modulele ei, în ordinea programei. Fiecare modul are aceiași 6 pași, așa că știi mereu ce urmează.
           </p>
-          <p className="leading-relaxed text-[#5F6673]">
-            Temele urmează programele școlare de Informatică pentru liceu aprobate prin OMEC nr. 6930/19.12.2025 și Ordinul nr. 4.370/2026. Ordinea de la clasă poate diferi. Platforma nu este un material oficial al Ministerului Educației; pentru documentele oficiale, consultă{" "}
-            <a href="https://www.edu.ro" className="font-semibold underline underline-offset-2" rel="noopener">edu.ro</a>.
-          </p>
-        </div></div>
+        </div>
 
-        {/* Statistici rapide */}
-        <dl className="mt-14 grid grid-cols-3 border-y border-black/10">
-          {[
-            ["Capitole", nrCapitole],
-            ["Module", nrModule],
-            ["Sublecții", nrSublectii],
-          ].map(([eticheta, valoare]) => (
-            <div
-              key={String(eticheta)}
-              className="border-r border-black/10 px-3 py-6 text-left last:border-r-0 sm:px-6"
-            >
-              <dt className="text-[10px] font-extrabold uppercase tracking-widest text-[#5F6673]">{eticheta}</dt>
-              <dd className="mt-1 text-3xl font-black text-[#C6780B] sm:text-4xl [font-family:var(--font-bricolage)]">{valoare}</dd>
-            </div>
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {clase.map((c) => (
+            <li key={c.clasa}>
+              <Link
+                href={`/curriculum/${c.clasa}`}
+                className="group flex h-full flex-col rounded-2xl border border-black/10 bg-white p-5 transition hover:border-[#306998]/50"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="text-2xl font-black text-[#172033] [font-family:var(--font-bricolage)]">
+                    {numeClasa(c.clasa)}
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 text-[#172033]/35 transition group-hover:translate-x-0.5 group-hover:text-[#306998]" />
+                </span>
+                <span className="mt-1 text-sm font-semibold text-[#306998]">{c.titlu}</span>
+                <span className="mt-3 text-xs text-[#5F6673]">
+                  {c.module.length} module · {descriereAcces(c)}
+                </span>
+              </Link>
+            </li>
           ))}
-        </dl>
+        </ul>
 
-        {/* Șablonul lecțiilor */}
+        <p className="mt-5 text-sm text-[#5F6673]">
+          Nu știi de unde să începi? Dacă n-ai mai scris cod,{" "}
+          <Link href="/curriculum/VII" className="font-semibold text-[#306998] underline underline-offset-2">
+            începe cu clasa a VII-a
+          </Link>
+          {" "}— e gratuită și pornește de la zero.
+        </p>
+
+        {/* Cum arată un modul */}
         <section className="mt-20 grid gap-8 lg:grid-cols-[0.65fr_1.35fr]">
           <div>
             <span className="eyebrow">Cum înveți</span>
-            <h2 className="mt-4 text-3xl font-black leading-tight text-[#172033] [font-family:var(--font-bricolage)]">Cei 6 pași ai unei lecții</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#5F6673]">Aceeași structură clară în fiecare modul, ca să știi mereu unde ești și ce urmează.</p>
+            <h2 className="mt-4 text-3xl font-black leading-tight text-[#172033] [font-family:var(--font-bricolage)]">Cei 6 pași ai unui modul</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#5F6673]">Aceeași ordine în fiecare modul, ca să știi mereu unde ești și ce urmează.</p>
           </div>
           <ol className="border-t border-black/10">
             {structura.sablon_sublectii.map((s, i) => (
@@ -89,79 +86,10 @@ export default function CurriculumPage() {
           </ol>
         </section>
 
-        {/* Gimnaziu (VII–VIII): programă proprie, deci bloc separat de liceu */}
-        <section className="mt-24" aria-labelledby="gimnaziu-titlu">
-          <div className="mb-8 max-w-xl">
-            <span className="eyebrow">Gimnaziu · clasele VII–VIII</span>
-            <h2 id="gimnaziu-titlu" className="mt-4 text-3xl font-black [font-family:var(--font-bricolage)]">
-              Începi de la zero? Gimnaziul e gratuit
-            </h2>
-            {traseuGimnaziu && (
-              <p className="mt-3 text-sm leading-relaxed text-[#5F6673]">
-                {traseuGimnaziu.public} {traseuGimnaziu.gratuit}
-              </p>
-            )}
-          </div>
-          <div className="grid gap-5 sm:grid-cols-2">
-            {capitoleGimnaziu.map((c) => (
-              <article key={c.clasa} className="surface-card p-6">
-                <p className="text-xs font-black uppercase tracking-wider text-amber-600">{numeClasa(c.clasa)}</p>
-                <h3 className="mt-1 text-xl font-black text-[#1E2430]">{c.titlu}</h3>
-                <p className="mt-1 text-xs font-medium text-[#525B6C]">
-                  {c.module.length} module · {c.module.length * 6} sublecții · gratuit
-                </p>
-                <ul className="mt-3 space-y-1 text-sm">
-                  {c.module.map((m) => (
-                    <li key={m.slug}>
-                      <Link href={`/curriculum/${c.clasa}/${m.slug}`} className="text-[#306998] underline-offset-2 hover:underline">
-                        {m.titlu}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={`/curriculum/${c.clasa}`} className="primary-action mt-4 inline-flex text-xs">
-                  Vezi modulele pentru {numeClasaInText(c.clasa)} →
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Lista capitolelor IX - XII */}
-        <section className="mt-24 space-y-5">
-          <div className="mb-8 max-w-xl">
-            <span className="eyebrow">Clasele IX–XII</span>
-            <h2 className="mt-4 text-3xl font-black [font-family:var(--font-bricolage)]">Alege clasa și continuă de unde ai rămas</h2>
-          </div>
-          {capitoleLiceu.map((c) => (
-            <article
-              key={c.clasa}
-              className="surface-card p-6 sm:p-8"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="text-xs font-black uppercase tracking-wider text-amber-600">
-                    Capitolul {c.numar} · {numeClasa(c.clasa)}
-                  </p>
-                  <h3 className="mt-1 text-xl font-black text-[#1E2430]">{c.titlu}</h3>
-                  <p className="mt-1 text-xs text-[#525B6C] font-medium">
-                    {c.module.length} module · {c.module.length * 6} sublecții
-                  </p>
-                </div>
-                <Link
-                  href={`/curriculum/${c.clasa}`}
-                    className="primary-action text-xs"
-                >
-                  Vezi modulele →
-                </Link>
-              </div>
-
-              <div className="mt-4 text-[#525B6C]">
-                <ModuleListCollapsible module={c.module} clasa={c.clasa} />
-              </div>
-            </article>
-          ))}
-        </section>
+        <p className="mt-16 max-w-3xl border-t border-black/10 pt-6 text-xs leading-relaxed text-[#5F6673]">
+          Temele de liceu urmează programele școlare de Informatică aprobate prin OMEC nr. 6930/19.12.2025 și Ordinul nr. 4.370/2026; gimnaziul urmează programa proprie (OMEN 3393/2017). Ordinea de la clasă poate diferi. Platforma nu este un material oficial al Ministerului Educației; pentru documentele oficiale, consultă{" "}
+          <a href="https://www.edu.ro" className="font-semibold underline underline-offset-2" rel="noopener">edu.ro</a>.
+        </p>
       </div>
     </div>
   );

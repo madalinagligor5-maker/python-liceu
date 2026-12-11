@@ -7,7 +7,6 @@ import {
   hrefModulCurs,
   toateModuleleCurs,
 } from "@/lib/curs";
-import { ICOANE_SUBLECTIE } from "@/lib/curriculum";
 import {
   getSublectieContinutCurs,
   sublectieCursAnterioara,

@@ -5,7 +5,7 @@ import {
   getCapitol,
   getModul,
   hrefModul,
-  ICOANE_SUBLECTIE,
+  
   modulUrmator,
   numeClasa,
   radacinaClasa,

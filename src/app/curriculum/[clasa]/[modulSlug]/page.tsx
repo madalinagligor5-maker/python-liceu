@@ -8,7 +8,7 @@ import {
   getCapitol,
   getModul,
   hrefModul,
-  ICOANE_SUBLECTIE,
+  
   modulAnterior,
   modulUrmator,
   numeClasa,

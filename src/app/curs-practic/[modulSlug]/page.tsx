@@ -10,7 +10,6 @@ import {
   modulCursAnterior,
   modulCursUrmator,
 } from "@/lib/curs";
-import { ICOANE_SUBLECTIE } from "@/lib/curriculum";
 import { getUtilizatorCurent } from "@/lib/subscription";
 import { areAccesPlatit } from "@/lib/accesPlatit";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
