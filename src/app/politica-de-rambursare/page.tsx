@@ -45,7 +45,7 @@ export default function PoliticaRambursarePage() {
           <strong>Articolul 16, litera m):</strong> Sunt exceptate de la dreptul de retragere contractele de furnizare de conținut digital care nu este livrat pe un suport material, dacă prestarea a început cu acordul prealabil expres al consumatorului și după ce acesta a confirmat că a luat cunoștință de faptul că își va pierde dreptul de retragere.
         </div>
         <p className="text-sm leading-relaxed text-slate-700 font-medium text-amber-900 bg-amber-50/40 p-3 rounded-xl border border-amber-200">
-          👉 <strong>Tranziție și Clauză Comercială:</strong> Cu toate acestea, independent de excepția legală de mai sus, Academia Python oferă voluntar o <strong>garanție comercială necondiționată de rambursare în 14 zile</strong>, descrisă detaliat mai jos.
+          <strong>Tranziție și Clauză Comercială:</strong> Cu toate acestea, independent de excepția legală de mai sus, Academia Python oferă voluntar o <strong>garanție comercială necondiționată de rambursare în 14 zile</strong>, descrisă detaliat mai jos.
         </p>
 
         <h2 className="text-xl font-bold text-slate-900 mt-8 mb-4">

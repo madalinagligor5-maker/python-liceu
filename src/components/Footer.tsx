@@ -106,7 +106,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md border border-white/15 px-3 py-1.5 text-[10px] font-bold text-white/65 hover:border-white/35 hover:text-white transition"
               >
-                🇪🇺 ANPC - SOL
+                ANPC - SOL
               </a>
             </div>
             <div className="flex items-center gap-1.5 text-[10px] text-white/65 font-semibold">

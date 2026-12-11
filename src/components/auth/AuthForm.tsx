@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { creeazaClientBrowser } from "@/lib/supabase/client";
 import { dateAcordMarketing } from "@/lib/marketing";
 
@@ -104,7 +103,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
           setCerereProfesorTrimisa(true);
         } else {
           setMesajSucces(
-            "Cont creat! Ți-am trimis un email de confirmare — deschide linkul din el, apoi intră în cont. Verifică și folderul Spam / Promoții."
+            "Contul e creat. Ți-am trimis un email de confirmare — deschide linkul din el, apoi intră în cont. Verifică și folderul Spam / Promoții."
           );
           setPoateRetrimite(true);
         }
@@ -211,11 +210,18 @@ export default function AuthForm({ mod }: { mod: Mod }) {
 
   return (
     <div className="page-shell max-w-5xl">
-      <div className="grid overflow-hidden rounded-[1.75rem] border border-black/10 bg-white/85 shadow-[0_24px_70px_rgba(42,37,29,0.09)] lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="relative hidden min-h-[42rem] bg-[#172033] lg:block">
-          <Image src="/images/people/elev-python-acasa.png" alt="Elev care învață Python într-un spațiu luminos" fill sizes="45vw" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#172033]/85 via-[#172033]/10 to-transparent" />
-          <p className="absolute bottom-0 max-w-md p-9 text-2xl font-bold leading-snug text-white [font-family:var(--font-bricolage)]">Un loc calm în care poți încerca, greși și înțelege.</p>
+      <div className="grid overflow-hidden rounded-2xl border border-black/10 bg-white lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="hidden flex-col justify-between bg-[#172033] p-10 text-white lg:flex">
+          <p className="text-2xl font-bold leading-snug [font-family:var(--font-bricolage)]">
+            Contul ține minte unde ai rămas.
+          </p>
+          <ul className="space-y-4 text-sm text-white/80">
+            <li><span className="font-semibold text-white">Progresul</span> se păstrează pe orice dispozitiv.</li>
+            <li><span className="font-semibold text-white">Lecțiile gratuite</span> rămân gratuite, fără card.</li>
+            <li><span className="font-semibold text-white">Panoul tău</span> arată de unde continui și ce ai terminat.</li>
+          </ul>
+          <pre className="rounded-xl bg-white/[0.06] p-4 font-mono text-xs leading-relaxed text-white/85"><code>{`nume = "elev"
+print("Bun venit,", nume)`}</code></pre>
         </div>
         <div className="p-6 sm:p-10 lg:p-12">
           {/* Comutator clar între cele două acțiuni */}
@@ -237,7 +243,7 @@ export default function AuthForm({ mod }: { mod: Mod }) {
           </nav>
 
           <h1 className="mt-6 text-3xl font-black text-foreground [font-family:var(--font-bricolage)]">
-            {eInregistrare ? "Creează cont gratuit" : "Bine ai revenit!"}
+            {eInregistrare ? "Creează cont gratuit" : "Intră în cont"}
           </h1>
           {eInregistrare ? (
             <ul className="mt-3 space-y-1.5 text-sm text-foreground/75">

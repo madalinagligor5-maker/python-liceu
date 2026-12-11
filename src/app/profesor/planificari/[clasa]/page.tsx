@@ -55,13 +55,13 @@ export default async function PlanificareClasaPage({
             href={hrefWord}
             className="rounded-full border border-brand-border bg-white px-4 py-2 text-xs font-bold text-brand transition hover:bg-brand-light/40"
           >
-            📝 Descarcă Word
+            Descarcă Word
           </a>
           <a
             href={hrefPdf}
             className="rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-2 px-6 text-xs transition shadow-sm"
           >
-            📄 Descarcă PDF
+            Descarcă PDF
           </a>
         </div>
       </div>
@@ -107,7 +107,7 @@ export default async function PlanificareClasaPage({
       </form>
 
       <div className="mb-6 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800">
-        🚧 Pagină în lucru — planificarea se completează și se actualizează constant.
+        Pagină în lucru — planificarea se completează și se actualizează constant.
       </div>
 
       <p className="mb-6 text-xs text-foreground/65">

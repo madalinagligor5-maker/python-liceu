@@ -14,8 +14,8 @@ type LinkNav = { href: string; label: string; sub: string };
 
 /** Traseele, grupate sub „Cursuri", plus pregătirea pentru titularizare. */
 const linkuriCursuri: LinkNav[] = [
-  ...TRASEE.map((t) => ({ href: t.ansamblu.href, label: `${t.icon} ${t.nume}`, sub: t.subtitlu })),
-  { href: "/titularizare-informatica", label: "🧑‍🏫 Titularizare", sub: "Programa pe teme, pentru profesori" },
+  ...TRASEE.map((t) => ({ href: t.ansamblu.href, label: t.nume, sub: t.subtitlu })),
+  { href: "/titularizare-informatica", label: "Titularizare", sub: "Programa pe teme, pentru profesori" },
 ];
 
 /** Materialele de lucru, grupate sub „Resurse". */
@@ -34,10 +34,10 @@ const linkuriKids: LinkNav[] = [
 ];
 
 const linkuriProfesor: LinkNav[] = [
-  { href: "/profesor/planificari", label: "🗓️ Planificări", sub: "Calendar per clasă" },
-  { href: "/profesor/materiale", label: "📚 Materiale", sub: "Resurse suplimentare" },
-  { href: "/profesor/fise", label: "📄 Fișe de lucru", sub: "Printabile, cu/fără barem" },
-  { href: "/profesor/teste/generator", label: "📝 Generator de teste", sub: "Din bancă de quiz-uri" },
+  { href: "/profesor/planificari", label: "Planificări", sub: "Calendar per clasă" },
+  { href: "/profesor/materiale", label: "Materiale", sub: "Resurse suplimentare" },
+  { href: "/profesor/fise", label: "Fișe de lucru", sub: "Printabile, cu/fără barem" },
+  { href: "/profesor/teste/generator", label: "Generator de teste", sub: "Din bancă de quiz-uri" },
 ];
 
 function Dropdown({
@@ -269,7 +269,7 @@ export default function HeaderNav({
                   onClick={inchideMobil}
                   className="rounded-xl bg-[#172033] hover:bg-[#2A3852] text-white font-black p-4 text-sm text-center shadow-md active:scale-95 transition"
                 >
-                  👤 Contul meu
+                  Contul meu
                 </Link>
               ) : (
                 <div className="rounded-2xl border border-[#EBE7DF] bg-white p-3 shadow-xs">

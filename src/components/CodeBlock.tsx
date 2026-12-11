@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { explicaLinieCod } from "@/app/actions/ai-evaluation";
 import { explicaEroarea, ruleazaPython } from "@/lib/pythonRunner";
+import { Play } from "lucide-react";
 
 export default function CodeBlock({
   code,
@@ -89,9 +90,9 @@ export default function CodeBlock({
               type="button"
               onClick={ruleazaExemplul}
               disabled={inRulare}
-              className="ml-auto rounded-md bg-amber-400 px-2.5 py-1 text-xs font-black text-slate-950 hover:bg-amber-300 disabled:opacity-60 font-sans"
+              className="ml-auto inline-flex items-center gap-1.5 rounded-md bg-amber-400 px-2.5 py-1 text-xs font-black text-slate-950 hover:bg-amber-300 disabled:opacity-60 font-sans"
             >
-              {pachete ? "Se descarcă bibliotecile…" : inRulare ? "Se rulează…" : "▶ Rulează exemplul"}
+              {pachete ? "Se descarcă bibliotecile…" : inRulare ? "Se rulează…" : <><Play aria-hidden="true" className="h-3 w-3 fill-current" />Rulează exemplul</>}
             </button>
           )}
         </div>

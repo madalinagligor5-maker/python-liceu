@@ -18,11 +18,10 @@ export default function DesprePage() {
             Programarea se învață cu explicații bune și cu răbdare.
           </h1>
         </div>
-        <div className="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-[#172033] sm:min-h-[29rem]">
-          <Image src="/images/people/profesoara-informatica.png" alt="Profesoară care explică o lecție de informatică" fill sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-center" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#172033]/65 via-transparent to-transparent" />
-          <p className="absolute bottom-0 max-w-md p-6 text-sm font-semibold leading-relaxed text-white sm:p-8 sm:text-base">O platformă construită pentru momentul în care elevul spune: „Acum am înțeles.”</p>
-        </div>
+        <figure className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <Image src="/images/platforma/lectie-rulare.png" alt="Un exemplu de cod rulat direct în lecție, cu rezultatul afișat dedesubt" width={1308} height={588} sizes="(min-width: 1024px) 55vw, 100vw" className="h-auto w-full" />
+          <figcaption className="border-t border-black/10 px-4 py-3 text-sm text-[#5F6673]">Construită pentru momentul în care elevul spune: „Acum am înțeles.”</figcaption>
+        </figure>
       </div>
 
       <div className="mx-auto mt-16 max-w-3xl space-y-7 text-[16px] leading-[1.8] text-foreground/72">

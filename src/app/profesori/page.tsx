@@ -23,30 +23,27 @@ export default function ProfesoriPage() {
         fișele de care ai nevoie pentru ora ta, descarci PDF-ul și pleci — nu ai nevoie de niciun
         cont de elev și nu-ți legi elevii de platformă.
       </p></div>
-        <div className="relative min-h-[24rem] overflow-hidden rounded-[1.75rem] bg-[#172033] sm:min-h-[31rem]">
-          <Image src="/images/people/profesoara-informatica.png" alt="Profesoară de informatică pregătind o lecție" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
-        </div>
+        <figure className="overflow-hidden rounded-2xl border border-black/10 bg-white">
+          <Image src="/images/platforma/lectie-explicatie.png" alt="O lecție de pe platformă: explicație, exemplu de cod care rulează în pagină și o casetă de atenție" width={1440} height={1038} sizes="(min-width: 1024px) 50vw, 100vw" className="h-auto w-full" />
+          <figcaption className="border-t border-black/10 px-4 py-3 text-xs text-[#5F6673]">Așa arată o lecție pe care o poți folosi la clasă.</figcaption>
+        </figure>
       </div>
 
       <div className="mt-20 grid border-t border-black/10 sm:grid-cols-2">
         {[
           {
-            icon: "🗓️",
             titlu: "Planificări calendaristice",
             text: "Planificare completă per clasă (IX–XII), în formatul oficial de programă școlară, descărcabilă ca PDF.",
           },
           {
-            icon: "📚",
             titlu: "Materiale",
             text: "Resurse suplimentare — exemple gata generate, ghiduri de folosire la clasă. Lista crește constant.",
           },
           {
-            icon: "📄",
             titlu: "Fișe de lucru printabile",
             text: "Exercițiile deja existente pe platformă, ca PDF curat pentru hârtie, cu sau fără barem — două descărcări separate.",
           },
           {
-            icon: "📝",
             titlu: "Bancă de teste",
             text: "Generează un test din quiz-urile existente, cu barem separat ca PDF, fără riscul unei inconsecvențe între ele.",
           },

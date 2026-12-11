@@ -80,8 +80,8 @@ export default function PredicțieWidget({
         if (res.ok) {
           setXpMesaj(
             res.insigneNoi?.includes("predictie-reusita")
-              ? "Ai câștigat XP și ai deblocat insigna Predicție!"
-              : "Ai câștigat XP pentru predicția corectă!"
+              ? "+XP și insigna Predicție corectă."
+              : "+XP pentru predicția corectă."
           );
         }
       } catch {
@@ -164,7 +164,7 @@ export default function PredicțieWidget({
               : "bg-red-50 text-red-700"
           }`}
         >
-          {corect ? "✓ Corect! " : "✗ Nu chiar. "}
+          {corect ? "✓ Corect. " : "✗ Nu chiar. "}
           Codul afișează de fapt:{" "}
           <code className="font-mono">{outputReal || "—"}</code>
           {xpMesaj && <div className="mt-1 font-semibold">{xpMesaj}</div>}

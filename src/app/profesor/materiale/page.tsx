@@ -32,7 +32,7 @@ export default async function MaterialeProfesorPage() {
                   href={m.href}
                   className="mt-3 inline-block rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-4 py-2 text-xs transition shadow-sm"
                 >
-                  📄 Descarcă
+                  Descarcă
                 </a>
               ) : (
                 <Link

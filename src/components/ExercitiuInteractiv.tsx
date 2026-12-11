@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ExercitiuInteractiv as ExercitiuInteractivType } from "@/lib/content";
 import PythonEditor from "./PythonEditor";
 import CodeBlock from "./CodeBlock";
+import { Laptop } from "lucide-react";
 
 export default function ExercitiuInteractiv({
   exercitiu,
@@ -16,8 +17,8 @@ export default function ExercitiuInteractiv({
   return (
     <div className="rounded-2xl border border-black/10 bg-white p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-2xl" aria-hidden="true">💻</span>
-        <h3 className="font-bold text-lg text-foreground">Exercițiu Practic</h3>
+        <Laptop aria-hidden="true" className="h-5 w-5 text-[#306998]" />
+        <h3 className="font-bold text-lg text-foreground">Exercițiu practic</h3>
       </div>
       <p className="mb-4 text-sm leading-relaxed text-foreground/80 bg-brand-light/35 p-3.5 rounded-xl border border-black/5">
         {exercitiu.enunt}

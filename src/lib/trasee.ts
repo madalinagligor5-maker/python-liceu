@@ -1,3 +1,4 @@
+import { GraduationCap, Laptop, Puzzle, Sprout, type LucideIcon } from "lucide-react";
 /**
  * Cele patru trasee de învățare existente, prezentate identic pe pagina
  * principală, pe /start și în navigație. Fiecare traseu are o „primă
@@ -10,7 +11,7 @@
 export type Traseu = {
   id: "kids" | "gimnaziu" | "liceu" | "curs-practic";
   nume: string;
-  icon: string;
+  icon: LucideIcon;
   /** O linie scurtă, pentru meniuri. */
   subtitlu: string;
   public: string;
@@ -30,7 +31,7 @@ export const TRASEE: Traseu[] = [
     id: "kids",
     subtitlu: "Clasele I–IV · jocuri cu blocuri, gratuit",
     nume: "Kids",
-    icon: "🎮",
+    icon: Puzzle,
     public: "Copii din clasele I–IV (aprox. 6–10 ani), împreună cu un părinte sau profesor.",
     necesar: "Nimic. Jocurile folosesc blocuri trase cu mouse-ul, fără tastare de cod.",
     rezultat: "Înțelege ideile de bază ale programării: pași în ordine, repetare, decizii.",
@@ -46,7 +47,7 @@ export const TRASEE: Traseu[] = [
     id: "gimnaziu",
     subtitlu: "Clasele VII–VIII · de la zero, gratuit",
     nume: "Gimnaziu",
-    icon: "🌱",
+    icon: Sprout,
     public: "Elevi din clasele a VII-a și a VIII-a sau oricine începe de la zero.",
     necesar: "Nimic. E util dacă ai folosit Scratch, dar nu e obligatoriu.",
     rezultat: "Scrie primele programe cu variabile, decizii, repetări și șiruri de valori.",
@@ -61,7 +62,7 @@ export const TRASEE: Traseu[] = [
     id: "liceu",
     subtitlu: "Clasele IX–XII · pe programa de Informatică",
     nume: "Liceu",
-    icon: "🎓",
+    icon: GraduationCap,
     public: "Elevi din clasele IX–XII care studiază Informatica în Python.",
     necesar:
       "Pentru clasa a IX-a: nimic obligatoriu; dacă nu ai scris cod până acum, recomandăm întâi primul modul de gimnaziu.",
@@ -78,7 +79,7 @@ export const TRASEE: Traseu[] = [
     id: "curs-practic",
     subtitlu: "Pentru oricine · Python aplicat, modulul 1 gratuit",
     nume: "Curs practic",
-    icon: "🚀",
+    icon: Laptop,
     public: "Adolescenți și adulți care vor Python practic, fără legătură cu programa școlară.",
     necesar: "Nimic. Cursul pornește de la zero.",
     rezultat: "Scrie programe utile: calcule, automatizări simple, primii pași în analiza de date.",

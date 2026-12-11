@@ -9,7 +9,7 @@ import {
   type EroarePython,
 } from "@/lib/pythonRunner";
 import { comparaOutput } from "@/lib/verificareOutput";
-import { SquareTerminal } from "lucide-react";
+import { Play, SquareTerminal } from "lucide-react";
 
 type Props = {
   /** Codul inițial (poate conține găuri ___ care devin input-uri). */
@@ -203,7 +203,7 @@ export default function PythonEditor({
           type="button"
           onClick={ruleazaCod}
           disabled={ruleaza}
-          className="rounded-lg bg-amber-400 hover:bg-amber-500 px-4 py-2 text-sm font-black text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-60 shadow-xs cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-lg bg-amber-400 hover:bg-amber-500 px-4 py-2 text-sm font-black text-slate-950 transition disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           {pachete
             ? "Se descarcă bibliotecile…"
@@ -211,7 +211,7 @@ export default function PythonEditor({
             ? "Se încarcă Python…"
             : stare === "rulare"
               ? "Se rulează…"
-              : "▶ Rulează codul"}
+              : <><Play aria-hidden="true" className="h-3.5 w-3.5 fill-current" />Rulează codul</>}
         </button>
         {ruleaza && (
           <button
@@ -224,7 +224,7 @@ export default function PythonEditor({
         )}
         <div aria-live="polite" className="text-sm font-semibold">
           {verdict === "ok" && (
-            <span className="text-success">✓ Corect! Rezultatul obținut este cel așteptat.</span>
+            <span className="text-success">✓ Corect: rezultatul e cel așteptat.</span>
           )}
           {verdict === "gresit" && (
             <span className="text-red-700">✗ Rezultatul obținut diferă de cel așteptat.</span>

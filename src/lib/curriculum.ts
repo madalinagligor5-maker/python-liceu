@@ -58,15 +58,6 @@ export const capitole: Capitol[] = structura.capitole.map((c) => ({
  *  (gimnaziu -> liceu). Sursă unică pentru orice selector/listă de clase. */
 export const TOATE_CLASELE = ["VII", "VIII", "IX", "X", "XI", "XII"] as const;
 
-/** Iconițe per tip de sublecție, folosite consecvent în UI. */
-export const ICOANE_SUBLECTIE: Record<TipSublectie, string> = {
-  recapitulare: "🔄",
-  concept: "💡",
-  prezice: "🔮",
-  ghidat: "🤝",
-  independent: "🎯",
-  verificare: "✅",
-};
 
 /**
  * Denumirea publică a unei „clase" din structura curriculumului.

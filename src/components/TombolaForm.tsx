@@ -19,7 +19,7 @@ export default function TombolaForm() {
       if (r.ok) {
         setMesaj({
           ok: true,
-          text: "Mulțumim! Review-ul tău a intrat la tombolă. Ți-am trimis (dacă ai lăsat email) confirmarea.",
+          text: "Mulțumim. Recenzia ta a intrat la tombolă. Ți-am trimis (dacă ai lăsat email) confirmarea.",
         });
         setStele(0);
         setText("");

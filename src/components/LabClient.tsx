@@ -12,7 +12,7 @@ export default function LabClient() {
     const saved = localStorage.getItem("lab_sandbox_code");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setInitialCode(
-      saved || `# Scrie codul tău Python mai jos\n\nfor i in range(5):\n    print("Nivel", i + 1, "la Academia Python! 🐍")\n`
+      saved || `# Scrie codul tău Python mai jos\n\nfor i in range(5):\n    print("Nivel", i + 1, "la Academia Python")\n`
     );
   }, []);
 

@@ -74,7 +74,7 @@ export default async function ResursaPdfPreviewPage({
             href={downloadUrl}
             className="inline-flex items-center gap-1.5 rounded-xl bg-success px-3 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-success-dark"
           >
-            📥 Descarcă
+            Descarcă
           </a>
         </div>
       </div>

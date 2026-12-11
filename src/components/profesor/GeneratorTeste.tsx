@@ -93,7 +93,7 @@ export default function GeneratorTeste({ capitoleLiceu }: { capitoleLiceu: Capit
               onClick={() => descarca(false)}
               className="rounded-full border border-brand-border bg-white px-4 py-2 text-xs font-bold text-brand transition hover:bg-brand-light/40 disabled:opacity-50"
             >
-              {sePdf === "test" ? "Se generează..." : "📄 PDF Test"}
+              {sePdf === "test" ? "Se generează..." : "PDF test"}
             </button>
             <button
               type="button"
@@ -101,7 +101,7 @@ export default function GeneratorTeste({ capitoleLiceu }: { capitoleLiceu: Capit
               onClick={() => descarca(true)}
               className="rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-4 py-2 text-xs transition shadow-sm disabled:opacity-50"
             >
-              {sePdf === "barem" ? "Se generează..." : "📄 PDF Barem"}
+              {sePdf === "barem" ? "Se generează..." : "PDF barem"}
             </button>
           </div>
         </div>

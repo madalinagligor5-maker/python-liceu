@@ -22,7 +22,7 @@ export default function CursPracticPage() {
     <div className="bg-[#FAF7F0] text-[#1E2430] min-h-screen">
       <JsonLd date={cursPractic(unitati.flatMap((u) => u.module), DESCRIERE)} />
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 bg-hero-glow rounded-3xl">
-        <span className="inline-flex rounded-full bg-violet-50 border border-violet-200 px-3.5 py-1 text-xs font-bold text-violet-900 uppercase tracking-widest mb-3">
+        <span className="inline-flex rounded-full bg-[#EEF4FA] px-3.5 py-1 text-xs font-bold text-[#306998] uppercase tracking-widest mb-3">
           Curs de sine stătător — pentru orice vârstă
         </span>
         <h1 className="text-3xl font-black text-[#1E2430] sm:text-4xl [font-family:var(--font-bricolage)]">

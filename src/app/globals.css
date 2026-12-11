@@ -11,10 +11,10 @@
      #F59E0B avea contrast ~2,1:1 pe alb (sub minimul WCAG de 4,5:1).
      Accentul galben rămâne pe butoanele principale (amber-400 + text închis)
      și pe fundaluri (--brand-light, --brand-border). */
-  --brand: #B45309;        /* Chihlimbar închis — contrast 5:1 pe alb */
-  --brand-dark: #92400E;   /* Hover */
-  --brand-light: #FEF3C7;  /* Galben crem deschis */
-  --brand-border: #FDE68A;
+  --brand: #306998;        /* Albastru Python — contrast 5,9:1 pe alb */
+  --brand-dark: #1F4E79;   /* Hover */
+  --brand-light: #EEF4FA;  /* Albastru foarte deschis */
+  --brand-border: #C9DCEC;
   --accent: #306998;        /* Albastru Python */
   --accent-light: #EEF4FA;
   --success: #047857;      /* Verde închis — contrast 5,5:1 pe alb (era #10B981, 2,5:1) */
@@ -255,24 +255,26 @@ main { isolation: isolate; }
 
 /* Profunzime de Culoare & Radial Glow-uri Didactice */
 .bg-hero-glow {
-  background-image: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.12) 0%, rgba(253, 251, 247, 0) 70%);
+  background-image: none;
 }
 
 .bg-hero-glow-blue {
-  background-image: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.12) 0%, rgba(253, 251, 247, 0) 70%);
+  background-image: none;
 }
 
 /* Scală de umbre "de profunzime", separată de utilitarele shadow-* Tailwind
    (acelea rămân neschimbate pe cardurile de conținut din grile). */
 :root {
-  --shadow-depth-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
-  --shadow-depth-md: 0 8px 24px rgba(15, 23, 42, 0.10);
-  --shadow-depth-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
-  --shadow-depth-xl: 0 28px 64px rgba(15, 23, 42, 0.22);
+  /* Umbre discrete: designul se sprijină pe chenare, nu pe umbre mari. */
+  --shadow-depth-sm: 0 1px 2px rgba(23, 32, 51, 0.05);
+  --shadow-depth-md: 0 1px 3px rgba(23, 32, 51, 0.06);
+  --shadow-depth-lg: 0 2px 8px rgba(23, 32, 51, 0.07);
+  --shadow-depth-xl: 0 4px 16px rgba(23, 32, 51, 0.08);
   /* Umbre "colorate", derivate din paletă (nu culori noi) — pentru accente
      de hover/focus premium pe carduri, fără să adaugi vreun hex nou. */
-  --shadow-glow-brand: 0 12px 32px rgba(245, 158, 11, 0.22);
-  --shadow-glow-accent: 0 12px 32px rgba(37, 99, 235, 0.20);
+  /* Fără „glow” colorat: la hover se schimbă doar chenarul. */
+  --shadow-glow-brand: 0 0 0 1px rgba(48, 105, 152, 0.25);
+  --shadow-glow-accent: 0 0 0 1px rgba(48, 105, 152, 0.25);
 }
 
 .shadow-depth-sm {

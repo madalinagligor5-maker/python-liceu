@@ -116,13 +116,13 @@ export default function FisaExercitii({
             href={`/api/profesor-pdf/fisa/${clasa}/${modulSlug}?barem=false`}
             className="rounded-full border border-brand-border bg-white px-4 py-2 text-xs font-bold text-brand transition hover:bg-brand-light/40"
           >
-            📄 PDF fără barem
+            PDF fără barem
           </a>
           <a
             href={`/api/profesor-pdf/fisa/${clasa}/${modulSlug}?barem=true`}
             className="rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-4 py-2 text-xs transition shadow-sm"
           >
-            📄 PDF cu barem
+            PDF cu barem
           </a>
         </div>
       </div>

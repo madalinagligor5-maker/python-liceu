@@ -12,11 +12,11 @@ export default function CarduriTrasee({ nivelTitlu = "h2" }: { nivelTitlu?: "h2"
       {TRASEE.map((t) => (
         <li
           key={t.id}
-          className="flex flex-col rounded-3xl border border-[#EBE7DF] bg-white p-5 shadow-depth-sm sm:p-6"
+          className="flex flex-col rounded-2xl border border-black/10 bg-white p-5 sm:p-6"
         >
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-50 text-2xl border border-amber-200" aria-hidden="true">
-              {t.icon}
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FA] text-[#306998]" aria-hidden="true">
+              <t.icon className="h-5 w-5" />
             </span>
             <div>
               <Titlu className="text-xl font-black text-[#1E2430]">{t.nume}</Titlu>

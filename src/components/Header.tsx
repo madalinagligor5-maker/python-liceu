@@ -4,6 +4,7 @@ import { getUtilizatorCurent } from "@/lib/subscription";
 import { getProgresUtilizator, nivelDinXp } from "@/lib/progres";
 import HeaderNav from "@/components/HeaderNav";
 import HeaderShell from "@/components/HeaderShell";
+import { Flame, UserRound } from "lucide-react";
 
 function extrageAliasNume(email: string): string {
   const localPart = email.split("@")[0];
@@ -43,15 +44,15 @@ export default async function Header() {
             <div className="hidden lg:flex items-center gap-2">
               {progres.streakZile > 0 && (
                 <span
-                  className="flex items-center gap-1 rounded-xl bg-orange-50 border border-orange-200 px-2.5 py-1 text-xs font-black text-orange-600"
+                  className="flex items-center gap-1 rounded-full border border-black/10 px-2.5 py-1 text-xs font-bold text-[#172033]"
                   title={`Serie de ${progres.streakZile} zile`}
                 >
-                  <span>🔥</span>
+                  <Flame aria-hidden="true" className="h-3.5 w-3.5 text-[#306998]" />
                   <span>{progres.streakZile}</span>
                 </span>
               )}
               <span
-                className="rounded-xl bg-amber-50 border border-amber-200 px-2.5 py-1 text-xs font-black text-amber-800"
+                className="rounded-full border border-black/10 px-2.5 py-1 text-xs font-bold text-[#172033]"
                 title={`${progres.xpTotal} XP · Nivel ${nivelDinXp(progres.xpTotal)}`}
               >
                 {progres.xpTotal} XP
@@ -65,7 +66,7 @@ export default async function Header() {
               title={user.email}
               className="flex items-center gap-1.5 rounded-lg bg-[#172033] hover:bg-[#2A3852] text-white font-black px-3 py-2.5 text-xs shadow-sm transition active:scale-95 whitespace-nowrap sm:px-4"
             >
-              <span aria-hidden="true">👤</span>
+              <UserRound aria-hidden="true" className="h-4 w-4" />
               <span className="hidden sm:inline max-w-[9rem] truncate">
                 {esteProfesor ? "Zona profesor" : extrageAliasNume(user.email)}
               </span>

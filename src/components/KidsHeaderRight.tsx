@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getProfilElev, totalStele } from "@/lib/junior/progres";
+import { Star } from "lucide-react";
 
 export default function KidsHeaderRight() {
   const [nume, setNume] = useState<string | null>(null);
@@ -23,10 +24,10 @@ export default function KidsHeaderRight() {
     <div className="flex items-center gap-2">
       {/* Contor Stele Kids */}
       <span
-        className="flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 text-xs font-black text-amber-950 shadow-sm"
+        className="flex items-center gap-1 rounded-full border border-black/10 px-3 py-1 text-xs font-bold text-[#172033]"
         title={`${stele} stele adunate`}
       >
-        <span>⭐</span>
+        <Star aria-hidden="true" className="h-3.5 w-3.5 fill-[#FFD43B] text-[#C6780B]" />
         <span>{stele}</span>
       </span>
 
@@ -34,17 +35,16 @@ export default function KidsHeaderRight() {
       {nume ? (
         <Link
           href="/kids/junior/harta"
-          className="flex items-center gap-1.5 rounded-full bg-indigo-50 border border-indigo-200 px-3 py-1 text-xs font-black text-indigo-900 hover:bg-indigo-100 transition shadow-sm"
+          className="flex items-center gap-1.5 rounded-full border border-black/10 px-3 py-1 text-xs font-bold text-[#172033] transition hover:border-[#306998]/50"
         >
-          <span className="animate-bounce">🤖</span>
           <span>{nume}</span>
         </Link>
       ) : (
         <Link
           href="/kids/junior"
-          className="rounded-full bg-indigo-600 hover:bg-indigo-700 px-3.5 py-1.5 text-xs font-black text-white transition shadow-sm"
+          className="rounded-full bg-[#172033] px-3.5 py-1.5 text-xs font-bold text-white transition hover:bg-[#2A3852]"
         >
-          Intră în joc 🚀
+          Intră în joc
         </Link>
       )}
     </div>

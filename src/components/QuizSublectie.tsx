@@ -203,7 +203,7 @@ export default function QuizSublectie({
             aria-live="polite"
           >
             <p className="flex flex-wrap items-center gap-1 text-sm font-semibold text-foreground">
-              Felicitări! +{rezultat.xpCastigat} XP · total {rezultat.xpTotal} XP · nivel {rezultat.nivel}
+              +{rezultat.xpCastigat} XP · total {rezultat.xpTotal} XP · nivel {rezultat.nivel}
               {rezultat.streakZile > 0 && (
                 <span className="inline-flex items-center gap-1">
                   · <IconStreak className="h-4 w-4 text-amber-500" /> {rezultat.streakZile} zile
@@ -216,12 +216,12 @@ export default function QuizSublectie({
             <CelebrareModul
               key={`streak-${rezultat.streakZile}`}
               xp={rezultat.xpCastigat}
-              titlu={`${rezultat.streakZile} zile la rând! Ești pe val.`}
+              titlu={`${rezultat.streakZile} zile la rând`}
               icon={IconStreak}
-              eticheta="Streak activ!"
+              eticheta="zile la rând"
             />
           ) : (
-            <CelebrareModul key="modul" xp={rezultat.xpCastigat} titlu="Sublecție finalizată cu succes!" />
+            <CelebrareModul key="modul" xp={rezultat.xpCastigat} titlu="Pas terminat" />
           )}
         </>
       )}

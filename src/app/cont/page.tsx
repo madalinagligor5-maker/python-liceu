@@ -8,7 +8,7 @@ import { areAccesPlatit } from "@/lib/accesPlatit";
 import { creeazaClientServer } from "@/lib/supabase/server";
 import SignOutButton from "@/components/auth/SignOutButton";
 import GestioneazaAbonamentButton from "@/components/auth/GestioneazaAbonamentButton";
-import Mascota from "@/components/Mascota";
+import { Award, BookOpen, CalendarCheck, CircleCheckBig, Eye, Flame, GraduationCap, type LucideIcon } from "lucide-react";
 import AcordMarketing from "@/components/auth/AcordMarketing";
 
 export const metadata: Metadata = {
@@ -18,35 +18,35 @@ export const metadata: Metadata = {
 
 const STATUS_LABEL: Record<string, { text: string; className: string; desc: string }> = {
   active: {
-    text: "Abonament Activ (Premium)",
-    className: "bg-emerald-50 text-success border-success/30",
-    desc: "Felicitări! Ai acces nelimitat la tot: lecțiile, exercițiile și materialele de liceu, plus Cursul practic de Python.",
+    text: "Abonament activ",
+    className: "border-emerald-200 bg-emerald-50/60",
+    desc: "Ai acces la tot: lecțiile, exercițiile și materialele de liceu, plus Cursul practic de Python.",
   },
   past_due: {
     text: "Plată restantă",
-    className: "bg-amber-150 text-amber-800 border-amber-300/40",
+    className: "border-amber-200 bg-amber-50/60",
     desc: "Ultima plată a eșuat. Te rugăm să actualizezi datele cardului în portal pentru a nu pierde accesul.",
   },
   canceled: {
-    text: "Abonament Anulat",
-    className: "bg-red-100 text-red-700 border-red-200",
+    text: "Abonament anulat",
+    className: "border-red-200 bg-red-50/60",
     desc: "Abonamentul tău a fost anulat. Vei mai avea acces premium până la expirarea perioadei curente.",
   },
   none: {
-    text: "Versiune Gratuită (Freemium)",
-    className: "bg-black/5 text-foreground/75 border-black/10",
+    text: "Cont gratuit",
+    className: "border-black/10 bg-white",
     desc: "Momentan ai acces doar la lecțiile gratuite. Un abonament deblochează tot: lecțiile de liceu și Cursul practic de Python.",
   },
 };
 
-const LISTA_INSIGNE = [
-  { slug: "prima-lectie", nume: "Prima Lecție", descriere: "Ai finalizat prima ta lecție pe site", emoji: "🥇" },
-  { slug: "cinci-lectii", nume: "5 Lecții", descriere: "Ai finalizat 5 lecții pe platformă", emoji: "📚" },
-  { slug: "zece-lectii", nume: "Dezvoltator", descriere: "Ai terminat 10 lecții diferite", emoji: "🎓" },
-  { slug: "serie-3-zile", nume: "Constanță", descriere: "Ai învățat timp de 3 zile consecutiv", emoji: "⚡" },
-  { slug: "serie-7-zile", nume: "Dedicare", descriere: "Ai menținut un streak activ de 7 zile", emoji: "🔥" },
-  { slug: "quiz-perfect", nume: "Minte Sclipitoare", descriere: "Ai răspuns 100% corect la un quiz", emoji: "💯" },
-  { slug: "predictie-reusita", nume: "Prezicător", descriere: "Ai anticipat corect rezultatul unui program", emoji: "🔮" },
+const LISTA_INSIGNE: { slug: string; nume: string; descriere: string; Iconita: LucideIcon }[] = [
+  { slug: "prima-lectie", nume: "Prima lecție", descriere: "Ai terminat prima lecție", Iconita: Award },
+  { slug: "cinci-lectii", nume: "5 lecții", descriere: "Ai terminat 5 lecții", Iconita: BookOpen },
+  { slug: "zece-lectii", nume: "10 lecții", descriere: "Ai terminat 10 lecții diferite", Iconita: GraduationCap },
+  { slug: "serie-3-zile", nume: "3 zile la rând", descriere: "Ai învățat 3 zile consecutiv", Iconita: CalendarCheck },
+  { slug: "serie-7-zile", nume: "7 zile la rând", descriere: "Ai învățat 7 zile consecutiv", Iconita: Flame },
+  { slug: "quiz-perfect", nume: "Test perfect", descriere: "Ai răspuns corect la toate întrebările unui test", Iconita: CircleCheckBig },
+  { slug: "predictie-reusita", nume: "Predicție corectă", descriere: "Ai anticipat corect rezultatul unui program", Iconita: Eye },
 ];
 
 export default async function ContPage() {
@@ -96,7 +96,7 @@ export default async function ContPage() {
   const status = seAnuleazaLaFinal
     ? {
         text: "Abonament activ — nu se reînnoiește",
-        className: "bg-amber-150 text-amber-800 border-amber-300/40",
+        className: "border-amber-200 bg-amber-50/60",
         desc: "Ai anulat reînnoirea automată. Păstrezi acces Premium până la finalul perioadei plătite curente, apoi contul trece automat pe versiunea gratuită.",
       }
     : STATUS_LABEL[stareAbonament ?? "none"];
@@ -132,165 +132,118 @@ export default async function ContPage() {
 
   const numeAfisare = curataPrenume(user.email);
 
+  const statistici = [
+    { eticheta: "XP", valoare: `${xpTotal}` },
+    { eticheta: "zile la rând", valoare: `${meta.streakZile}` },
+    { eticheta: "insigne", valoare: `${insigneDetinute.size} / ${LISTA_INSIGNE.length}` },
+  ];
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      {/* Panou Profil / Dashboard Elev */}
-      <div className="overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm">
-        {/* Header Decorativ - Galben cu text închis de contrast maxim */}
-        <div className="bg-gradient-to-r from-yellow-450 to-amber-450 px-6 py-8 text-slate-900 sm:px-8 flex flex-col sm:flex-row items-center gap-6">
-          <div className="relative rounded-2xl bg-slate-900/10 p-2 border border-slate-900/20">
-            <Mascota size={80} />
-            <span className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 font-mono text-sm font-extrabold text-yellow-450 shadow-md border border-white">
-              {nivel}
-            </span>
+      <header>
+        <p className="text-sm text-[#5F6673]">{user.email}</p>
+        <h1 className="mt-1 text-3xl font-black text-[#172033] sm:text-4xl [font-family:var(--font-bricolage)]">{numeAfisare}</h1>
+        <p className="mt-1 text-[#5F6673]">
+          {numeClasa(meta.clasa || "IX")} · nivelul {nivel}
+        </p>
+        <div className="mt-4 max-w-sm">
+          <div className="h-1.5 overflow-hidden rounded-full bg-black/[0.07]" aria-hidden="true">
+            <div className="h-full rounded-full bg-[#306998]" style={{ width: `${procentajNivel}%` }} />
           </div>
-
-          <div className="text-center sm:text-left flex-1 min-w-0">
-            <p className="text-xs font-bold uppercase tracking-wider text-slate-900/80">Panoul elevului</p>
-            <h1 className="mt-1 text-2xl font-black truncate text-slate-900">{numeAfisare}</h1>
-            <p className="text-xs text-slate-800/85 truncate font-medium">{user.email}</p>
-            
-            <p className="text-sm text-slate-900 font-bold mt-2">
-              {numeClasa(meta.clasa || "IX")} · Nivel {nivel}
-            </p>
-            
-            {/* XP progress bar închis cu fundal transparent potrivit */}
-            <div className="mt-4 max-w-md">
-              <div className="flex items-center justify-between text-xs text-slate-900/90 mb-1 font-bold">
-                <span>Nivel {nivel}</span>
-                <span>{xpTotal} / {xpNivelUrmator} XP</span>
-                <span>Nivel {nivel + 1}</span>
-              </div>
-              <div className="h-2.5 w-full rounded-full bg-slate-900/15 overflow-hidden border border-slate-900/5">
-                <div 
-                  className="h-full rounded-full bg-slate-900 transition-all duration-550"
-                  style={{ width: `${procentajNivel}%` }}
-                />
-              </div>
-              <p className="text-[11px] text-slate-800/85 mt-1 italic font-medium">
-                Mai ai nevoie de {xpNivelUrmator - xpTotal} XP până la nivelul următor!
-              </p>
-            </div>
-          </div>
+          <p className="mt-1.5 text-xs text-[#5F6673]">
+            {xpTotal} / {xpNivelUrmator} XP · încă {Math.max(0, xpNivelUrmator - xpTotal)} XP până la nivelul {nivel + 1}
+          </p>
         </div>
+        <dl className="mt-6 grid max-w-md grid-cols-3 border-y border-black/10">
+          {statistici.map((st) => (
+            <div key={st.eticheta} className="border-r border-black/10 py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-4">
+              <dt className="text-xs text-[#5F6673]">{st.eticheta}</dt>
+              <dd className="mt-0.5 text-2xl font-black text-[#172033] [font-family:var(--font-bricolage)]">{st.valoare}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
 
-        {/* Informații și Statistici Progres */}
-        <div className="grid gap-4 border-b border-black/5 bg-brand-light/20 p-6 sm:grid-cols-3 sm:px-8">
-          <div className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white p-4 shadow-inner-sm">
-            <span className="text-3xl" aria-hidden="true">⭐</span>
+      <section className="mt-10" aria-labelledby="abonament-titlu">
+        <h2 id="abonament-titlu" className="text-lg font-black text-[#172033] [font-family:var(--font-bricolage)]">Abonament</h2>
+        <div className={`mt-3 rounded-2xl border p-5 ${status.className}`}>
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold text-foreground/65 uppercase tracking-wider">XP Acumulat</p>
-              <p className="text-lg font-extrabold text-foreground">{xpTotal} XP</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white p-4 shadow-inner-sm">
-            <span className="text-3xl" aria-hidden="true">🔥</span>
-            <div>
-              <p className="text-xs font-semibold text-foreground/65 uppercase tracking-wider">Streak de Învățare</p>
-              <p className="text-lg font-extrabold text-foreground">{meta.streakZile} {meta.streakZile === 1 ? "zi" : "zile"}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-3 rounded-2xl border border-black/5 bg-white p-4 shadow-inner-sm">
-            <span className="text-3xl" aria-hidden="true">🏅</span>
-            <div>
-              <p className="text-xs font-semibold text-foreground/65 uppercase tracking-wider">Insigne Câștigate</p>
-              <p className="text-lg font-extrabold text-foreground">{insigneDetinute.size} / {LISTA_INSIGNE.length}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Secțiune Abonament / Plăți */}
-        <div className="p-6 sm:p-8">
-          <h2 className="text-base font-bold text-foreground">Stare Abonament & Plăți</h2>
-          <div className={`mt-3 rounded-2xl border p-5 ${status.className}`}>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <span className="font-extrabold text-sm uppercase tracking-wide">Status: {status.text}</span>
-                <p className="mt-1 text-sm text-foreground/80 leading-relaxed max-w-xl">
-                  {status.desc}
+              <p className="font-bold text-[#172033]">{status.text}</p>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-[#5F6673]">{status.desc}</p>
+              {dataReinnoire && (
+                <p className="mt-2 text-sm text-[#5F6673]">
+                  {seAnuleazaLaFinal
+                    ? "Acces până pe"
+                    : stareAbonament === "active"
+                      ? "Următoarea plată pe"
+                      : "Expiră pe"}{" "}
+                  <span className="font-semibold text-[#172033]">{dataReinnoire}</span>
                 </p>
-                {dataReinnoire && (
-                  <p className="mt-2 text-xs font-semibold text-foreground/65">
-                    {seAnuleazaLaFinal
-                      ? "Acces Premium până pe"
-                      : stareAbonament === "active"
-                        ? "Următoarea plată se va efectua pe"
-                        : "Abonamentul va expira pe"}
-                    :{" "}
-                    <span className="text-foreground">{dataReinnoire}</span>
-                  </p>
-                )}
-                {stareAbonament === "active" && (
-                  <p className="mt-3 text-sm font-semibold">
-                    <Link href="/curs-practic" className="text-brand hover:underline">
-                      Mergi la Cursul practic de Python →
-                    </Link>
-                  </p>
-                )}
-              </div>
-              <div className="shrink-0 mt-2 sm:mt-0">
-                {stareAbonament === "active" || meta.stripeCustomerId ? (
-                  <GestioneazaAbonamentButton />
-                ) : (
-                  <Link
-                    href="/preturi"
-                    className="inline-block rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
-                  >
-                    🚀 Upgrade la Premium
+              )}
+              {stareAbonament === "active" && (
+                <p className="mt-3 text-sm font-semibold">
+                  <Link href="/curs-practic" className="text-[#306998] hover:underline">
+                    Mergi la Cursul practic de Python →
                   </Link>
-                )}
-              </div>
+                </p>
+              )}
+            </div>
+            <div className="shrink-0">
+              {stareAbonament === "active" || meta.stripeCustomerId ? (
+                <GestioneazaAbonamentButton />
+              ) : (
+                <Link
+                  href="/preturi"
+                  className="inline-block rounded-xl bg-[#FFD43B] px-5 py-3 text-sm font-black text-[#172033] transition hover:bg-[#F5C518]"
+                >
+                  Vezi abonamentul
+                </Link>
+              )}
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
       <AcordMarketing initial={user.acceptMarketing} />
 
-      {/* Secțiune Insigne / Trofee obținute */}
-      <div className="mt-8 rounded-3xl border border-black/5 bg-white p-6 sm:p-8 shadow-sm">
-        <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-          <span>🏆</span> Insignele Tale
-        </h2>
-        <p className="text-sm text-foreground/65 mt-1">
-          Finalizează modulele de învățare, rezolvă quiz-urile corect și menține-ți streak-ul zilnic pentru a debloca toate medaliile.
-        </p>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      <section className="mt-10" aria-labelledby="insigne-titlu">
+        <h2 id="insigne-titlu" className="text-lg font-black text-[#172033] [font-family:var(--font-bricolage)]">Insigne</h2>
+        <p className="mt-1 text-sm text-[#5F6673]">Se obțin terminând lecții, răspunzând corect la teste și învățând mai multe zile la rând.</p>
+        <ul className="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
           {LISTA_INSIGNE.map((badge) => {
             const obtinuta = insigneDetinute.has(badge.slug);
             return (
-              <div
+              <li
                 key={badge.slug}
-                className={[
-                  "flex items-center gap-3 rounded-2xl border p-4 transition",
-                  obtinuta
-                    ? "border-brand-border bg-brand-light/20"
-                    : "border-black/5 bg-black/[0.02] opacity-40 select-none grayscale",
-                ].join(" ")}
+                className={`flex items-center gap-3 rounded-2xl border p-4 ${
+                  obtinuta ? "border-[#306998]/30 bg-[#EEF4FA]" : "border-black/10 bg-white"
+                }`}
               >
-                <span className="text-3xl shrink-0" aria-hidden="true">
-                  {badge.emoji}
+                <span
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${
+                    obtinuta ? "bg-[#306998] text-white" : "bg-black/[0.05] text-[#172033]/35"
+                  }`}
+                >
+                  <badge.Iconita aria-hidden="true" className="h-5 w-5" />
                 </span>
-                <div className="min-w-0">
-                  <p className="font-bold text-sm text-foreground truncate">{badge.nume}</p>
-                  <p className="text-xs text-foreground/65 leading-tight mt-0.5">{badge.descriere}</p>
-                </div>
-              </div>
+                <span className="min-w-0">
+                  <span className={`block text-sm font-bold ${obtinuta ? "text-[#172033]" : "text-[#172033]/55"}`}>{badge.nume}</span>
+                  <span className="mt-0.5 block text-xs leading-snug text-[#5F6673]">
+                    {obtinuta ? badge.descriere : `Neobținută: ${badge.descriere.charAt(0).toLowerCase()}${badge.descriere.slice(1)}`}
+                  </span>
+                </span>
+              </li>
             );
           })}
-        </div>
-      </div>
+        </ul>
+      </section>
 
-{/* Butoane de Ieșire / Navigare */}
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4 px-2">
-        <Link 
-          href="/curriculum"
-          className="text-sm font-semibold text-brand hover:text-brand-dark flex items-center gap-1.5 transition"
-        >
-          <span>←</span> Înapoi la curriculum
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-black/10 pt-6">
+        <Link href="/" className="text-sm font-semibold text-[#306998] hover:underline">
+          ← Înapoi la panou
         </Link>
-        <SignOutButton className="rounded-xl border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold text-foreground/80 shadow-sm transition hover:border-red-300 hover:text-red-600 hover:bg-red-50/50" />
+        <SignOutButton className="rounded-xl border border-black/10 bg-white px-5 py-2.5 text-sm font-semibold text-[#172033]/80 transition hover:border-red-300 hover:text-red-600" />
       </div>
     </div>
   );

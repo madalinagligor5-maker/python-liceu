@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { explicaEroarea, ruleazaPython } from "@/lib/pythonRunner";
 import { comparaOutput } from "@/lib/verificareOutput";
 import { evalueazaCodCuAI, type FeedbackAI } from "@/app/actions/ai-evaluation";
-import { Bot, Bug, Laptop } from "lucide-react";
+import { Bot, Bug, Laptop, Play } from "lucide-react";
 
 type ExercitiuModel = {
   id: number;
@@ -366,9 +366,9 @@ json.dumps(steps)
               type="button"
               onClick={ruleazaCod}
               disabled={ruleaza}
-              className="w-full sm:w-auto rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black py-3 px-6 transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer text-center text-sm shadow-xs"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-center text-sm font-black text-slate-950 transition hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto cursor-pointer"
             >
-              {ruleaza ? "Se rulează…" : "▶ Rulează codul"}
+              {ruleaza ? "Se rulează…" : <><Play aria-hidden="true" className="h-3.5 w-3.5 fill-current" />Rulează codul</>}
             </button>
             {ruleaza && (
               <button
@@ -412,14 +412,14 @@ json.dumps(steps)
         </div>
 
       {debugMode && debugSteps.length > 0 && (
-        <div className="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50/30 p-4 shadow-sm">
+        <div className="mt-4 rounded-2xl border border-[#306998]/20 bg-[#EEF4FA]/60 p-4">
           <div className="flex items-center justify-between">
-            <h5 className="text-sm font-bold text-indigo-900 flex items-center gap-1.5">
+            <h5 className="text-sm font-bold text-[#172033] flex items-center gap-1.5">
               <Bug aria-hidden="true" className="h-4 w-4" /> Vizualizator pas cu pas (Debugger)
             </h5>
             <button
               onClick={() => { setDebugMode(false); setDebugSteps([]); }}
-              className="text-xs text-indigo-600 hover:text-indigo-800 underline font-medium cursor-pointer"
+              className="text-xs text-[#306998] hover:text-[#172033] underline font-medium cursor-pointer"
             >
               Închide vizualizator
             </button>
@@ -430,7 +430,7 @@ json.dumps(steps)
               type="button"
               disabled={currentDebugStep <= 0}
               onClick={() => setCurrentDebugStep(prev => prev - 1)}
-              className="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 px-3 text-xs disabled:opacity-40 transition cursor-pointer"
+              className="rounded-lg bg-[#172033] hover:bg-[#2A3852] text-white font-bold py-1.5 px-3 text-xs disabled:opacity-40 transition cursor-pointer"
             >
               ◀ Înapoi
             </button>
@@ -441,9 +441,9 @@ json.dumps(steps)
               type="button"
               disabled={currentDebugStep >= debugSteps.length - 1}
               onClick={() => setCurrentDebugStep(prev => prev + 1)}
-              className="rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-1.5 px-3 text-xs disabled:opacity-40 transition cursor-pointer"
+              className="rounded-lg bg-[#172033] hover:bg-[#2A3852] text-white font-bold py-1.5 px-3 text-xs disabled:opacity-40 transition cursor-pointer"
             >
-              Înainte ▶
+              Înainte →
             </button>
           </div>
 
@@ -452,7 +452,7 @@ json.dumps(steps)
             <span>{codCurent.split("\n")[debugSteps[currentDebugStep]?.line - 1] || "..."}</span>
           </div>
 
-          <div className="mt-3 rounded-xl border border-indigo-100 bg-white p-3">
+          <div className="mt-3 rounded-xl border border-black/10 bg-white p-3">
             <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
               Variabile active la pasul {currentDebugStep + 1}:
             </span>
@@ -505,7 +505,7 @@ json.dumps(steps)
 
           <div className="flex-1 min-w-0">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/5 pb-2">
-              <h4 className="font-extrabold text-foreground">Profesor Asistent AI</h4>
+              <h4 className="font-extrabold text-foreground">Îndrumare AI</h4>
               <span className="rounded-full bg-brand/10 border border-brand/20 px-2.5 py-0.5 text-xs font-bold text-brand-dark">
                 Calificativ: {feedbackAICurent.scor}
               </span>

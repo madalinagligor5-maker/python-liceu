@@ -207,7 +207,7 @@ export default async function PreturiPage() {
             Plățile sunt procesate de Stripe; nu stocăm datele cardului.
           </p>
           <p>
-            ↩️ Ai 14 zile în care poți cere rambursarea integrală.{" "}
+            Ai 14 zile în care poți cere rambursarea integrală.{" "}
             <Link href="/politica-de-rambursare" className="font-bold text-brand-dark underline underline-offset-2">
               Politica de rambursare
             </Link>

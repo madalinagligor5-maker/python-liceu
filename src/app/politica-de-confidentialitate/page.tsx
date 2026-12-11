@@ -40,7 +40,7 @@ export default function PoliticaConfidentialitatePage() {
           2. Procesarea Securizată a Datelor de Plată (Carduri Bancare)
         </h2>
         <div className="my-4 rounded-r-xl border-l-4 border-success bg-success/5 p-4 text-sm text-slate-800 leading-relaxed font-semibold">
-          🔒 Siguranță maximă: Datele sensibile ale cardurilor bancare (numărul cardului, data expirării, codul CVV/CVC) sunt introduse și procesate DIRECT și exclusiv pe serverele securizate ale partenerului nostru de plăți Stripe. 
+          Siguranță: Datele sensibile ale cardurilor bancare (numărul cardului, data expirării, codul CVV/CVC) sunt introduse și procesate DIRECT și exclusiv pe serverele securizate ale partenerului nostru de plăți Stripe. 
         </div>
         <p className="text-sm leading-relaxed text-slate-700">
           Platforma Academia Python **NU stochează, NU salvează și NU procesează** niciodată pe serverele proprii datele cardurilor dumneavoastră. Partenerul Stripe ne transmite doar o confirmare securizată (token/webhook) a plății reușite pentru a vă debloca accesul premium.

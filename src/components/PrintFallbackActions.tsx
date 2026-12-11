@@ -20,7 +20,7 @@ export default function PrintFallbackActions() {
         onClick={handlePrint}
         className="w-full rounded-xl bg-amber-400 hover:bg-amber-500 px-5 py-3 text-sm font-black text-slate-950 transition cursor-pointer"
       >
-        🖨️ Deschide manual caseta de salvare
+        Deschide manual caseta de salvare
       </button>
       
       <button

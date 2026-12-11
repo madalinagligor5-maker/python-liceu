@@ -48,8 +48,8 @@ export async function evalueazaCodCuAI(
     return {
       ok: false,
       eroare: isPremium
-        ? "Ai atins limita zilnică de evaluări AI (15/zi). Te așteptăm mâine pentru noi provocări!"
-        : "Ai atins limita zilnică de evaluări AI pentru contul gratuit (3/zi). Abonează-te la Premium pentru 15 evaluări zilnice!",
+        ? "Ai atins limita zilnică de evaluări AI (15/zi). Poți continua mâine."
+        : "Ai atins limita zilnică de evaluări AI pentru contul gratuit (3/zi). Cu abonament ai 15 evaluări pe zi.",
     };
   }
 
@@ -179,7 +179,7 @@ Răspunde DOAR cu obiectul JSON valid, fără alte texte înainte sau după.
   if (areLipsaDouaPuncte) {
     feedbackFallback.scor = "Eroare Sintaxă";
     feedbackFallback.analiza = "Ai început corect definirea unei structuri sau funcții.";
-    feedbackFallback.indrumare = "Atenție! În Python, instrucțiunile de control (def, if, for, while, else) trebuie să se termine obligatoriu cu caracterul două puncte `:` la finalul liniei.";
+    feedbackFallback.indrumare = "În Python, instrucțiunile de control (def, if, for, while, else) trebuie să se termine obligatoriu cu caracterul două puncte `:` la finalul liniei.";
     feedbackFallback.indiciu_sintaxa = "if conditie:\n    # codul tău";
   } else if (output.toLowerCase().includes("error") || output.toLowerCase().includes("exception")) {
     feedbackFallback.scor = "Eroare Rulare";

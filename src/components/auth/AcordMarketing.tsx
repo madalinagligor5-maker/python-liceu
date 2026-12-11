@@ -49,7 +49,7 @@ export default function AcordMarketing({ initial }: { initial: boolean }) {
 
   return (
     <div className="mt-8 rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm sm:px-8">
-      <h2 className="text-base font-bold text-foreground">🎁 Vrei să afli primul de reduceri?</h2>
+      <h2 className="text-base font-bold text-foreground">Vrei să afli primul de reduceri?</h2>
       <p className="mt-1 text-sm text-foreground/75">
         Îți trimitem pe email ofertele speciale (de exemplu, la Black Friday). Fără spam, te poți
         dezabona oricând de aici.

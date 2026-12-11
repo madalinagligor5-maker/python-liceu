@@ -69,16 +69,16 @@ export default function NewsletterForm() {
 
       {eroare && (
         <p className="mt-3 text-xs font-semibold text-red-600" role="alert">
-          ❌ {eroare}
+          {eroare}
         </p>
       )}
 
       {succes && (
         <div className="mt-4 rounded-xl bg-success/10 border border-success/20 p-3 text-sm text-success font-semibold" role="status">
           {dejaAbonat ? (
-            <span>😊 Ești deja înscris la newsletter-ul nostru! Îți vom trimite noutățile pe email.</span>
+            <span>Ești deja înscris. Primești noutățile pe email.</span>
           ) : (
-            <span>🎉 Te-ai abonat cu succes! Îți vom scrie când apar noutăți.</span>
+            <span>Gata, te-ai înscris. Îți scriem când apar noutăți.</span>
           )}
         </div>
       )}

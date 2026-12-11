@@ -86,7 +86,7 @@ function ExercitiuOrdonare({
           Resetează
         </button>
         {verdict === "ok" && (
-          <span className="text-sm font-semibold text-success">✓ Ordine corectă!</span>
+          <span className="text-sm font-semibold text-success">✓ Ordinea e corectă.</span>
         )}
         {verdict === "gresit" && (
           <span className="text-sm font-semibold text-red-600">
@@ -165,7 +165,7 @@ function ExercitiuUnire({
           Verifică
         </button>
         {verdict === "ok" && (
-          <span className="text-sm font-semibold text-success">✓ Toate perechile sunt corecte!</span>
+          <span className="text-sm font-semibold text-success">✓ Toate perechile sunt corecte.</span>
         )}
         {verdict === "gresit" && (
           <span className="text-sm font-semibold text-red-600">✗ Mai sunt perechi greșite — încearcă din nou.</span>

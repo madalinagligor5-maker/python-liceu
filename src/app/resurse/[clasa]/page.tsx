@@ -76,7 +76,7 @@ export default async function ClasaResursePage({
                   href={`/resurse/${clasa}/${modul.slug}`}
                   className="inline-flex w-full sm:w-auto justify-center items-center gap-1.5 rounded-xl bg-success px-4 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-success-dark"
                 >
-                  👁️ Vizualizează PDF
+                  Vizualizează PDF
                 </Link>
               </div>
             </div>

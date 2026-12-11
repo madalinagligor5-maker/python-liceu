@@ -88,7 +88,7 @@ export async function intreabaAsistentDemo(
   if (!geminiApiKey) {
     return {
       ok: true,
-      raspuns: "💡 În Python, funcția `range(1, 6)` generează o secvență de numere de la 1 la 5. Cifra de la capăt (6) nu este inclusă niciodată. Poți încerca direct în editorul interactive de deasupra!",
+      raspuns: "În Python, funcția `range(1, 6)` generează o secvență de numere de la 1 la 5. Cifra de la capăt (6) nu este inclusă niciodată. Poți încerca direct în editorul interactive de deasupra!",
     };
   }
 

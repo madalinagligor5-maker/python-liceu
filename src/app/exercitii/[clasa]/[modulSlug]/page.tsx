@@ -75,11 +75,11 @@ export default async function ModulExercitiiPage({
             Zonă de antrenament gratuită
           </span>
           <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-600 border border-blue-100">
-            🤖 Evaluare & Îndrumare AI
+            Evaluare și îndrumare AI
           </span>
         </div>
         <h1 className="text-2xl font-extrabold text-foreground sm:text-3xl">
-          Set de Lucru: {modul.titlu}
+          Exerciții: {modul.titlu}
         </h1>
       </div>
 

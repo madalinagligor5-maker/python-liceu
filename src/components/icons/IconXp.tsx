@@ -1,5 +1,5 @@
 export default function IconXp({
-  className = "w-5 h-5 text-indigo-500",
+  className = "w-5 h-5 text-[#306998]",
   size = 20,
 }: {
   className?: string;

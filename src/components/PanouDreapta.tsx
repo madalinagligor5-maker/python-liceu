@@ -2,115 +2,6 @@
 
 import { useState } from "react";
 import { valideazaProvocareZilnica } from "@/app/actions/gamification";
-import IconStreak from "@/components/icons/IconStreak";
-import IconTrofeu from "@/components/icons/IconTrofeu";
-import IconXp from "@/components/icons/IconXp";
-
-const ZILE = ["L", "M", "M", "J", "V", "S", "D"] as const;
-
-/**
- * Streak cu indicator pe zilele săptămânii. Zilele aprinse se derivă din
- * streak-ul real și din ziua curentă — nu sunt hardcodate.
- */
-export function CardStreakSaptamana({ zile }: { zile: number }) {
-  const azi = new Date();
-  const indexAzi = (azi.getDay() + 6) % 7;
-  const aprinse = new Set<number>();
-  for (let i = 0; i < Math.min(zile, indexAzi + 1); i++) {
-    aprinse.add(indexAzi - i);
-  }
-
-  return (
-    <div className="rounded-2xl border border-border bg-white p-5 shadow-depth-md hover-glow-brand transition">
-      <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
-        <IconStreak className={`w-5 h-5 ${zile > 0 ? "text-amber-500 animate-streakPulse" : "text-slate-300"}`} /> Streak de Învățare
-      </h3>
-      <p className="mt-1 text-lg font-bold text-foreground">
-        {zile > 0 ? `${zile} ${zile === 1 ? "zi" : "zile"} la rând!` : "Niciun streak activ"}
-      </p>
-      <p className="text-xs text-muted">
-        {zile > 0 ? "Menține seria activă rezolvând o lecție zilnic!" : "O lecție pe zi pornește seria."}
-      </p>
-
-      <div className="mt-3 grid grid-cols-7 gap-1 text-center">
-        {ZILE.map((z, i) => (
-          <span key={`${z}-${i}`} className="text-[11px] font-semibold text-muted">
-            {z}
-          </span>
-        ))}
-        {ZILE.map((z, i) => (
-          <span
-            key={`stare-${i}`}
-            className="flex items-center justify-center"
-            title={aprinse.has(i) ? "activitate" : "fără activitate"}
-          >
-            {aprinse.has(i) ? (
-              <IconStreak className="w-3.5 h-3.5 text-amber-500" />
-            ) : (
-              <span className="block w-2.5 h-2.5 rounded-full border-2 border-slate-300" aria-hidden="true" />
-            )}
-            <span className="sr-only">
-              {z}: {aprinse.has(i) ? "activitate" : "fără activitate"}
-            </span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-export function CardCitat() {
-  return (
-    <blockquote className="rounded-xl border-l-4 border-accent bg-surface p-4 text-sm italic text-muted shadow-depth-sm">
-      „Programarea este arta de a transforma cafeaua în cod. ☕💻”
-    </blockquote>
-  );
-}
-
-export type RandClasament = {
-  nume: string;
-  xp: number;
-  esteUtilizatorul: boolean;
-};
-
-/**
- * Clasament. Când nu există date reale (feature-ul de clasament public nu e
- * activat), afișăm doar poziția utilizatorului, ca să nu inventăm concurenți.
- */
-export function CardClasament({ randuri }: { randuri: RandClasament[] }) {
-  return (
-    <div className="rounded-2xl border border-border bg-white p-5 shadow-depth-md hover-glow-brand transition">
-      <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
-        <IconTrofeu className="w-5 h-5 text-amber-500" /> Clasament (Leaderboard)
-      </h3>
-
-      {randuri.length ? (
-        <ol className="mt-3 space-y-2">
-          {randuri.map((r, i) => (
-            <li
-              key={`${r.nume}-${i}`}
-              className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 text-sm ${
-                r.esteUtilizatorul ? "bg-brand-light font-bold text-brand-dark" : "text-foreground/80"
-              }`}
-            >
-              <span className="truncate">
-                {i + 1}. {r.nume}
-                {r.esteUtilizatorul && " (tu)"}
-              </span>
-              <span className="font-extrabold text-xs bg-brand/10 text-brand px-2 py-0.5 rounded-full shrink-0">
-                {r.xp.toLocaleString("ro-RO")} XP
-              </span>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="mt-2 text-xs text-muted">
-          Clasamentul între elevi nu este activat.
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function CardProvocareZilei({
   intrebare,
@@ -130,7 +21,7 @@ export function CardProvocareZilei({
   const [selectat, setSelectat] = useState<number | null>(null);
   const [rezolvata, setRezolvata] = useState(dejaRezolvata);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(
-    dejaRezolvata ? { ok: true, text: "Ai răspuns corect deja astăzi! +50 XP în cont." } : null
+    dejaRezolvata ? { ok: true, text: "Ai rezolvat provocarea de azi. +50 XP în cont." } : null
   );
   const [loading, setLoading] = useState(false);
 
@@ -139,7 +30,7 @@ export function CardProvocareZilei({
     setSelectat(index);
     
     if (index !== corect) {
-      setFeedback({ ok: false, text: "Greșit! Mai încearcă, citește cu atenție enunțul." });
+      setFeedback({ ok: false, text: "Nu e corect. Mai citește o dată enunțul și încearcă din nou." });
       return;
     }
 
@@ -161,14 +52,12 @@ export function CardProvocareZilei({
   };
 
   return (
-    <div className="rounded-2xl border border-border bg-white p-5 shadow-depth-md hover-glow-brand transition">
+    <div className="rounded-2xl border border-black/10 bg-white p-5">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold text-foreground">
           Provocarea zilei
         </h3>
-        <span className="inline-flex items-center gap-1 rounded-full bg-brand-light px-2 py-0.5 text-[10px] font-bold text-brand-dark">
-          {xp} XP <IconXp className="h-3 w-3 text-brand-dark" />
-        </span>
+        <span className="text-xs font-semibold text-[#5F6673]">+{xp} XP</span>
       </div>
 
       <p className="mt-3 text-sm font-semibold text-foreground/90 leading-relaxed">
@@ -261,19 +150,15 @@ export function CardRecapitulareSpatiata({
   };
 
   return (
-    <div className="rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50/50 to-white p-5 shadow-depth-md hover-glow-accent transition">
+    <div className="rounded-2xl border border-black/10 bg-white p-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-bold text-indigo-950 flex items-center gap-1.5">
+        <h3 className="text-sm font-bold text-[#172033]">
           Recapitulare de azi
         </h3>
-        <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[10px] font-black text-indigo-900">
-          +{xp} XP (Revizuire)
-        </span>
+        <span className="text-xs font-semibold text-[#5F6673]">+{xp} XP</span>
       </div>
 
-      <p className="mt-1.5 text-xs text-indigo-800 font-medium">
-        Fixează conceptele din lecțiile finalizate anterior!
-      </p>
+      <p className="mt-1 text-xs text-[#5F6673]">O întrebare dintr-o lecție terminată mai demult.</p>
 
       <p className="mt-3 text-sm font-semibold text-slate-800 leading-relaxed">
         {intrebare}
@@ -281,7 +166,7 @@ export function CardRecapitulareSpatiata({
 
       <div className="mt-3 space-y-2">
         {variante.map((varText, idx) => {
-          let btnClass = "w-full text-left rounded-xl border border-slate-200 bg-white hover:bg-indigo-50/40 p-2.5 text-xs font-medium transition cursor-pointer text-slate-800";
+          let btnClass = "w-full text-left rounded-xl border border-slate-200 bg-white hover:bg-[#FAF7F0] p-2.5 text-xs font-medium transition cursor-pointer text-slate-800";
           if (selectat === idx) {
             btnClass = idx === corect
               ? "w-full text-left rounded-xl border border-emerald-500 bg-emerald-50 p-2.5 text-xs font-bold text-emerald-900"

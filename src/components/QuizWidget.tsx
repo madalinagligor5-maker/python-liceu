@@ -127,8 +127,8 @@ export default function QuizWidget({
           aria-live="polite"
         >
           <p className="text-sm font-semibold text-foreground">
-            Lecție finalizată! {rezultat.xpTotal} XP · nivel {rezultat.nivel}
-            {rezultat.streakZile > 0 && ` · 🔥 ${rezultat.streakZile}`}
+            Lecție terminată · {rezultat.xpTotal} XP · nivel {rezultat.nivel}
+            {rezultat.streakZile > 0 && ` · ${rezultat.streakZile} zile la rând`}
           </p>
           {rezultat.insigneNoi.length > 0 && (
             <p className="mt-1 text-xs text-foreground/70">

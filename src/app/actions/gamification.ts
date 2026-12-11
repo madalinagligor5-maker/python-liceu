@@ -28,7 +28,7 @@ export async function valideazaProvocareZilnica(
   const xpRecompensă = 50; // Recompensă fixă pe server
 
   if (opțiuneSelectată !== răspunsCorect) {
-    return { ok: false, mesaj: "Răspuns greșit! Mai încearcă, citește cu atenție enunțul." };
+    return { ok: false, mesaj: "Nu e corect. Mai citește o dată enunțul și încearcă din nou." };
   }
 
   const supabase = await creeazaClientServer();
@@ -43,7 +43,7 @@ export async function valideazaProvocareZilnica(
     .maybeSingle();
 
   if (existenta && existenta.finalizata) {
-    return { ok: false, mesaj: "Ai rezolvat deja provocarea de astăzi!" };
+    return { ok: false, mesaj: "Ai rezolvat deja provocarea de azi." };
   }
 
   // Salvăm rezolvarea în DB
@@ -109,7 +109,7 @@ export async function valideazaProvocareZilnica(
 
   return { 
     ok: true, 
-    mesaj: `Corect! Felicitări, ai câștigat +${xpRecompensă} XP 💎 și activitatea ta a fost înregistrată.`,
+    mesaj: `Corect. +${xpRecompensă} XP.`,
     xpAdăugat: xpRecompensă 
   };
 }
@@ -167,7 +167,7 @@ export async function valideazaRecapitulareSpatiata(
   );
 
   const mesajRespingere =
-    "Răspuns greșit! Lecția a fost reprogramată mai devreme pentru a o fixa mai bine.";
+    "Nu e corect. Lecția a fost reprogramată mai devreme pentru a o fixa mai bine.";
 
   if (!scadenteAzi.has(sublectieSlug)) {
     return { ok: false, mesaj: mesajRespingere };
@@ -200,7 +200,7 @@ export async function valideazaRecapitulareSpatiata(
 
   return {
     ok: true,
-    mesaj: "Excelent! Ai revizuit cu succes această lecție și ai obținut +20 XP! 📌",
+    mesaj: "Ai revizuit cu succes această lecție și ai obținut +20 XP.",
     xpAdăugat: 20,
   };
 }

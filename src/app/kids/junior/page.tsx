@@ -42,16 +42,15 @@ export default function JuniorAvatarPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-100 via-indigo-50 to-amber-50 flex flex-col items-center justify-center px-4 py-12">
+    <div className="min-h-screen bg-[#FAF7F0] flex flex-col items-center justify-center px-4 py-12">
       {/* Titlu */}
       <h1
-        className="text-4xl sm:text-5xl font-black text-indigo-900 text-center mb-2"
-        style={{ fontFamily: "'Baloo 2', sans-serif" }}
+        className="text-4xl sm:text-5xl font-black text-[#172033] text-center mb-2"
       >
-        Academia Python Junior 🤖
+        Academia Python Junior
       </h1>
       <p className="text-slate-600 text-center text-base mb-8 max-w-md">
-        Salut! Înainte să începem aventura, hai să alegem avatarul tău!
+        Înainte să începem, alege-ți un avatar și scrie-ți numele.
       </p>
 
       {/* Mascotă Byte */}
@@ -72,8 +71,8 @@ export default function JuniorAvatarPage() {
               flex h-20 w-20 items-center justify-center rounded-3xl border-4 text-4xl
               transition-all duration-150 cursor-pointer select-none
               ${avatarSelectat === i
-                ? `${CULORI_AVATAR[i]} scale-110 shadow-xl ring-4 ring-indigo-400`
-                : "bg-white border-slate-200 hover:scale-105 hover:shadow-md"
+                ? `${CULORI_AVATAR[i]} scale-105 ring-4 ring-[#306998]`
+                : "bg-white border-slate-200 hover:border-[#306998]/40"
               }
             `}
           >
@@ -94,7 +93,7 @@ export default function JuniorAvatarPage() {
           onKeyDown={(e) => e.key === "Enter" && handleStart()}
           placeholder="Scrie numele tău..."
           maxLength={20}
-          className="w-full rounded-2xl border-2 border-indigo-300 bg-white px-5 py-3 text-center text-xl font-bold text-slate-800 placeholder:text-slate-300 focus:border-indigo-500 focus:outline-none shadow-sm"
+          className="w-full rounded-2xl border-2 border-black/15 bg-white px-5 py-3 text-center text-xl font-bold text-slate-800 placeholder:text-slate-400 focus:border-[#306998] focus:outline-none"
         />
         {eroare && (
           <p className="text-sm text-orange-600 font-semibold">{eroare}</p>
@@ -102,9 +101,9 @@ export default function JuniorAvatarPage() {
 
         <button
           onClick={handleStart}
-          className="w-full rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-black text-xl py-4 px-8 shadow-lg transition-all"
+          className="w-full rounded-2xl bg-[#FFD43B] hover:bg-[#F5C518] active:scale-95 text-[#172033] font-black text-xl py-4 px-8 transition"
         >
-          Hai la aventură! 🚀
+          Începe
         </button>
       </div>
     </div>

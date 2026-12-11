@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { intreabaAsistentDemo } from "@/app/actions/ai-demo";
+import { Bot } from "lucide-react";
 
 export default function AiAssistantWidget() {
   const [deschis, setDeschis] = useState(false);
@@ -34,13 +35,13 @@ export default function AiAssistantWidget() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-lg text-slate-900">
+    <div className="rounded-2xl border border-black/10 bg-white p-4 text-[#172033]">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 border border-blue-200 text-2xl shrink-0">
-          🤖
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FA] text-[#306998]">
+          <Bot aria-hidden="true" className="h-5 w-5" />
         </div>
         <div>
-          <h3 className="font-extrabold text-slate-950 text-sm">Profesor Asistent AI (Demo)</h3>
+          <h3 className="font-extrabold text-slate-950 text-sm">Asistent AI (demo)</h3>
           <p className="text-xs text-slate-600 font-medium leading-snug">
             Pune o întrebare scurtă despre Python. Răspunsurile sunt generate automat și pot conține greșeli.
           </p>
@@ -50,10 +51,9 @@ export default function AiAssistantWidget() {
       {!deschis ? (
         <button
           onClick={() => setDeschis(true)}
-          className="mt-3.5 w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs py-2.5 shadow-sm transition active:scale-95 flex items-center justify-center gap-1.5"
+          className="mt-3.5 w-full rounded-xl bg-[#172033] py-2.5 text-xs font-bold text-white transition hover:bg-[#2A3852]"
         >
-          <span>Întreabă-mă</span>
-          <span className="text-amber-300">✨</span>
+          Pune o întrebare
         </button>
       ) : (
         <form onSubmit={intreaba} className="mt-3.5 space-y-2.5">
@@ -67,7 +67,7 @@ export default function AiAssistantWidget() {
             onChange={(e) => setIntrebare(e.target.value)}
             placeholder="Ex: Cum funcționează bucla for?"
             maxLength={300}
-            className="w-full rounded-xl bg-slate-50 border border-slate-300 px-3 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-indigo-500"
+            className="w-full rounded-xl bg-slate-50 border border-slate-300 px-3 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#306998]"
           />
           <div className="flex gap-2">
             <button
@@ -75,7 +75,7 @@ export default function AiAssistantWidget() {
               disabled={seIncarca || !intrebare.trim()}
               className="flex-1 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-black text-xs py-2 transition shadow-xs disabled:opacity-50"
             >
-              {seIncarca ? "Se gândește..." : "Trimite întrebarea"}
+              {seIncarca ? "Se generează…" : "Trimite întrebarea"}
             </button>
             <button
               type="button"
@@ -92,14 +92,14 @@ export default function AiAssistantWidget() {
           </div>
 
           {raspuns && (
-            <div className="rounded-xl bg-blue-50 border border-blue-200 p-3 text-xs text-blue-950 font-sans leading-relaxed animate-fadeIn">
-              <strong>🤖 Profesor AI:</strong> {raspuns}
+            <div className="rounded-xl border border-[#306998]/20 bg-[#EEF4FA] p-3 text-xs leading-relaxed text-[#172033]">
+              <strong>Răspuns:</strong> {raspuns}
             </div>
           )}
 
           {eroare && (
             <div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 font-sans leading-relaxed animate-fadeIn">
-              ⚠️ {eroare}
+              {eroare}
             </div>
           )}
 

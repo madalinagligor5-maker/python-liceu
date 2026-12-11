@@ -24,7 +24,7 @@ export default async function BlogPage() {
 
   return (
     <div className="page-shell max-w-6xl">
-      <span className="eyebrow">Jurnalul Academiei</span>
+      <span className="eyebrow">Blog</span>
       <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.03] text-foreground sm:text-6xl [font-family:var(--font-bricolage)]">
         Idei care fac programarea mai ușor de înțeles
       </h1>

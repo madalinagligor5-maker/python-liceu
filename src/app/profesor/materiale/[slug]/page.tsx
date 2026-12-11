@@ -25,7 +25,7 @@ export default async function MaterialProfesorPage({ params }: { params: Promise
           href={`/api/profesor-pdf/material/${slug}`}
           className="rounded-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-black px-4 py-2 text-xs transition shadow-sm"
         >
-          📄 Descarcă PDF
+          Descarcă PDF
         </a>
       </div>
 

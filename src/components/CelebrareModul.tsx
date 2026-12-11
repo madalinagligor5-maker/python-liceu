@@ -2,14 +2,13 @@
 
 import { useEffect, useState } from "react";
 import type { ComponentType } from "react";
-import Mascota from "@/components/Mascota";
 import IconXp from "@/components/icons/IconXp";
 import AnimatedNumber from "@/components/AnimatedNumber";
 
 export default function CelebrareModul({
   xp = 20,
-  titlu = "Modul finalizat cu succes!",
-  eticheta = "XP Câștigați!",
+  titlu = "Modul terminat",
+  eticheta = "XP câștigat",
   icon: Icon = IconXp,
   peInchidere,
 }: {
@@ -46,18 +45,18 @@ export default function CelebrareModul({
           if (peInchidere) peInchidere();
         }
       }}
-      className="fixed bottom-6 right-6 z-[99999] cursor-pointer animate-popIn"
-      style={{ filter: "drop-shadow(var(--shadow-glow-brand))" }}
+      className="fixed bottom-6 right-6 z-[99999] cursor-pointer animate-fadeIn"
+      aria-live="polite"
     >
-      <div className="flex items-center gap-4 rounded-2xl border border-amber-400 bg-white p-4 shadow-depth-lg animate-celebrateBurst text-slate-900">
-        <Mascota size={56} eticheta="Mascotă fericită" />
+      <div className="flex items-center gap-3 rounded-xl bg-[#172033] px-4 py-3 text-white shadow-depth-lg">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FFD43B] text-[#172033]">
+          <Icon className="h-4 w-4" />
+        </span>
         <div>
-          <div className="flex items-center gap-1.5 font-black text-xs text-blue-600 uppercase tracking-wider">
-            <Icon className="w-4 h-4 text-blue-500" />
-            <span>+<AnimatedNumber valoare={xp} deLaZero durataMs={900} /> {eticheta}</span>
-          </div>
-          <p className="text-sm font-extrabold text-slate-950 mt-0.5">{titlu}</p>
-          <p className="text-[11px] text-slate-500 font-medium">Click pentru a închide</p>
+          <p className="text-sm font-bold">{titlu}</p>
+          <p className="text-xs text-white/70">
+            +<AnimatedNumber valoare={xp} deLaZero durataMs={900} /> {eticheta}
+          </p>
         </div>
       </div>
     </div>
