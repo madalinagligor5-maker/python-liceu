@@ -4,7 +4,7 @@ import Dashboard from "@/components/Dashboard";
 import NewsletterForm from "@/components/NewsletterForm";
 import { getUtilizatorCurent } from "@/lib/subscription";
 import { getProgresUtilizator } from "@/lib/progres";
-import { numeClasa, TOATE_CLASELE } from "@/lib/curriculum";
+import { TOATE_CLASELE } from "@/lib/curriculum";
 import { TRASEE, type Traseu } from "@/lib/trasee";
 import { creeazaClientServer } from "@/lib/supabase/server";
 import { getToateArticolele } from "@/lib/blog";
@@ -50,41 +50,22 @@ const PASI_LECTIE = [
   { titlu: "Verifici ce ai înțeles", text: "Exerciții verificate automat și un test scurt la finalul modulului." },
 ];
 
-type Drum = {
-  id: Traseu["id"] | "titularizare";
+type Alegere = {
   icon: string;
-  nume: string;
-  pentru: string;
-  start: { href: string; eticheta: string };
-  ansamblu: string;
-  clase?: string[];
+  eticheta: string;
+  detaliu: string;
+  href: string;
+  traseu?: string;
+  secundar?: boolean;
 };
 
-const ETICHETE_START: Record<Traseu["id"], string> = {
-  kids: "Începe primul joc",
-  gimnaziu: "Începe gratuit",
-  liceu: "Începe clasa a IX-a",
-  "curs-practic": "Începe modulul 1",
-};
-
-const DRUMURI: Drum[] = [
-  ...TRASEE.map((t) => ({
-    id: t.id,
-    icon: t.icon,
-    nume: t.nume,
-    pentru: t.public,
-    start: { href: t.primaActivitate.href, eticheta: ETICHETE_START[t.id] },
-    ansamblu: t.ansamblu.href,
-    clase: t.id === "liceu" ? ["IX", "X", "XI", "XII"] : t.id === "gimnaziu" ? ["VII", "VIII"] : undefined,
-  })),
-  {
-    id: "titularizare",
-    icon: "🧑‍🏫",
-    nume: "Titularizare",
-    pentru: "Profesori și candidați la Informatică și TIC: programa pe teme, cu lecții de pregătire.",
-    start: { href: "/titularizare-informatica", eticheta: "Vezi programa" },
-    ansamblu: "/profesori",
-  },
+const ALEGERI: Alegere[] = [
+  { icon: "🎮", eticheta: "Copil", detaliu: "clasele I–IV, prin jocuri", href: "/kids", traseu: "kids" },
+  { icon: "🌱", eticheta: "Gimnaziu", detaliu: "clasele VII–VIII, gratuit", href: "/curriculum/VII/primii-pasi-in-python/VII.1.1", traseu: "gimnaziu" },
+  { icon: "🎓", eticheta: "Liceu", detaliu: "clasele IX–XII, pe programă", href: "/curriculum", traseu: "liceu" },
+  { icon: "🚀", eticheta: "Adult", detaliu: "Python de la zero", href: "/curs-practic/ce-e-programarea-si-de-ce-python/CP1.1.1", traseu: "curs-practic" },
+  { icon: "🧑‍🏫", eticheta: "Profesor", detaliu: "titularizare și materiale", href: "/titularizare-informatica" },
+  { icon: "🧭", eticheta: "Nu știu încă", detaliu: "te ajutăm să alegi", href: "/start", secundar: true },
 ];
 
 function traseu(id: Traseu["id"]): Traseu {
@@ -161,112 +142,52 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
       <JsonLd date={website()} />
       <div className="animate-floatSubtle pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[500px] w-[900px] max-w-full rounded-full bg-gradient-to-tr from-amber-200/30 via-amber-100/40 to-yellow-100/30 blur-[130px]" />
 
-      {/* HERO */}
-      <section className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="enter-slide-up lg:col-span-6 space-y-6">
-            <span className="eyebrow">Învață prin practică</span>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#1E2430] leading-[1.05] [font-family:var(--font-fraunces)]">
-              Învață Python pas cu pas.{" "}
-              <span className="text-amber-700">Scrie cod și vezi imediat rezultatul.</span>
+      {/* HERO — prezentare scurtă și alegerea drumului, în primul ecran */}
+      <section className="relative mx-auto max-w-7xl px-4 pb-14 pt-10 sm:px-6 lg:px-8 lg:pt-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          <div className="enter-slide-up lg:col-span-7">
+            <h1 className="text-4xl font-black leading-[1.08] tracking-tight text-[#1E2430] sm:text-5xl [font-family:var(--font-fraunces)]">
+              Învață Python pas cu pas, <span className="text-amber-700">direct în browser.</span>
             </h1>
-            <p className="text-lg sm:text-xl font-bold text-[#1E2430]">
-              Pentru copii, elevi de gimnaziu și liceu și adulți care încep de la zero
+            <p className="mt-4 max-w-xl text-lg text-[#3B4252]">
+              Lecții scurte în română, cod pe care îl rulezi pe loc și exerciții verificate automat. Fără instalare.
             </p>
 
-            <p className="text-base sm:text-lg text-[#3B4252] font-medium leading-relaxed">
-              Explicații în română, exerciții ghidate și practică direct în browser.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                href="/start"
-                data-eveniment="cta_incepe_gratuit"
-                data-ev-loc="hero"
-                className="primary-action px-7 py-3.5 text-base"
-              >
-                Începe gratuit
-              </Link>
-              <Link
-                href="/inregistrare"
-                data-eveniment="cta_creeaza_cont"
-                data-ev-loc="hero"
-                className="secondary-action px-7 py-3.5 text-base"
-              >
-                Creează cont gratuit
-              </Link>
-            </div>
-            <p className="text-sm text-[#525B6C]">
-              Fără card și fără instalare. Ai deja cont?{" "}
+            <h2 className="mt-8 text-sm font-black uppercase tracking-widest text-[#525B6C]">Cine ești?</h2>
+            <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {ALEGERI.map((a) => (
+                <li key={a.eticheta}>
+                  <Link
+                    href={a.href}
+                    data-eveniment={a.traseu ? "traseu_ales" : undefined}
+                    data-ev-traseu={a.traseu}
+                    className={`flex h-full flex-col rounded-2xl p-4 transition active:scale-[0.98] ${
+                      a.secundar
+                        ? "border border-dashed border-[#D9D3C7] hover:border-amber-400"
+                        : "bg-white shadow-sm ring-1 ring-[#EBE7DF] hover:-translate-y-0.5 hover:shadow-md hover:ring-amber-400"
+                    }`}
+                  >
+                    <span aria-hidden="true" className="text-2xl">
+                      {a.icon}
+                    </span>
+                    <span className="mt-2 font-black text-[#1E2430]">{a.eticheta}</span>
+                    <span className="mt-0.5 text-xs text-[#525B6C]">{a.detaliu}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-[#525B6C]">
+              Fără card. Ai deja cont?{" "}
               <Link href="/login" className="font-bold text-[#172033] underline underline-offset-2">
                 Intră în cont
               </Link>
             </p>
           </div>
 
-          <div className="enter-slide-up enter-delay-1 lg:col-span-6 shadow-depth-lg rounded-2xl min-w-0">
+          <div className="enter-slide-up enter-delay-1 min-w-0 rounded-2xl shadow-depth-lg lg:col-span-5">
             <HeroCodeRunner />
           </div>
         </div>
-      </section>
-
-      {/* DRUMURI — un singur loc în care alegi de unde începi */}
-      <section id="trasee" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <h2 className="text-3xl sm:text-4xl font-black text-[#1E2430] [font-family:var(--font-fraunces)]">
-            De unde începi?
-          </h2>
-          <p className="mt-3 text-base text-[#525B6C]">
-            Alege după vârstă sau după ce vrei să faci. Butonul te duce direct la prima lecție.
-          </p>
-        </div>
-
-        <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {DRUMURI.map((d) => (
-            <li key={d.id} className="flex flex-col rounded-2xl bg-white p-5 ring-1 ring-[#EBE7DF] transition hover:ring-amber-300">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="text-2xl">
-                  {d.icon}
-                </span>
-                <h3 className="text-lg font-black text-[#1E2430]">{d.nume}</h3>
-              </div>
-              <p className="mt-2 text-sm text-[#525B6C]">{d.pentru}</p>
-              {d.clase && (
-                <p className="mt-3 flex flex-wrap gap-1.5">
-                  {d.clase.map((c) => (
-                    <Link
-                      key={c}
-                      href={`/curriculum/${c}`}
-                      className="rounded-full bg-[#F3EFE6] px-2.5 py-1 text-xs font-bold text-[#1E2430] hover:bg-amber-100"
-                    >
-                      {numeClasa(c)}
-                    </Link>
-                  ))}
-                </p>
-              )}
-              <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-4">
-                <Link
-                  href={d.start.href}
-                  data-eveniment={d.id === "titularizare" ? undefined : "traseu_ales"}
-                  data-ev-traseu={d.id}
-                  className="rounded-xl bg-amber-400 px-4 py-2.5 text-sm font-black text-slate-950 transition hover:bg-amber-500 active:scale-95"
-                >
-                  {d.start.eticheta} →
-                </Link>
-                <Link href={d.ansamblu} className="text-sm font-semibold text-[#3B4252] underline decoration-[#D9D3C7] underline-offset-4 hover:text-amber-800">
-                  Vezi tot
-                </Link>
-              </div>
-            </li>
-          ))}
-          <li className="flex flex-col justify-center rounded-2xl border border-dashed border-[#D9D3C7] p-5">
-            <p className="font-bold text-[#1E2430]">Nu știi ce să alegi?</p>
-            <p className="mt-1 text-sm text-[#525B6C]">Compară traseele: pentru cine sunt, ce trebuie să știi și ce e gratuit.</p>
-            <Link href="/start" className="mt-3 text-sm font-bold text-amber-800 underline underline-offset-4">
-              Te ajutăm să alegi →
-            </Link>
-          </li>
-        </ul>
       </section>
 
       {/* CUM FUNCȚIONEAZĂ */}
