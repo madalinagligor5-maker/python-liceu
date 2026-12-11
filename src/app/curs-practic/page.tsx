@@ -4,6 +4,7 @@ import { ICOANE_SUBLECTIE } from "@/lib/curriculum";
 import { metadatePagina } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { cursPractic } from "@/lib/dateStructurate";
+import { BookOpen } from "lucide-react";
 
 const DESCRIERE =
   "Curs Python de la zero, în română, pentru orice vârstă: lecții scurte și exerciții direct în browser, până la automatizări. Primul modul e gratuit.";
@@ -68,9 +69,7 @@ export default function CursPracticPage() {
                     className="flex items-center justify-between gap-4 rounded-2xl border border-[#EBE7DF] bg-white p-4 shadow-xs transition hover:border-brand hover:shadow-sm"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <span className="text-xl" aria-hidden="true">
-                        {m.sublectii[0] ? ICOANE_SUBLECTIE[m.sublectii[0].tip] : "📘"}
-                      </span>
+                      <BookOpen aria-hidden="true" className="h-5 w-5 shrink-0 text-[#306998]" />
                       <div className="min-w-0">
                         <p className="text-[11px] font-black uppercase tracking-wider text-brand-dark">
                           Modulul {m.numar}

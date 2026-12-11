@@ -16,6 +16,8 @@ import { areAccesPlatit } from "@/lib/accesPlatit";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { metadatePagina } from "@/lib/seo";
 import { descriereModulCurs } from "@/lib/seoModul";
+import IconitaPas from "@/components/IconitaPas";
+import { Lock } from "lucide-react";
 
 type Params = { modulSlug: string };
 
@@ -97,7 +99,7 @@ export default async function ModulCursPage({ params }: { params: Promise<Params
       {!areAcces && (
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
           <p className="font-semibold text-amber-900">
-            🔒 Acest modul face parte din abonament (același pentru liceu și Cursul practic).
+            <Lock aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />Acest modul face parte din abonament (același pentru liceu și Cursul practic).
           </p>
           <p className="mt-1 text-sm text-amber-700">
             Modulul 1 e complet gratuit, ca să poți încerca stilul cursului înainte
@@ -137,7 +139,7 @@ export default async function ModulCursPage({ params }: { params: Promise<Params
               className="flex items-start gap-4 rounded-2xl border border-border bg-white p-4 shadow-sm"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-lg">
-                <span aria-hidden="true">{ICOANE_SUBLECTIE[s.tip]}</span>
+                <IconitaPas tip={s.tip} className="h-5 w-5 text-[#306998]" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-muted">
@@ -159,7 +161,7 @@ export default async function ModulCursPage({ params }: { params: Promise<Params
                     href="/curs-practic/preturi"
                     className="self-center rounded-full bg-amber-500 px-3 py-1 text-[11px] font-semibold text-white hover:bg-amber-600 flex items-center gap-1"
                   >
-                    <span>🔒</span> Premium
+                    <Lock aria-hidden="true" className="h-3 w-3" /> Premium
                   </Link>
                 )
               ) : (

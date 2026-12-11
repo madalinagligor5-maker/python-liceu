@@ -1,6 +1,8 @@
 import Link from "next/link";
+import IconitaPas from "@/components/IconitaPas";
+import type { TipSublectie } from "@/lib/curriculum";
 
-export type PasBara = { href: string; titlu: string; icon: string };
+export type PasBara = { href: string; titlu: string; tip: TipSublectie };
 
 /**
  * Bara laterală a unei lecții (doar pe ecrane late): toți pașii modulului,
@@ -35,9 +37,7 @@ export default function BaraPasi({
                     curent ? "bg-amber-100 font-bold text-slate-950" : "text-foreground/75 hover:bg-white hover:text-foreground"
                   }`}
                 >
-                  <span aria-hidden="true" className="w-5 shrink-0 text-center">
-                    {p.icon}
-                  </span>
+                  <IconitaPas tip={p.tip} className={`mt-0.5 h-4 w-4 shrink-0 ${curent ? "text-[#172033]" : "text-[#306998]"}`} />
                   <span className="min-w-0">
                     <span className="block text-[11px] font-semibold text-foreground/55">Pasul {i + 1}</span>
                     {p.titlu}

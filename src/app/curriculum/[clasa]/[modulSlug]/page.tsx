@@ -30,6 +30,7 @@ import { metadatePagina } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { cursModul } from "@/lib/dateStructurate";
 import { descriereModul, subiecteDinConcept, termeniPython, textModul, titluModul } from "@/lib/seoModul";
+import { ChevronDown, FileText, Lock, NotebookPen, Repeat } from "lucide-react";
 
 type Params = { clasa: string; modulSlug: string };
 
@@ -138,7 +139,6 @@ export default async function ModulPage({ params }: { params: Promise<Params> })
         titlu: s.titlu,
         descriere: s.descriere,
         tip: s.tip,
-        icon: ICOANE_SUBLECTIE[s.tip],
         href: `/curriculum/${clasa}/${modul.slug}/${s.cod}`,
         exercitii: exercitiiNecesare,
       };
@@ -210,71 +210,20 @@ export default async function ModulPage({ params }: { params: Promise<Params> })
         <p className="mt-4 text-base leading-relaxed text-foreground/85">{textManual.intro}</p>
       )}
 
-      <section className="mt-6 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-border bg-white p-4">
-          <h2 className="text-sm font-black text-foreground">Ce vei putea face la final</h2>
-          {textManual.rezultate && textManual.rezultate.length > 0 ? (
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/80">
-              {textManual.rezultate.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-          ) : subiecte.length > 0 ? (
-            <>
-            <p className="mt-2 text-sm text-foreground/80">
-              Să explici și să folosești în cod ideile din „{modul.titlu}”, verificând singur rezultatul. Temele lecției:
-            </p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/80">
-              {subiecte.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
-            </>
-          ) : (
-            <p className="mt-2 text-sm text-foreground/80">
-              Să explici și să folosești în cod tema „{modul.titlu}”, verificând singur rezultatul programelor.
-            </p>
-          )}
-        </div>
-        <div className="rounded-2xl border border-border bg-white p-4">
-          <h2 className="text-sm font-black text-foreground">Ce trebuie să știi înainte</h2>
-          <p className="mt-2 text-sm text-foreground/80">
-            {cerinte.text}{" "}
-            {cerinte.link && (
-              <Link href={cerinte.link.href} className="font-semibold text-brand-dark underline underline-offset-2 hover:text-brand">
-                {cerinte.link.eticheta}
-              </Link>
-            )}
-          </p>
-          <p className="mt-2 text-xs text-foreground/65">
-            Nu afișăm o durată estimată: ritmul diferă mult de la elev la elev.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-border bg-white p-4">
-          <h2 className="text-sm font-black text-foreground">Nivel recomandat</h2>
-          <p className="mt-2 text-sm text-foreground/80">{nivelRecomandat}</p>
-          <p className="mt-2 text-sm text-foreground/80">
-            {ETICHETE_ACCES[nivelAcces].explicatie}
-          </p>
-        </div>
-        {termeni.length > 0 && (
-          <div className="rounded-2xl border border-border bg-white p-4">
-            <h2 className="text-sm font-black text-foreground">Termeni Python din lecție</h2>
-            <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Termeni Python din lecție">
-              {termeni.map((t) => (
-                <li key={t}>
-                  <code className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-foreground">{t}</code>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <p className="mt-3 text-sm text-foreground/75">
+        <span className="font-semibold text-foreground">Înainte să începi: </span>
+        {cerinte.text}{" "}
+        {cerinte.link && (
+          <Link href={cerinte.link.href} className="font-semibold text-brand-dark underline underline-offset-2 hover:text-brand">
+            {cerinte.link.eticheta}
+          </Link>
         )}
-      </section>
+      </p>
 
       {!areAcces && (
         <div id="acces" className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
           <p className="font-semibold text-amber-900">
-            🔒 Acest modul necesită cont și abonament activ.
+            <Lock aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />Acest modul necesită cont și abonament activ.
           </p>
           <p className="mt-1 text-sm text-amber-800">
             Abonamentul deblochează toate modulele de liceu. Vezi pe pagina Prețuri ce e gratuit și ce include abonamentul.
@@ -316,12 +265,64 @@ export default async function ModulPage({ params }: { params: Promise<Params> })
         />
       </section>
 
+
+      <details className="group mt-8 border-t border-border pt-5">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-base font-black text-foreground [&::-webkit-details-marker]:hidden">
+          Despre acest modul
+          <ChevronDown aria-hidden="true" className="h-5 w-5 text-foreground/60 transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="mt-4 grid gap-6 sm:grid-cols-2">
+          <div>
+            <h2 className="text-sm font-black text-foreground">Ce vei putea face la final</h2>
+          {textManual.rezultate && textManual.rezultate.length > 0 ? (
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/80">
+                {textManual.rezultate.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+              </ul>
+            ) : subiecte.length > 0 ? (
+              <>
+              <p className="mt-2 text-sm text-foreground/80">
+                Să explici și să folosești în cod ideile din „{modul.titlu}”, verificând singur rezultatul. Temele lecției:
+              </p>
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-foreground/80">
+                {subiecte.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              </>
+            ) : (
+              <p className="mt-2 text-sm text-foreground/80">
+                Să explici și să folosești în cod tema „{modul.titlu}”, verificând singur rezultatul programelor.
+              </p>
+            )}
+          </div>
+          <div className="space-y-5">
+            <div>
+              <h2 className="text-sm font-black text-foreground">Nivel recomandat</h2>
+              <p className="mt-2 text-sm text-foreground/80">{nivelRecomandat}</p>
+              <p className="mt-1 text-sm text-foreground/80">{ETICHETE_ACCES[nivelAcces].explicatie}</p>
+            </div>
+            {termeni.length > 0 && (
+              <div>
+                <h2 className="text-sm font-black text-foreground">Termeni Python din lecție</h2>
+            <ul className="mt-2 flex flex-wrap gap-1.5" aria-label="Termeni Python din lecție">
+                  {termeni.map((t) => (
+                    <li key={t}>
+                      <code className="rounded-md bg-black/[0.05] px-1.5 py-0.5 text-xs text-foreground">{t}</code>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </details>
+
       {faceRecapitulare && recapitulare.length > 0 && areAcces && (
         <section className="mt-8 rounded-2xl border border-dashed border-brand-border bg-brand-light/30 p-5">
           <h2 className="flex items-center gap-2 text-base font-bold text-brand-dark">
-            <span className="text-xl" aria-hidden="true">
-              🔁
-            </span>
+            <span className="text-xl" aria-hidden="true"><Repeat className="h-5 w-5" /></span>
             Recapitulare din modulele anterioare
           </h2>
           <p className="mt-1 text-sm text-foreground/70">
@@ -372,7 +373,7 @@ export default async function ModulPage({ params }: { params: Promise<Params> })
             href={`/resurse/${clasa}/${modulSlug}`}
             className="rounded-2xl border border-border bg-white p-4 text-sm transition hover:border-brand/40"
           >
-            <span className="font-bold text-foreground">📄 Fișa PDF a modulului</span>
+            <span className="inline-flex items-center gap-1.5 font-bold text-foreground"><FileText aria-hidden="true" className="h-4 w-4 text-[#306998]" />Fișa PDF a modulului</span>
             <span className="mt-1 block text-xs text-foreground/70">Rezumat de printat. Gratuit.</span>
           </Link>
           <Link
@@ -380,7 +381,7 @@ export default async function ModulPage({ params }: { params: Promise<Params> })
             className="rounded-2xl border border-border bg-white p-4 text-sm transition hover:border-brand/40"
           >
             <span className="font-bold text-foreground">
-              {exercitiiGratuite ? "📝" : "🔒"} Exerciții practice suplimentare
+              {exercitiiGratuite ? <NotebookPen aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px] text-[#306998]" /> : <Lock aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />}Exerciții practice suplimentare
             </span>
             <span className="mt-1 block text-xs text-foreground/70">
               Reordonare de cod, completare, mini-proiect pe 3 niveluri.{" "}

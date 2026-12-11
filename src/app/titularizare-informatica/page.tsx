@@ -128,7 +128,7 @@ export default async function TitularizarePage() {
                       l.gratuit ? "bg-emerald-50 text-success" : "bg-surface text-locked"
                     }`}
                   >
-                    {l.gratuit ? "gratuit" : "🔒 abonament"}
+                    {l.gratuit ? "gratuit" : "abonament"}
                   </span>
                 </Link>
               </li>

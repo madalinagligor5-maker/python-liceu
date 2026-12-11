@@ -3,6 +3,7 @@
 import { useState } from "react";
 import PythonEditor from "@/components/PythonEditor";
 import { Exercitiu, Nivel, NIVELE } from "@/lib/exercitii-tipuri";
+import { Laptop, Lock } from "lucide-react";
 
 /** Widget pentru exercițiul de ordonare a pașilor. */
 function ExercitiuOrdonare({
@@ -403,9 +404,7 @@ export default function ExercitiiInteractive({
     <div className="mt-6 space-y-6">
       {!deblocat && (
         <div className="flex flex-col items-center gap-2 rounded-2xl border border-brand-border bg-white p-6 text-center shadow-sm">
-          <span className="text-3xl" aria-hidden="true">
-            🔒
-          </span>
+          <Lock aria-hidden="true" className="h-8 w-8 shrink-0 text-[#306998]" />
           <h3 className="text-lg font-bold text-foreground">
             Citește mai întâi lecția
           </h3>
@@ -419,9 +418,7 @@ export default function ExercitiiInteractive({
       {deblocat && (
         <div className="space-y-6">
           <h3 className="flex items-center gap-2 text-lg font-bold text-foreground">
-            <span className="text-2xl" aria-hidden="true">
-              💻
-            </span>
+            <Laptop aria-hidden="true" className="h-6 w-6 shrink-0 text-[#306998]" />
             Exerciții — scrie și verifică
           </h3>
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import ButonSetariCookie from "@/components/ButonSetariCookie";
+import { Scale } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -97,7 +98,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center rounded-md border border-white/15 px-3 py-1.5 text-[10px] font-bold text-white/65 hover:border-white/35 hover:text-white transition"
               >
-                ⚖️ ANPC - SAL
+                <Scale aria-hidden="true" className="mr-1 h-3 w-3" />ANPC - SAL
               </a>
               <a
                 href="https://ec.europa.eu/consumers/odr/main/index.cfm?event=main.home2.show&lng=RO"

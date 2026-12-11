@@ -4,6 +4,7 @@ import { toateModuleleCurs } from "@/lib/curs";
 import { STRIPE_PRICE_IDS_CURS } from "@/lib/stripe";
 import { formateazaPerioada, formateazaSuma, getPreturiCurs, PROBA } from "@/lib/oferta";
 import { metadatePagina } from "@/lib/seo";
+import { TriangleAlert } from "lucide-react";
 
 // Prețurile se citesc din Stripe la fiecare cerere: cheile Stripe sunt
 // variabile de rulare (Cloudflare), nu există la build. Generată static,
@@ -55,7 +56,7 @@ export default async function PreturiCursPage() {
         {!stripeConfigurat && process.env.NODE_ENV !== "production" && (
           <div className="mx-auto mt-6 max-w-xl rounded-2xl border border-amber-300 bg-amber-50 p-4 text-left">
             <h3 className="text-sm font-semibold text-amber-800 flex items-center gap-1.5">
-              <span>⚠️</span> Stripe nu este încă configurat pentru acest curs
+              <TriangleAlert aria-hidden="true" className="h-4 w-4" /> Stripe nu este încă configurat pentru acest curs
             </h3>
             <p className="mt-1 text-xs text-amber-700">
               Lipsesc variabilele de mediu <code>STRIPE_PRICE_ID_LUNAR</code> /{" "}

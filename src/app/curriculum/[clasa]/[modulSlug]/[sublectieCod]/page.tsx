@@ -29,6 +29,8 @@ import ScrollReveal from "@/components/ScrollReveal";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { metadatePagina } from "@/lib/seo";
 import { titluSublectie } from "@/lib/seoModul";
+import IconitaPas from "@/components/IconitaPas";
+import { Lock, PencilLine } from "lucide-react";
 
 type Params = { clasa: string; modulSlug: string; sublectieCod: string };
 
@@ -76,7 +78,6 @@ export default async function SublectiePage({ params }: { params: Promise<Params
   const sublectieInfo = modul.sublectii.find((s) => s.cod === sublectieCod);
   if (!sublectieInfo) notFound();
 
-  const icon = ICOANE_SUBLECTIE[sublectieInfo.tip];
 
   // Navigarea se face pas cu pas, în interiorul modulului (doar cod și titlu,
   // aceleași date publice ca pe pagina de modul). După pasul 6 urmează
@@ -117,7 +118,7 @@ export default async function SublectiePage({ params }: { params: Promise<Params
 
   const baraPasi = (
     <BaraPasi
-      pasi={modul.sublectii.map((x) => ({ href: hrefPas(x.cod), titlu: x.titlu, icon: ICOANE_SUBLECTIE[x.tip] }))}
+      pasi={modul.sublectii.map((x) => ({ href: hrefPas(x.cod), titlu: x.titlu, tip: x.tip }))}
       indexCurent={indexPas}
       modul={{ titlu: modul.titlu, href: hrefModul(modul), eticheta: `Modulul ${modul.cod}` }}
     />
@@ -209,9 +210,7 @@ export default async function SublectiePage({ params }: { params: Promise<Params
           {indicatorPasi}
 
           <div className="mt-4 flex items-center gap-3 mb-6">
-            <span aria-hidden="true" className="text-3xl">
-              {icon}
-            </span>
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FA] text-[#306998]"><IconitaPas tip={sublectieInfo.tip} className="h-6 w-6" /></span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-brand">
                 {modul.cod} {modul.titlu}
@@ -226,7 +225,7 @@ export default async function SublectiePage({ params }: { params: Promise<Params
 
           <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
             <p className="font-semibold text-amber-900">
-              🔒 Acest pas face parte dintr-un modul care necesită cont și abonament activ.
+              <Lock aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />Acest pas face parte dintr-un modul care necesită cont și abonament activ.
             </p>
             <p className="mt-1 text-sm text-amber-700">
               Deblochează toate modulele, testele și exercițiile practice de programare cu un abonament activ.
@@ -313,9 +312,7 @@ export default async function SublectiePage({ params }: { params: Promise<Params
         <MarcheazaPasDeschis cod={sublectieCod} />
 
         <div className="mt-4 flex items-center gap-3 mb-6">
-          <span aria-hidden="true" className="text-3xl">
-            {icon}
-          </span>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EEF4FA] text-[#306998]"><IconitaPas tip={sublectieInfo.tip} className="h-6 w-6" /></span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-wide text-brand">
               {modul.cod} {modul.titlu}
@@ -344,9 +341,7 @@ export default async function SublectiePage({ params }: { params: Promise<Params
         {itemsCod.length > 0 && (
           <div className="mt-10 space-y-6">
             <h3 className="flex items-center gap-2 text-lg font-bold text-foreground [font-family:var(--font-bricolage)]">
-              <span className="text-2xl" aria-hidden="true">
-                ✍️
-              </span>
+              <PencilLine aria-hidden="true" className="h-5 w-5 text-[#306998]" />
               Scrie tu codul — verificare prin execuție
             </h3>
             {itemsCod.map((b, idx) => {

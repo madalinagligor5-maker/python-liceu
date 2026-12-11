@@ -7,6 +7,7 @@ import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { metadatePagina } from "@/lib/seo";
 import JsonLd from "@/components/seo/JsonLd";
 import { cursClasa } from "@/lib/dateStructurate";
+import IconitaPas from "@/components/IconitaPas";
 
 type Params = { clasa: string };
 
@@ -129,7 +130,8 @@ export default async function CapitolPage({ params }: { params: Promise<Params> 
                       className="rounded-full bg-surface px-2 py-0.5 text-[11px] text-muted"
                       title={s.titlu}
                     >
-                      {ICOANE_SUBLECTIE[s.tip]} {s.titlu}
+                      <IconitaPas tip={s.tip} className="mr-1 inline h-3.5 w-3.5 align-[-2px] text-[#306998]" />
+                      {s.titlu}
                     </span>
                   ))}
                 </span>

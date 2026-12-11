@@ -111,13 +111,13 @@ export default function CodeBlock({
                     className="opacity-0 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-60 transition-opacity rounded bg-white/10 hover:bg-white/20 px-1.5 py-0.5 text-[10px] text-white/80 shrink-0 cursor-pointer"
                     title="Explică-mi această linie"
                   >
-                    {loading[idx] ? "⏳ Se încarcă..." : "💡 Explică"}
+                    {loading[idx] ? "Se încarcă…" : "Explică"}
                   </button>
                 )}
               </div>
               {explanations[idx] && (
                 <div className="mt-1.5 mb-2.5 rounded-lg bg-brand/20 border border-brand/30 p-3 text-xs text-amber-100 font-sans whitespace-normal leading-normal select-none">
-                  <span className="font-bold text-amber-300 block mb-0.5">🤖 Explicare linie:</span>
+                  <span className="font-bold text-amber-300 block mb-0.5">Explicarea liniei:</span>
                   {explanations[idx]}
                 </div>
               )}

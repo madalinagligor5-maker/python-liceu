@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { explicaEroarea, ruleazaPython } from "@/lib/pythonRunner";
 import { comparaOutput } from "@/lib/verificareOutput";
 import { evalueazaCodCuAI, type FeedbackAI } from "@/app/actions/ai-evaluation";
+import { Bot, Bug, Laptop } from "lucide-react";
 
 type ExercitiuModel = {
   id: number;
@@ -172,12 +173,12 @@ export default function ExercitiuEvaluator({ exercitii }: Props) {
     } else if (r.status === "eroare-python") {
       setErori((prev) => ({
         ...prev,
-        [idx]: `${r.eroare.traceback}\n\n💡 ${explicaEroarea(r.eroare)}`,
+        [idx]: `${r.eroare.traceback}\n\n${explicaEroarea(r.eroare)}`,
       }));
     } else if (r.status === "timeout") {
       setErori((prev) => ({
         ...prev,
-        [idx]: "⚠️ Timpul de execuție a fost depășit (4s). Verifică dacă nu ai o buclă infinită (ex: while fără incrementare)!",
+        [idx]: "Timpul de execuție a fost depășit (4s). Verifică dacă nu ai o buclă infinită (ex: while fără incrementare)!",
       }));
     } else if (r.status === "oprit") {
       setErori((prev) => ({ ...prev, [idx]: "Execuția a fost oprită." }));
@@ -256,7 +257,7 @@ json.dumps(steps)
       if (e instanceof Error && e.message.includes("TIMEOUT_EXECUTION")) {
         setErori((prev) => ({
           ...prev,
-          [curentIdx]: "⚠️ Debugger-ul a fost oprit deoarece codul a efectuat prea mulți pași (bucle infinite sau recursive)."
+          [curentIdx]: "Debugger-ul a fost oprit deoarece codul a efectuat prea mulți pași (bucle infinite sau recursive)."
         }));
       } else {
         const mesaj = e instanceof Error ? e.message : String(e);
@@ -343,7 +344,7 @@ json.dumps(steps)
       {/* Editorul de Cod */}
       <div className="rounded-2xl border border-brand-border bg-white p-4 shadow-sm">
         <div className="mb-2 flex items-center gap-2">
-          <span className="text-xl" aria-hidden="true">💻</span>
+          <Laptop aria-hidden="true" className="h-5 w-5 shrink-0 text-[#306998]" />
           <h4 className="text-sm font-bold text-foreground">Scrie rezolvarea ta în editor</h4>
         </div>
 
@@ -387,7 +388,7 @@ json.dumps(steps)
               disabled={ruleaza}
               className="w-full sm:w-auto rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-semibold py-3 px-6 transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer text-center text-sm"
             >
-              🐞 Depanează pas cu pas
+              <Bug aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />Depanează pas cu pas
             </button>
             <button
               type="button"
@@ -395,7 +396,7 @@ json.dumps(steps)
               disabled={evaluarePending}
               className="w-full sm:w-auto rounded-xl text-slate-800 border-2 border-amber-400 bg-amber-50/50 hover:bg-amber-100 py-3 px-6 text-sm font-bold text-center transition disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer"
             >
-              {evaluarePending ? "🧠 Analiză AI..." : "🤖 Cere Evaluare & Îndrumare AI"}
+              <Bot aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />{evaluarePending ? "Analiză AI…" : "Cere evaluare și îndrumare AI"}
             </button>
           </div>
 
@@ -417,7 +418,7 @@ json.dumps(steps)
         <div className="mt-4 rounded-2xl border border-indigo-200 bg-indigo-50/30 p-4 shadow-sm">
           <div className="flex items-center justify-between">
             <h5 className="text-sm font-bold text-indigo-900 flex items-center gap-1.5">
-              <span>🐞</span> Vizualizator pas cu pas (Debugger)
+              <Bug aria-hidden="true" className="h-4 w-4" /> Vizualizator pas cu pas (Debugger)
             </h5>
             <button
               onClick={() => { setDebugMode(false); setDebugSteps([]); }}
@@ -502,7 +503,7 @@ json.dumps(steps)
       {feedbackAICurent && (
         <div className="rounded-3xl border border-brand/20 bg-brand-light/40 p-6 shadow-sm flex flex-col md:flex-row items-start gap-5">
           <div className="rounded-2xl bg-white p-2 border border-brand-border shrink-0 mx-auto md:mx-0">
-            <span className="text-4xl" aria-hidden="true">🧙‍♂️</span>
+            <Bot aria-hidden="true" className="h-10 w-10 shrink-0 text-[#306998]" />
           </div>
 
           <div className="flex-1 min-w-0">

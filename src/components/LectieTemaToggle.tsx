@@ -1,4 +1,5 @@
 "use client";
+import { Moon, Sun } from "lucide-react";
 
 export default function LectieTemaToggle({
   isDark = false,
@@ -19,7 +20,8 @@ export default function LectieTemaToggle({
       aria-label="Comută modul întunecat de lectură"
       title="Comută modul întunecat de lectură"
     >
-      <span>{isDark ? "☀️ Mod Luminos" : "🌙 Mod Întunecat (Notebook)"}</span>
+      {isDark ? <Sun aria-hidden="true" className="h-3.5 w-3.5" /> : <Moon aria-hidden="true" className="h-3.5 w-3.5" />}
+      <span>{isDark ? "Mod luminos" : "Mod întunecat"}</span>
     </button>
   );
 }

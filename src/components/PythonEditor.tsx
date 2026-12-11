@@ -9,6 +9,7 @@ import {
   type EroarePython,
 } from "@/lib/pythonRunner";
 import { comparaOutput } from "@/lib/verificareOutput";
+import { SquareTerminal } from "lucide-react";
 
 type Props = {
   /** Codul inițial (poate conține găuri ___ care devin input-uri). */
@@ -126,9 +127,7 @@ export default function PythonEditor({
     <div className="rounded-2xl border border-brand-border bg-white p-4 shadow-sm">
       {titlu && (
         <div className="mb-2 flex items-center gap-2">
-          <span className="text-xl" aria-hidden="true">
-            🐍
-          </span>
+          <SquareTerminal aria-hidden="true" className="h-5 w-5 shrink-0 text-[#306998]" />
           <label htmlFor={`${idEditor}-cod`} className="text-sm font-semibold text-foreground">
             {titlu}
           </label>

@@ -11,6 +11,7 @@ import { getLectieTitularizare, getLectiiTitularizare } from "@/lib/titularizare
 import { getUtilizatorCurent } from "@/lib/subscription";
 import { areAccesPlatit } from "@/lib/accesPlatit";
 import { metadatePagina } from "@/lib/seo";
+import { Lock } from "lucide-react";
 
 type Params = { slug: string };
 
@@ -89,7 +90,7 @@ export default async function LectieTitularizarePage({ params }: { params: Promi
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         {antet}
         <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/60 p-5 text-center">
-          <p className="font-semibold text-amber-900">🔒 Lecția face parte din abonament.</p>
+          <p className="font-semibold text-amber-900"><Lock aria-hidden="true" className="mr-1.5 inline h-4 w-4 align-[-3px]" />Lecția face parte din abonament.</p>
           <p className="mt-1 text-sm text-amber-800">
             Același abonament îți deschide și lecțiile de liceu și Cursul practic de Python. Începi cu o probă gratuită
             de 7 zile.

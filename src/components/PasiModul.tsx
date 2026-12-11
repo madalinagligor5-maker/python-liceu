@@ -9,13 +9,13 @@ import {
   EVENIMENT_PROGRES,
 } from "@/lib/progresLocal";
 import { sincronizeazaExercitiiCuContul } from "@/lib/sincronizareExercitii";
+import IconitaPas from "@/components/IconitaPas";
 
 export type PasModul = {
   cod: string;
   titlu: string;
   descriere: string;
   tip: "recapitulare" | "concept" | "prezice" | "ghidat" | "independent" | "verificare";
-  icon: string;
   href: string;
   /** Id-urile exercițiilor care trebuie rezolvate ca pasul să fie „finalizat". */
   exercitii: string[];
@@ -154,7 +154,7 @@ export default function PasiModul({
           const continut = (
             <>
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface text-lg">
-                <span aria-hidden="true">{p.icon}</span>
+                <IconitaPas tip={p.tip} className="h-5 w-5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-semibold text-foreground/70">Pasul {i + 1} din 6</span>
@@ -167,7 +167,7 @@ export default function PasiModul({
                 </span>
               ) : !areAcces ? (
                 <span className="self-center rounded-full bg-surface px-2 py-1 text-[11px] font-semibold text-locked">
-                  🔒 abonament
+                  abonament
                 </span>
               ) : stare ? (
                 <span className={`self-center whitespace-nowrap rounded-full px-2 py-1 text-[11px] font-bold ${STIL[stare]}`}>

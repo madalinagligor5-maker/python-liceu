@@ -27,7 +27,7 @@ export default function PasiDrum({ unitati }: { unitati: UnitateDrum[] }) {
             ? { text: "🟡 În curs", culoare: "text-warning", bara: "bg-warning" }
             : blocat
               ? { text: "🔒 Blocat", culoare: "text-locked", bara: "bg-locked" }
-              : { text: "▶️ Disponibil", culoare: "text-brand", bara: "bg-brand" };
+              : { text: "Disponibil", culoare: "text-brand", bara: "bg-brand" };
 
         // Titlul scurt al unității: taie prefixul de tip „IX-U1 ”.
         const titluScurt = u.unitate.replace(/^[IVX]+-U\d+\s*/, "");

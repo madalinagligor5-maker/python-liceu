@@ -1,5 +1,6 @@
 import { Bloc } from "@/lib/markdownMini";
 import CodeBlock from "@/components/CodeBlock";
+import { Lightbulb, Pin, TriangleAlert, type LucideIcon } from "lucide-react";
 
 const CARD_CLASSE: Record<string, string> = {
   tip: "bloc-card bloc-card--tip",
@@ -7,10 +8,10 @@ const CARD_CLASSE: Record<string, string> = {
   atentie: "bloc-card bloc-card--atentie",
 };
 
-const CARD_ICON: Record<string, string> = {
-  tip: "💡",
-  exemplu: "📌",
-  atentie: "⚠️",
+const CARD_ICON: Record<string, LucideIcon> = {
+  tip: Lightbulb,
+  exemplu: Pin,
+  atentie: TriangleAlert,
 };
 
 /**
@@ -62,9 +63,10 @@ export default function BlocuriSublectie({
             return (
               <div key={i} className={CARD_CLASSE[b.variant]}>
                 <div className="flex items-start gap-3">
-                  <span className="bloc-card--icon" aria-hidden="true">
-                    {CARD_ICON[b.variant]}
-                  </span>
+                  {(() => {
+                    const Iconita = CARD_ICON[b.variant];
+                    return <Iconita aria-hidden="true" className="bloc-card--icon mt-0.5 h-5 w-5 shrink-0" />;
+                  })()}
                   <div
                     className="bloc-card--corp"
                     dangerouslySetInnerHTML={{ __html: b.html }}

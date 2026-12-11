@@ -9,6 +9,7 @@ import IconStreak from "@/components/icons/IconStreak";
 import CelebrareModul from "@/components/CelebrareModul";
 import { marcheazaPasReusit, pragPromovare } from "@/lib/progresLocal";
 import { trimiteEveniment, trimiteOData } from "@/lib/analytics";
+import { Brain } from "lucide-react";
 
 const PRAGURI_STREAK = new Set([7, 30, 100]);
 
@@ -82,9 +83,7 @@ export default function QuizSublectie({
       ) : (
       <>
       <div className="flex items-center gap-2">
-        <span className="text-2xl" aria-hidden="true">
-          🧠
-        </span>
+        <Brain aria-hidden="true" className="h-6 w-6 shrink-0 text-[#306998]" />
         <h3 className="text-lg font-bold text-foreground">Verifică-ți înțelegerea</h3>
       </div>
       <p className="mt-1 text-sm text-foreground/65">

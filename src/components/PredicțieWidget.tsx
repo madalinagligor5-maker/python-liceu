@@ -4,6 +4,7 @@ import { useState } from "react";
 import CodeBlock from "@/components/CodeBlock";
 import { finalizeazaPredicție } from "@/app/actions/progres";
 import { marcheazaPasReusit } from "@/lib/progresLocal";
+import { Eye } from "lucide-react";
 
 type Predic = {
   cod: string;
@@ -79,8 +80,8 @@ export default function PredicțieWidget({
         if (res.ok) {
           setXpMesaj(
             res.insigneNoi?.includes("predictie-reusita")
-              ? "Ai câștigat XP și ai deblocat insigna Predicție! 🏅"
-              : "Ai câștigat XP pentru predicția corectă! 🎉"
+              ? "Ai câștigat XP și ai deblocat insigna Predicție!"
+              : "Ai câștigat XP pentru predicția corectă!"
           );
         }
       } catch {
@@ -94,9 +95,7 @@ export default function PredicțieWidget({
   return (
     <div className="mt-5 rounded-2xl border border-brand-border bg-white p-5 shadow-sm">
       <div className="flex items-center gap-2">
-        <span className="text-2xl" aria-hidden="true">
-          🔮
-        </span>
+        <Eye aria-hidden="true" className="h-6 w-6 shrink-0 text-[#306998]" />
         <h4 className="text-base font-bold text-foreground">Predicție</h4>
       </div>
       <p className="mt-2 text-sm text-foreground/70">{predic.enunt}</p>
